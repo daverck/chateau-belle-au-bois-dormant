@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://daverck.github.io/chateau-belle-au-bois-dormant/sitemap.xml

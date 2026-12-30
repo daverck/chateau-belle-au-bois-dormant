@@ -67,10 +67,10 @@
         </nav>
 
         <div class="section-header">
-          <p class="eyebrow">Interactive 3D Model · Three.js · Measured layout</p>
+          <p class="eyebrow">Interactive 3D Model · Three.js · IGN LiDAR HD</p>
           <h1>Explore the château &amp; park in 3D</h1>
           <p class="section-intro">
-            Switch between the <strong>exterior estate view</strong> (24.27&nbsp;m château, 12&nbsp;×&nbsp;6&nbsp;m pool, lime-tree driveway, historic lavoir and Sor river) and the <strong>1<sup>st</sup>-floor 3D cutaway</strong> built directly from our centimetre-measured architectural survey.
+            Switch between the <strong>exterior estate view</strong> (built from official <strong>IGN LiDAR HD</strong> bare-earth elevation &amp; tree-canopy laser scans, cadastre, multi-year orthophotos and BD TOPO) and the <strong>1<sup>st</sup>-floor 3D cutaway</strong> from our measured survey.
           </p>
         </div>
 
@@ -82,6 +82,7 @@
                 <button type="button" id="mode-floor1" class="tour-chip" aria-pressed="false">3D Plan · 1<sup>st</sup> Floor</button>
               </div>
               <div class="tour-toolbar-group">
+                <button type="button" id="toggle-pan" class="tour-chip" aria-pressed="false">✋ Pan / Move</button>
                 <button type="button" id="toggle-night" class="tour-chip" aria-pressed="false">✦ Starry night</button>
                 <button type="button" id="reset-cam" class="tour-chip">↺ Reset view</button>
               </div>
@@ -90,16 +91,16 @@
             <div id="stage-3d" class="stage-3d" role="region" aria-label="Interactive 3D scene of Château Belle au Bois Dormant"></div>
 
             <p class="tour-hint">
-              Drag to orbit · Scroll or pinch to zoom · Click any golden marker (or pick from the sidebar) to focus on a space.
+              Drag to orbit · Toggle <strong>✋ Pan / Move</strong> (or right-drag / arrow keys) to move across the estate · Scroll to zoom · Click any golden marker to focus on a space.
             </p>
           </div>
 
           <aside class="tour-sidebar" aria-label="3D points of interest">
             <div class="card" aria-live="polite">
-              <p id="poi-tag" class="card-tag">19th century · 473 m²</p>
-              <h2 id="poi-title" class="card-heading">Main Château (24.3 m)</h2>
+              <p id="poi-tag" class="card-tag">19th century · 24.3 m · IGN footprint</p>
+              <h2 id="poi-title" class="card-heading">Front Facade &amp; 3-Storey Towers</h2>
               <p id="poi-desc">
-                Central stone body (14.28 m) flanked by two 2-storey corner towers (4.96 m and 5.03 m), five dormer windows and Dourgne slate roofs.
+                Two projecting 3-storey corner towers, white louvered shutters, stone balustrade perron, five arched dormers and steep hipped Dourgne slate roofs.
               </p>
             </div>
 

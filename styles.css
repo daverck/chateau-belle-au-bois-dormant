@@ -1420,10 +1420,42 @@
     cursor: grabbing;
   }
 
+  .stage-3d.is-panning {
+    cursor: move;
+  }
+
   .stage-3d canvas {
     display: block;
     inline-size: 100%;
     block-size: 100%;
+  }
+
+  .compass-hud {
+    position: absolute;
+    inset-block-start: 0.85rem;
+    inset-inline-end: 0.85rem;
+    inline-size: 4.5rem;
+    block-size: 4.5rem;
+    border-radius: 50%;
+    background: rgb(24 42 34 / 0.82);
+    border: 1.5px solid rgb(227 196 134 / 0.72);
+    box-shadow: 0 4px 14px rgb(0 0 0 / 0.25);
+    backdrop-filter: blur(4px);
+    display: grid;
+    place-items: center;
+    pointer-events: none;
+    user-select: none;
+    z-index: 5;
+  }
+
+  .compass-hud svg {
+    inline-size: 100%;
+    block-size: 100%;
+    display: block;
+  }
+
+  .compass-hud[hidden] {
+    display: none;
   }
 
   .tour-hint {

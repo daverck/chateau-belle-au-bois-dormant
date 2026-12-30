@@ -1345,6 +1345,135 @@
     background: var(--color-surface-tinted);
   }
 
+  /* Visite 3D (Three.js) */
+  .tour-layout {
+    display: grid;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  @media (min-width: 60rem) {
+    .tour-layout {
+      grid-template-columns: 1.65fr 0.85fr;
+    }
+  }
+
+  .tour-stage-card {
+    padding: 0;
+    overflow: hidden;
+    display: grid;
+  }
+
+  .tour-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 0.85rem 1rem;
+    background: var(--color-surface);
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  .tour-toolbar-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .tour-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 44px;
+    padding: 0.45rem 0.95rem;
+    border-radius: 999px;
+    border: 1.5px solid var(--color-border-strong);
+    background: var(--color-surface);
+    color: var(--color-forest);
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .tour-chip:hover {
+    background: var(--color-forest-soft);
+    border-color: var(--color-forest);
+  }
+
+  .tour-chip[aria-pressed="true"] {
+    background: var(--color-forest);
+    border-color: var(--color-forest);
+    color: var(--color-surface);
+  }
+
+  .stage-3d {
+    inline-size: 100%;
+    block-size: clamp(22rem, 58dvh, 38rem);
+    background: #dce8ec;
+    position: relative;
+    cursor: grab;
+  }
+
+  .stage-3d:active {
+    cursor: grabbing;
+  }
+
+  .stage-3d canvas {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .tour-hint {
+    padding: 0.65rem 1rem;
+    font-size: 0.84rem;
+    color: var(--color-muted);
+    background: var(--color-surface);
+    border-block-start: 1px solid var(--color-border);
+  }
+
+  .tour-sidebar {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .poi-list {
+    display: grid;
+    gap: 0.5rem;
+    margin-block-start: 0.75rem;
+  }
+
+  .poi-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: start;
+    inline-size: 100%;
+    min-block-size: 46px;
+    padding: 0.65rem 0.95rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-weight: 600;
+    font-size: 0.92rem;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .poi-btn:hover {
+    background: var(--color-forest-soft);
+    border-color: var(--color-forest);
+  }
+
+  .poi-btn[aria-pressed="true"] {
+    background: var(--color-forest);
+    border-color: var(--color-forest);
+    color: var(--color-surface);
+  }
+
   /* Footer */
   .site-footer {
     background: #182a22;

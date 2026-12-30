@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maquette 3D interactive — Château Belle au Bois Dormant (Cambounet-sur-le-Sor)</title>
+  <meta name="description" content="Explorez en 3D le Château Belle au Bois Dormant (anciennement Château Fontguitard) : le domaine de 2,5 ha, la piscine 12x6m, l'allée de tilleuls et le plan 3D du 1er étage aux cotes exactes.">
+  <meta name="theme-color" content="#233d32">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="canonical" href="https://daverck.github.io/chateau-belle-au-bois-dormant/visite-3d.html">
+  <link rel="alternate" hreflang="fr" href="https://daverck.github.io/chateau-belle-au-bois-dormant/visite-3d.html">
+  <link rel="alternate" hreflang="en" href="https://daverck.github.io/chateau-belle-au-bois-dormant/en/3d-tour.html">
+  <link rel="alternate" hreflang="x-default" href="https://daverck.github.io/chateau-belle-au-bois-dormant/visite-3d.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body data-page="detail">
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-crest" aria-hidden="true">❖</span>
+        <span class="brand-text">
+          <strong>Château Belle au Bois Dormant</strong>
+          <small>Cambounet-sur-le-Sor · Tarn</small>
+        </span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu de navigation">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+        <ul>
+          <li><a href="index.html#chambres">Chambres</a></li>
+          <li><a href="index.html#piscine">Piscine</a></li>
+          <li><a href="renaissance.html">Renaissance</a></li>
+          <li><a href="visite-3d.html" aria-current="page">Visite 3D</a></li>
+          <li><a href="en/3d-tour.html" class="lang-switch" lang="en" hreflang="en" aria-label="English version">EN</a></li>
+          <li><a href="index.html#contact" class="nav-cta">Réserver / Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenu">
+    <section class="section detail-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane">
+          <a href="index.html" class="back-link">← Retour à l'accueil</a>
+        </nav>
+
+        <div class="section-header">
+          <p class="eyebrow">Maquette interactive · Three.js · Cotes réelles</p>
+          <h1>Explorer le château et son parc en 3D</h1>
+          <p class="section-intro">
+            Basculez entre la <strong>vue extérieure du domaine</strong> (château de 24,27&nbsp;m, piscine 12&nbsp;×&nbsp;6&nbsp;m, allée de tilleuls, lavoir et rivière du Sor) et le <strong>plan 3D du 1<sup>er</sup> étage</strong> reconstruit d'après le relevé coté au centimètre.
+          </p>
+        </div>
+
+        <div class="tour-layout">
+          <div class="card tour-stage-card">
+            <div class="tour-toolbar" role="toolbar" aria-label="Contrôles de la vue 3D">
+              <div class="tour-toolbar-group">
+                <button type="button" id="mode-estate" class="tour-chip" aria-pressed="true">Le Domaine (Extérieur)</button>
+                <button type="button" id="mode-floor1" class="tour-chip" aria-pressed="false">Plan 3D · 1<sup>er</sup> étage</button>
+              </div>
+              <div class="tour-toolbar-group">
+                <button type="button" id="toggle-night" class="tour-chip" aria-pressed="false">✦ Nuit étoilée</button>
+                <button type="button" id="reset-cam" class="tour-chip">↺ Recadrer</button>
+              </div>
+            </div>
+
+            <div id="stage-3d" class="stage-3d" role="region" aria-label="Scène 3D interactive du Château Belle au Bois Dormant"></div>
+
+            <p class="tour-hint">
+              Glissez pour tourner · Molette ou pincement pour zoomer · Cliquez sur un losange doré (ou dans la liste ci-contre) pour focaliser un espace.
+            </p>
+          </div>
+
+          <aside class="tour-sidebar" aria-label="Points d'intérêt 3D">
+            <div class="card" aria-live="polite">
+              <p id="poi-tag" class="card-tag">XIXe siècle · 473 m²</p>
+              <h2 id="poi-title" class="card-heading">Château principal (24,3 m)</h2>
+              <p id="poi-desc">
+                Corps central en pierre (14,28 m) flanqué de deux tours de 2 étages (4,96 m et 5,03 m), cinq chiens-assis et toiture en ardoises de Dourgne.
+              </p>
+            </div>
+
+            <div class="card">
+              <h2 class="card-heading">Points d'intérêt</h2>
+              <div id="poi-list" class="poi-list"></div>
+            </div>
+
+            <div class="card">
+              <p class="card-tag">Évolution</p>
+              <h2 class="card-heading">Maquette en cours d'enrichissement</h2>
+              <p class="price-note">
+                Cette maquette stylisée sert à visualiser les volumes et la disposition réelle des espaces. Le rez-de-chaussée, le 2<sup>e</sup> étage et des scans détaillés pourront être ajoutés au fil des rénovations.
+              </p>
+              <a href="index.html#contact" class="text-link">Poser une question ou réserver →</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">Château Belle au Bois Dormant</p>
+        <p class="footer-sub">Anciennement Château Fontguitard · 1 Chemin de Fontguitard, 81580 Cambounet-sur-le-Sor (Tarn)</p>
+      </div>
+      <p class="footer-copy">© <span id="year">2026</span> Château Belle au Bois Dormant — Demeure en cours de renaissance.</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+  <script type="module" src="tour-3d.js"></script>
+</body>
+</html>

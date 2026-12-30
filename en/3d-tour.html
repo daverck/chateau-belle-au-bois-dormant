@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive 3D Tour — Château Belle au Bois Dormant (Cambounet-sur-le-Sor, Tarn)</title>
+  <meta name="description" content="Explore Château Belle au Bois Dormant (formerly Château Fontguitard) in interactive 3D: the 2.5-hectare park, 12x6m pool, lime-tree driveway, and measured 1st-floor 3D cutaway.">
+  <meta name="theme-color" content="#233d32">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="canonical" href="https://daverck.github.io/chateau-belle-au-bois-dormant/en/3d-tour.html">
+  <link rel="alternate" hreflang="fr" href="https://daverck.github.io/chateau-belle-au-bois-dormant/visite-3d.html">
+  <link rel="alternate" hreflang="en" href="https://daverck.github.io/chateau-belle-au-bois-dormant/en/3d-tour.html">
+  <link rel="alternate" hreflang="x-default" href="https://daverck.github.io/chateau-belle-au-bois-dormant/visite-3d.html">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body data-page="detail">
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-crest" aria-hidden="true">❖</span>
+        <span class="brand-text">
+          <strong>Château Belle au Bois Dormant</strong>
+          <small>Cambounet-sur-le-Sor · Tarn, France</small>
+        </span>
+      </a>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation menu">
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+        <span class="nav-toggle-bar" aria-hidden="true"></span>
+      </button>
+
+      <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html#rooms">Rooms</a></li>
+          <li><a href="index.html#pool">Pool</a></li>
+          <li><a href="restoration.html">Restoration</a></li>
+          <li><a href="3d-tour.html" aria-current="page">3D Tour</a></li>
+          <li><a href="../visite-3d.html" class="lang-switch" lang="fr" hreflang="fr" aria-label="Version française">FR</a></li>
+          <li><a href="index.html#contact" class="nav-cta">Book / Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content">
+    <section class="section detail-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html" class="back-link">← Back to home</a>
+        </nav>
+
+        <div class="section-header">
+          <p class="eyebrow">Interactive 3D Model · Three.js · Measured layout</p>
+          <h1>Explore the château &amp; park in 3D</h1>
+          <p class="section-intro">
+            Switch between the <strong>exterior estate view</strong> (24.27&nbsp;m château, 12&nbsp;×&nbsp;6&nbsp;m pool, lime-tree driveway, historic lavoir and Sor river) and the <strong>1<sup>st</sup>-floor 3D cutaway</strong> built directly from our centimetre-measured architectural survey.
+          </p>
+        </div>
+
+        <div class="tour-layout">
+          <div class="card tour-stage-card">
+            <div class="tour-toolbar" role="toolbar" aria-label="3D view controls">
+              <div class="tour-toolbar-group">
+                <button type="button" id="mode-estate" class="tour-chip" aria-pressed="true">The Estate (Exterior)</button>
+                <button type="button" id="mode-floor1" class="tour-chip" aria-pressed="false">3D Plan · 1<sup>st</sup> Floor</button>
+              </div>
+              <div class="tour-toolbar-group">
+                <button type="button" id="toggle-night" class="tour-chip" aria-pressed="false">✦ Starry night</button>
+                <button type="button" id="reset-cam" class="tour-chip">↺ Reset view</button>
+              </div>
+            </div>
+
+            <div id="stage-3d" class="stage-3d" role="region" aria-label="Interactive 3D scene of Château Belle au Bois Dormant"></div>
+
+            <p class="tour-hint">
+              Drag to orbit · Scroll or pinch to zoom · Click any golden marker (or pick from the sidebar) to focus on a space.
+            </p>
+          </div>
+
+          <aside class="tour-sidebar" aria-label="3D points of interest">
+            <div class="card" aria-live="polite">
+              <p id="poi-tag" class="card-tag">19th century · 473 m²</p>
+              <h2 id="poi-title" class="card-heading">Main Château (24.3 m)</h2>
+              <p id="poi-desc">
+                Central stone body (14.28 m) flanked by two 2-storey corner towers (4.96 m and 5.03 m), five dormer windows and Dourgne slate roofs.
+              </p>
+            </div>
+
+            <div class="card">
+              <h2 class="card-heading">Points of interest</h2>
+              <div id="poi-list" class="poi-list"></div>
+            </div>
+
+            <div class="card">
+              <p class="card-tag">Living model</p>
+              <h2 class="card-heading">Growing with the restoration</h2>
+              <p class="price-note">
+                This stylised 3D scale model helps you picture the estate's proportions and room layout. Ground floor, 2<sup>nd</sup> floor and detailed interior scans can be added as restoration progresses.
+              </p>
+              <a href="index.html#contact" class="text-link">Ask a question or book →</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">Château Belle au Bois Dormant</p>
+        <p class="footer-sub">Formerly Château Fontguitard · 1 Chemin de Fontguitard, 81580 Cambounet-sur-le-Sor (Tarn, France)</p>
+      </div>
+      <p class="footer-copy">© <span id="year">2026</span> Château Belle au Bois Dormant — Historic estate under restoration.</p>
+    </div>
+  </footer>
+
+  <script src="../app.js" defer></script>
+  <script type="module" src="../tour-3d.js"></script>
+</body>
+</html>

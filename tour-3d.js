@@ -98,11 +98,11 @@ const POI_DATA = {
     },
     {
       id: 'pool',
-      label: isEn ? 'NE Turret, Fountain, Overhang & Pool' : 'Tour ronde, fontaine, débordement & piscine',
-      tag: isEn ? 'Weathered basin · Extended NE enclosure' : 'Bassin délabré · Enclos NE & mur NO',
+      label: isEn ? 'NE Turret, Overhang, Kitchen Door & Pool' : 'Tour ronde, débordement, cuisine & piscine',
+      tag: isEn ? 'Zinc lean-to roof · Kitchen door · Pool' : 'Toit zinc · Porte cuisine · Piscine',
       desc: isEn
-        ? 'On the NE side sit the lower round corner turret (whose ground-floor door opens onto outdoor-access toilets), the shower/WC overhang (glass door underneath), T2\'s wall-mounted heat pump below its high closet window, and the weathered circular stone fountain in the garden. Beyond lies the extended NE pool enclosure with NW cadastral wall, 2 SE gates, laurel, pump shed and circular terraced well.'
-        : 'Côté NE : petite tour ronde (dont la porte au RDC donne accès à des toilettes « extérieures »), débordement douche/toilette (porte vitrée en dessous), pompe à chaleur murale sous la fenêtre haute de T2 et fontaine circulaire délabrée. Plus loin : enclos piscine allongé au NE, mur cadastral NO, 2 accès SE, laurier, cabanon pompe et puits terrassé.',
+        ? 'On the NE flank: the round corner turret (outdoor-access toilet door at ground floor, narrow WC window above) and cantilevered timber-framed overhang (diamond-lattice shower window) share a continuous zinc lean-to roof beneath the NE roof dormer. Underneath sit the glass kitchen door with blue-grey shutters and, to its right (NW), the ground-floor toilet window beneath a 1st-floor French window. Beyond lie the weathered circular fountain and the extended NE pool enclosure.'
+        : 'Sur la face NE : la petite tour ronde (porte blanche des toilettes extérieures au RDC, fenêtre étroite au 1er) et le débordement en encorbellement à pans de bois (fenêtre à losanges) partagent un toit appentis continu en zinc sous la lucarne NE. En dessous : la porte vitrée de la cuisine à volets gris-bleu et, à sa droite (NO), la fenêtre des toilettes du RDC sous une fenêtre du 1er étage. Plus loin : fontaine circulaire et enclos piscine.',
       pos: [POOL_POS[0], getElevation(POOL_POS[0], POOL_POS[1]) + 1.8, POOL_POS[1]],
       cam: [68, getElevation(68, -68) + 27, -68],
       target: [15, CHATEAU_Y + 1.5, -34]
@@ -128,6 +128,52 @@ const POI_DATA = {
       pos: [SHED_RIVER_POS[0], getElevation(SHED_RIVER_POS[0], SHED_RIVER_POS[1]) + 2.2, SHED_RIVER_POS[1]],
       cam: [64, getElevation(64, 68) + 28, 72],
       target: [SHED_RIVER_POS[0], getElevation(SHED_RIVER_POS[0], SHED_RIVER_POS[1]) + 1.0, SHED_RIVER_POS[1]]
+    }
+  ],
+  floor0: [
+    {
+      id: 'f0-hall',
+      label: isEn ? 'Main Entrance & Central Corridor' : 'Entrée principale & couloir central',
+      tag: isEn ? 'Ground floor · Main entrance & stairs' : 'Rez-de-chaussée · Entrée & escalier',
+      desc: isEn
+        ? 'Central ground-floor corridor directly beneath Hall H, entered through the front SE double door and leading to the main wooden staircase, the dining room, the kitchen, and the private SW apartment.'
+        : 'Couloir central du rez-de-chaussée superposé au hall H, accessible par la porte d\'entrée principale côté SE et desservant l\'escalier central, la salle à manger, la cuisine et l\'appartement privé SO.',
+      pos: [0, 1.2, 1.0],
+      cam: [0, 20, 18],
+      target: [0, 0.5, 0.5]
+    },
+    {
+      id: 'f0-dining-room',
+      label: isEn ? 'Dining Room & Pellet-Stove Bedroom (NE)' : 'Salle à manger & chambre poêle à pellets',
+      tag: isEn ? 'Narrow double door · Beneath C3 & T2' : 'Double porte étroite · Sous C3 & T2',
+      desc: isEn
+        ? 'The dining room (same width as the NE tower room) opens via a narrow double door into the ground-floor bedroom beneath T2, equipped with a bed and a pellet stove.'
+        : 'La salle à manger (dans le prolongement et de même largeur que la tour NE) communique par une double porte étroite avec la chambre du rez-de-chaussée sous T2, équipée d\'un lit et d\'un poêle à pellets.',
+      pos: [6.8, 1.2, 3.0],
+      cam: [15, 13, 15],
+      target: [6.5, 0.6, 2.8]
+    },
+    {
+      id: 'f0-kitchen',
+      label: isEn ? 'Kitchen, Shower, WC & Rear Corridor' : 'Cuisine, douche, toilette & petit couloir',
+      tag: isEn ? 'Gas stove (East corner) · Glass garden door' : 'Cuisinière gaz (coin E) · Porte vitrée NE',
+      desc: isEn
+        ? 'Kitchen with its glass door opening onto the NE garden under the overhang and a gas stove in the east corner (beneath C4a). A small corridor leads directly off the kitchen to the shower room (beneath S1) and toilet (beneath C4b, with its NE window).'
+        : 'Cuisine ouverte sur le jardin NE par la porte vitrée sous le débordement, avec la cuisinière à gaz dans le coin est (sous C4a). Un petit couloir communiquant directement avec la cuisine dessert les portes de la douche (sous S1) et de la toilette (sous C4b, avec fenêtre NE).',
+      pos: [4.2, 1.2, -2.5],
+      cam: [13, 13, -10],
+      target: [4.2, 0.6, -2.5]
+    },
+    {
+      id: 'f0-apt',
+      label: isEn ? 'Private SW Apartment (Merged C1+C2 & T1)' : 'Appartement privé SO (C1+C2 fusionnés & T1)',
+      tag: isEn ? 'Ground floor · Private occupied wing' : 'Rez-de-chaussée · Aile privée occupée',
+      desc: isEn
+        ? 'Private ground-floor apartment occupying the SW tower volume (beneath T1) and the merged volume beneath C1 and C2.'
+        : 'Appartement privé du rez-de-chaussée occupant la tour SO (sous T1) et le grand volume fusionné correspondant à C1 et C2.',
+      pos: [-5.5, 1.2, 0.5],
+      cam: [-15, 14, 15],
+      target: [-5.5, 0.6, 0.5]
     }
   ],
   floor1: [
@@ -1365,13 +1411,14 @@ estateGroup.add(createDrapedHedge([[-5.33, -17.43], [-1.74, -22.67]], 1.75, 0.85
 // Hedge on the NE side of the roundabout (43°34'42.62"N 2°06'52.96"E -> 43°34'42.51"N 2°06'53.45"E)
 estateGroup.add(createDrapedHedge([[10.35, 1.4], [21.33, 4.8]], 1.85, 1.0));
 
-// Small garden path bordered by a hedge (43°34'42.59"N 2°06'53.52"E -> 43°34'42.98"N 2°06'54.01"E)
+// Small garden path bordered on BOTH sides (East/SE & West/NW) by hedges (43°34'42.59"N 2°06'53.52"E -> 43°34'42.98"N 2°06'54.01"E)
 const smallGardenPathPts = [
   [22.9, 2.33],
   [33.88, -9.71]
 ];
 estateGroup.add(createDrapedRibbon(smallGardenPathPts, 1.8, 0.12, matDirt, 2.0));
-estateGroup.add(createDrapedHedge([[24.1, 3.4], [35.1, -8.6]], 1.7, 0.85));
+estateGroup.add(createDrapedHedge([[24.1, 3.4], [35.1, -8.6]], 1.7, 0.85));     // East / SE side hedge
+estateGroup.add(createDrapedHedge([[21.7, 1.23], [32.68, -10.81]], 1.7, 0.85)); // West / NW side hedge
 
 // 7. PRIVATE DRIVEWAY (EXACT 2014 GOOGLE EARTH CURVE TO ROUNDABOUT) + BIFURCATION STOPPING AT CABANON #2
 const privateDrivePts = [
@@ -1408,8 +1455,8 @@ roundaboutIsland.receiveShadow = true;
 estateGroup.add(roundaboutOuter, roundaboutIsland);
 
 const islandPlants = [
-  [0, 0, 0.92, false], [-1.05, 0.72, 0.62, true], [1.0, 0.78, 0.70, false],
-  [0.88, -0.88, 0.60, true], [-0.92, -0.82, 0.68, false], [0.1, 1.3, 0.50, true]
+  [-1.05, 0.72, 0.62, true], [1.0, 0.78, 0.70, false],
+  [0.88, -0.88, 0.60, true], [-0.92, -0.82, 0.68, false], [0.1, 1.3, 0.50, true], [0, -1.15, 0.55, false]
 ];
 for (const [px, pz, s, isFlower] of islandPlants) {
   const bush = new THREE.Mesh(new THREE.DodecahedronGeometry(s, 1), isFlower ? matFlower : matShrub);
@@ -1418,6 +1465,25 @@ for (const [px, pz, s, isFlower] of islandPlants) {
   bush.castShadow = true;
   estateGroup.add(bush);
 }
+
+// Two concrete columns standing inside the central planted flowerbed of the roundabout
+const rbColsGrp = new THREE.Group();
+rbColsGrp.position.set(ROUNDABOUT_POS[0], rbY + 0.32, ROUNDABOUT_POS[1]);
+rbColsGrp.rotation.y = AXIS_ANGLE;
+const matConcreteCol = new THREE.MeshStandardMaterial({ color: '#b4b2ac', roughness: 0.88 });
+for (const cx of [-0.85, 0.85]) {
+  const base = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.16, 0.46), matConcreteCol);
+  base.position.set(cx, 0.08, 0);
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.18, 1.85, 14), matConcreteCol);
+  shaft.position.set(cx, 1.06, 0);
+  shaft.castShadow = true;
+  shaft.receiveShadow = true;
+  const cap = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.14, 0.42), matConcreteCol);
+  cap.position.set(cx, 2.04, 0);
+  cap.castShadow = true;
+  rbColsGrp.add(base, shaft, cap);
+}
+estateGroup.add(rbColsGrp);
 
 // 8. COLLAPSED LAVOIR & STONE WELL (PUITS) ON THE OPPOSITE (NE) SIDE OF CHEMIN DE FONTGUITARD
 const lavoirGroup = new THREE.Group();
@@ -1488,48 +1554,30 @@ garDoor.position.set(-0.36, 1.25, 0);
 garageGroup.add(garFrame, garDoor);
 estateGroup.add(garageGroup);
 
-// Ground-floor entrance door for the gîte above the garage (staircase is directly inside!)
-const giteEntryGroup = new THREE.Group();
-giteEntryGroup.position.set(GITE_ENTRY_POS[0], getElevation(GITE_ENTRY_POS[0], GITE_ENTRY_POS[1]), GITE_ENTRY_POS[1]);
-giteEntryGroup.rotation.y = AXIS_ANGLE;
-const giteFrame = new THREE.Mesh(new THREE.BoxGeometry(0.28, 2.25, 1.25), matStoneTrim);
-giteFrame.position.set(-0.18, 1.12, 0);
-const giteDoor = new THREE.Mesh(new THREE.BoxGeometry(0.20, 2.08, 1.02), matWood);
-giteDoor.position.set(-0.26, 1.04, 0);
-const giteStep = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.16, 1.35), matStoneTrim);
-giteStep.position.set(-0.42, 0.08, 0);
-giteEntryGroup.add(giteFrame, giteDoor, giteStep);
-estateGroup.add(giteEntryGroup);
+// (Ground-floor gîte entrance door is included cleanly among the 3 flush doors left of the garage on the SW annex facade below)
 
-// Weathered dilapidated circular stone fountain/basin ("fontaine/bassin circulaire délabré") at GPS [21.11, -9.71]
+// Sunken ground-level circular stone basin ("bassin circulaire enfoncé dans le sol", no raised wall!) at GPS [21.11, -9.71]
 const fountainGroup = new THREE.Group();
 fountainGroup.position.set(FOUNTAIN_POS[0], getElevation(FOUNTAIN_POS[0], FOUNTAIN_POS[1]), FOUNTAIN_POS[1]);
-const fBase = new THREE.Mesh(new THREE.CylinderGeometry(2.15, 2.25, 0.28, 24), matStoneRuin);
-fBase.position.y = 0.14;
-fBase.receiveShadow = true;
-// Weathered broken circular stone rim (open arc showing dilapidated state)
-const fRimMain = new THREE.Mesh(new THREE.TorusGeometry(2.02, 0.22, 8, 24, Math.PI * 1.62), matStoneRuin);
-fRimMain.rotation.x = Math.PI / 2;
-fRimMain.position.y = 0.56;
-const fRimFallen = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.32, 0.42), matStoneRuin);
-fRimFallen.position.set(1.95, 0.18, 0.85);
-fRimFallen.rotation.set(0.18, 0.65, 0.24);
-const fWater = new THREE.Mesh(new THREE.CircleGeometry(1.86, 22), new THREE.MeshStandardMaterial({ color: '#455c4b', roughness: 0.45 }));
-fWater.rotation.x = -Math.PI / 2;
-fWater.position.y = 0.34;
-const fPedestal = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.48, 0.95, 12), matStoneRuin);
-fPedestal.position.y = 0.62;
-fPedestal.castShadow = true;
-const fBowl = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.35, 0.22, 14), matStoneRuin);
-fBowl.position.set(0.04, 1.12, -0.03);
-fBowl.rotation.z = 0.08;
-// Mossy shrubs growing around the dilapidated basin
-for (const [fx, fz, fs] of [[1.7, 1.2, 0.55], [-1.85, -0.95, 0.62], [0.4, -2.1, 0.48]]) {
-  const bush = new THREE.Mesh(new THREE.DodecahedronGeometry(fs, 0), matShrub);
-  bush.position.set(fx, fs * 0.55, fz);
-  fountainGroup.add(bush);
-}
-fountainGroup.add(fBase, fRimMain, fRimFallen, fWater, fPedestal, fBowl);
+// Flat stone coping ring flush with the lawn (no wall rising above ground)
+const fFlushRim = new THREE.Mesh(new THREE.RingGeometry(1.72, 2.08, 28), matStoneRuin);
+fFlushRim.rotation.x = -Math.PI / 2;
+fFlushRim.position.y = 0.08;
+fFlushRim.receiveShadow = true;
+// Dark recessed inner vertical shadow ring + mossy sunken basin interior
+const fShadowBand = new THREE.Mesh(
+  new THREE.RingGeometry(1.48, 1.73, 28),
+  new THREE.MeshStandardMaterial({ color: '#3b3c35', roughness: 0.95 })
+);
+fShadowBand.rotation.x = -Math.PI / 2;
+fShadowBand.position.y = 0.075;
+const fBasinFloor = new THREE.Mesh(
+  new THREE.CircleGeometry(1.50, 26),
+  new THREE.MeshStandardMaterial({ color: '#45584a', roughness: 0.52 })
+);
+fBasinFloor.rotation.x = -Math.PI / 2;
+fBasinFloor.position.y = 0.07;
+fountainGroup.add(fFlushRim, fShadowBand, fBasinFloor);
 estateGroup.add(fountainGroup);
 
 // =========================================================================
@@ -1539,29 +1587,102 @@ estateGroup.add(fountainGroup);
 const annexY = getElevation(-16, -12) - 0.6;
 const annexH = 4.85;
 const annexPitch = 0.22; // Gentle Occitanie canal-tile pitch (~12.6°), ridge +1.62 m above eaves
-const annexBody = createExtrudedPolygon(GEO_DATA.annexRing, annexH, annexY, matStone);
+// Align the IGN annex flush against BOTH the château's NW rear wall (zero gap!) and its NE wall (coplanar, never obscuring NE windows!)
+const seDirX = Math.sin(AXIS_ANGLE);
+const seDirZ = Math.cos(AXIS_ANGLE);
+const neDirX = Math.cos(AXIS_ANGLE);
+const neDirZ = -Math.sin(AXIS_ANGLE);
+const annexRingFlush = GEO_DATA.annexRing.map(([x, z], idx) => {
+  let nx = x, nz = z;
+  if (idx === 3 || idx === 4) { nx += seDirX * 0.95; nz += seDirZ * 0.95; } // Join flush against NW wall
+  if (idx === 0 || idx === 1 || idx === 4 || idx === 5) { nx -= neDirX * 1.40; nz -= neDirZ * 1.40; } // Flush with NE wall
+  return [nx, nz];
+});
+const annexBody = createExtrudedPolygon(annexRingFlush, annexH, annexY, matStone);
 estateGroup.add(annexBody);
 
+// Helper: place flush ground-floor doors & 1st-floor shuttered windows along an annex facade segment p0 -> p1
+function addAnnexFacadeOpenings(p0, p1, doorTs, winTs) {
+  const [x0, z0] = p0;
+  const [x1, z1] = p1;
+  const dx = x1 - x0;
+  const dz = z1 - z0;
+  const len = Math.hypot(dx, dz);
+  // Outward normal for clockwise annexRingFlush vertices: (-dz/len, +dx/len)
+  const nx = -dz / len;
+  const nz = dx / len;
+  const rotY = Math.atan2(nx, nz);
+
+  for (const t of doorTs) {
+    const px = x0 + dx * t + nx * 0.04;
+    const pz = z0 + dz * t + nz * 0.04;
+    const py = getElevation(px, pz);
+    const dGrp = new THREE.Group();
+    dGrp.position.set(px, py, pz);
+    dGrp.rotation.y = rotY;
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(1.18, 2.22, 0.16), matStoneTrim);
+    frame.position.y = 1.11;
+    const leaf = new THREE.Mesh(new THREE.BoxGeometry(0.96, 2.08, 0.20), matWood);
+    leaf.position.set(0, 1.04, 0.02);
+    const step = new THREE.Mesh(new THREE.BoxGeometry(1.30, 0.14, 0.44), matStoneTrim);
+    step.position.set(0, 0.07, 0.18);
+    dGrp.add(frame, leaf, step);
+    estateGroup.add(dGrp);
+  }
+
+  for (const t of winTs) {
+    const px = x0 + dx * t + nx * 0.05;
+    const pz = z0 + dz * t + nz * 0.05;
+    const win = createFrenchWindow(0.94, 1.38, false);
+    win.position.set(px, annexY + 3.45, pz);
+    win.rotation.y = rotY;
+    estateGroup.add(win);
+  }
+}
+
+// SW ("face sud") annex facade (seg 2: NW [-32.24,-13.75] -> SE [-10.45,0.98]):
+//   - 3 ground-floor doors to the left (NW) of the garage door (t = 0.14, 0.34, 0.54; t=0.54 is the gîte door)
+//   - 6 first-floor shuttered windows evenly distributed along the full SW facade
+addAnnexFacadeOpenings(
+  annexRingFlush[2],
+  annexRingFlush[3],
+  [0.14, 0.34, 0.54],
+  [0.10, 0.25, 0.40, 0.56, 0.72, 0.87]
+);
+
+// NE ("face nord-est") annex facade (continuous straight wall from SE [-2.93,-9.89] -> NW [-24.43,-24.71]):
+//   - 3 ground-floor doors + 6 first-floor shuttered windows evenly distributed along the NE facade
+addAnnexFacadeOpenings(
+  annexRingFlush[4],
+  annexRingFlush[1],
+  [0.22, 0.50, 0.78],
+  [0.12, 0.27, 0.42, 0.58, 0.73, 0.88]
+);
+
 const annexRoofGroup = new THREE.Group();
-annexRoofGroup.position.set(-16.9, annexY + annexH, -13.1);
+annexRoofGroup.position.set(
+  -16.9 + seDirX * 0.45 - neDirX * 0.72,
+  annexY + annexH,
+  -13.1 + seDirZ * 0.45 - neDirZ * 0.72
+);
 annexRoofGroup.rotation.y = AXIS_ANGLE;
-const annexRoofSW = new THREE.Mesh(new THREE.BoxGeometry(7.7, 0.24, 25.0), matTile);
-annexRoofSW.position.set(-3.65, 0.82, 0);
+const annexRoofSW = new THREE.Mesh(new THREE.BoxGeometry(7.0, 0.24, 26.0), matTile);
+annexRoofSW.position.set(-3.35, 0.76, 0);
 annexRoofSW.rotation.z = annexPitch;
 annexRoofSW.castShadow = true;
 annexRoofSW.receiveShadow = true;
-const annexRoofNE = new THREE.Mesh(new THREE.BoxGeometry(7.7, 0.24, 25.0), matTile);
-annexRoofNE.position.set(3.65, 0.82, 0);
+const annexRoofNE = new THREE.Mesh(new THREE.BoxGeometry(7.0, 0.24, 26.0), matTile);
+annexRoofNE.position.set(3.35, 0.76, 0);
 annexRoofNE.rotation.z = -annexPitch;
 annexRoofNE.castShadow = true;
 annexRoofNE.receiveShadow = true;
-const annexRidge = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 25.1, 8), matTile);
+const annexRidge = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 26.1, 8), matTile);
 annexRidge.rotation.x = Math.PI / 2;
-annexRidge.position.set(0, 1.66, 0);
+annexRidge.position.set(0, 1.54, 0);
 const gableGeo = new THREE.BufferGeometry();
 gableGeo.setAttribute('position', new THREE.Float32BufferAttribute([
-  -7.2, 0, -12.3,  7.2, 0, -12.3,  0, 1.62, -12.3,
-  7.2, 0, -12.3,  -7.2, 0, -12.3,  0, 1.62, -12.3
+  -6.6, 0, -12.8,  6.6, 0, -12.8,  0, 1.50, -12.8,
+  6.6, 0, -12.8,  -6.6, 0, -12.8,  0, 1.50, -12.8
 ], 3));
 gableGeo.computeVertexNormals();
 const gableNW = new THREE.Mesh(gableGeo, matStone);
@@ -1677,10 +1798,16 @@ for (let i = -2; i <= 2; i++) {
 // - NE dormer (i=+1): classic mullioned dormer
 for (let i = -1; i <= 1; i++) {
   const rearDormer = createArchedDormer(i === 0);
-  rearDormer.position.set(i * 3.8, centralH + 1.15, -(centralD / 2 - 0.55));
+  rearDormer.position.set(i * 4.2, centralH + 1.15, -(centralD / 2 - 0.55));
   rearDormer.rotation.y = Math.PI;
   chateau.add(rearDormer);
 }
+
+// 1 arched stone dormer on the NE hipped roof slope (above the cantilevered overhang & round turret, matching NE facade photo!)
+const neRoofDormer = createArchedDormer(false);
+neRoofDormer.position.set(centralW / 2 - 0.55, centralH + 1.15, -2.15);
+neRoofDormer.rotation.y = Math.PI / 2;
+chateau.add(neRoofDormer);
 
 // SYMMETRICAL 5-BAY SE FRONT FACADE: 2 windows LEFT + centered entrance door + 2 windows RIGHT!
 const bayXs = [-5.2, -2.6, 0, 2.6, 5.2];
@@ -1884,75 +2011,162 @@ const bedLeftSide = createFlowerbed(1.15, 6.8, 6);
 bedLeftSide.position.set(-12.72, 0, centralD / 2 - 1.6);
 chateau.add(bedLeftFront, bedLeftSide);
 
-// NE FLANK (RIGHT / KITCHEN SIDE, FACING POOL PARCEL 0180):
-// 1) SMALL ROUND CORNER TURRET: LOWER ROOF (BELOW SQUARE TOWER EAVE) + GROUND-FLOOR DOOR!
+// NE FLANK (RIGHT / KITCHEN SIDE, FACING POOL PARCEL 0180 — MATCHING 20250625_215236.jpg!):
+// 1) SMALL ROUND CORNER TURRET (NO conical roof! Shares continuous zinc lean-to roof with overhang!)
 const roundTurret = new THREE.Group();
-roundTurret.position.set(centralW / 2 + 1.45, 0, 0.85);
-const turretR = 1.65;
-const turretH = 5.85; // Lower than square tower (9.75 m) so roof peak (8.65 m) sits cleanly below square tower roof!
-const turretBody = new THREE.Mesh(new THREE.CylinderGeometry(turretR, turretR * 1.03, turretH, 24), matStone);
+roundTurret.position.set(centralW / 2 + 0.55, 0, -0.15);
+const turretR = 1.22;
+const turretH = 6.02; // Stops right beneath the shared zinc lean-to roof below the main château cornice
+const turretBody = new THREE.Mesh(new THREE.CylinderGeometry(turretR, turretR * 1.02, turretH, 24), matStone);
 turretBody.position.y = turretH / 2;
 turretBody.castShadow = true;
 turretBody.receiveShadow = true;
-const turretBelt = new THREE.Mesh(new THREE.CylinderGeometry(turretR + 0.08, turretR + 0.08, 0.16, 24), matStoneTrim);
-turretBelt.position.y = 3.25;
-const turretCornice = new THREE.Mesh(new THREE.CylinderGeometry(turretR + 0.22, turretR + 0.12, 0.24, 24), matStoneTrim);
-turretCornice.position.y = turretH + 0.06;
-const turretRoof = new THREE.Mesh(new THREE.ConeGeometry(turretR + 0.26, 2.75, 24), matSlate);
-turretRoof.position.y = turretH + 0.18 + 1.375;
-turretRoof.castShadow = true;
-const turretFinial = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.05, 0.55, 8), matZinc);
-turretFinial.position.y = turretH + 3.15;
 
-// Ground-floor wooden door on the NW side of the round turret (right under the overhang where the removed pillar was)
-const tDoorGrp = new THREE.Group();
-tDoorGrp.rotation.y = 1.12; // Points NW toward the overhang courtyard
-const tDoorFrame = new THREE.Mesh(new THREE.BoxGeometry(0.18, 2.25, 1.08), matStoneTrim);
-tDoorFrame.position.set(turretR - 0.04, 1.12, 0);
-const tDoorLeaf = new THREE.Mesh(new THREE.BoxGeometry(0.14, 2.12, 0.90), matWood);
-tDoorLeaf.position.set(turretR + 0.02, 1.06, 0);
-const tDoorStep = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.14, 1.2), matStoneTrim);
-tDoorStep.position.set(turretR + 0.16, 0.07, 0);
-tDoorGrp.add(tDoorFrame, tDoorLeaf, tDoorStep);
-// Upper-floor small turret window
-const twFrame = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.18, 0.70), matStoneTrim);
-twFrame.position.set(turretR - 0.04, 4.45, 0);
-const twGlass = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.08, 0.58), matGlass);
-twGlass.position.set(turretR - 0.01, 4.45, 0);
-
-roundTurret.add(turretBody, turretBelt, turretCornice, turretRoof, turretFinial, tDoorGrp, twFrame, twGlass);
+// Ground-floor white wooden door for outdoor-access toilets ("toilettes extérieures") facing NE
+const tDoorFrame = new THREE.Mesh(new THREE.BoxGeometry(0.16, 2.05, 0.96), matStoneTrim);
+tDoorFrame.position.set(turretR - 0.05, 1.02, -0.18);
+const tDoorLeaf = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.92, 0.80), matShutter);
+tDoorLeaf.position.set(turretR + 0.01, 0.98, -0.18);
+// 1st-floor narrow vertical WC window on the round turret
+const twFrame = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.92, 0.44), matStoneTrim);
+twFrame.position.set(turretR - 0.04, 4.90, -0.15);
+const twGlass = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.80, 0.32), matGlass);
+twGlass.position.set(turretR, 4.90, -0.15);
+roundTurret.add(turretBody, tDoorFrame, tDoorLeaf, twFrame, twGlass);
 chateau.add(roundTurret);
 
-// 2) STRUCTURAL OVERHANG ("DÉBORDEMENT" — NO BALCONY!) WITH SHOWER & TOILET ABOVE + GLASS DOOR BELOW!
-// Supported on NW corner pillar only (SE side rests directly on the round turret — no pillar glued to turret!)
+// Masonry outdoor barbecue ("barbecue en pierre/brique") clearly standing in front of the round turret, just left of the white toilet door!
+const bbqGrp = new THREE.Group();
+bbqGrp.position.set(centralW / 2 + 2.08, 0, 0.30);
+const matBbqDark = new THREE.MeshStandardMaterial({ color: '#3b3733', roughness: 0.92 });
+// Two side masonry legs + horizontal stone worktable slab
+for (const lz of [-0.46, 0.46]) {
+  const leg = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.86, 0.14), matStoneRuin);
+  leg.position.set(0, 0.43, lz);
+  leg.castShadow = true;
+  bbqGrp.add(leg);
+}
+const bbqTable = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.11, 1.18), matStoneTrim);
+bbqTable.position.set(0, 0.89, 0);
+bbqTable.castShadow = true;
+// Firebox walls & dark hearth opening facing NE (+X)
+const bbqFirebox = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.62, 0.72), matStoneRuin);
+bbqFirebox.position.set(-0.04, 1.25, 0);
+bbqFirebox.castShadow = true;
+const bbqOpening = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.44, 0.48), matBbqDark);
+bbqOpening.position.set(0.22, 1.22, 0);
+// Tapered masonry hood + flue stack
+const bbqHood = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.42, 0.62, 4), matBbqDark);
+bbqHood.rotation.y = Math.PI / 4;
+bbqHood.position.set(-0.04, 1.86, 0);
+bbqHood.castShadow = true;
+const bbqFlue = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.42, 0.24), matBbqDark);
+bbqFlue.position.set(-0.04, 2.34, 0);
+bbqGrp.add(bbqTable, bbqFirebox, bbqOpening, bbqHood, bbqFlue);
+chateau.add(bbqGrp);
+
+// 2) CANTILEVERED TIMBER-FRAMED 1ST-FLOOR OVERHANG ("DÉBORDEMENT" — NO PILLARS!) + CONTINUOUS ZINC LEAN-TO ROOF!
 const neOverhang = new THREE.Group();
-neOverhang.position.set(centralW / 2 + 1.55, 0, -2.9);
-const nwOverhangCol = new THREE.Mesh(new THREE.BoxGeometry(0.36, 3.25, 0.36), matStoneTrim);
-nwOverhangCol.position.set(1.35, 1.62, -2.1);
-nwOverhangCol.castShadow = true;
-neOverhang.add(nwOverhangCol);
-const overhangSlab = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.26, 4.9), matStoneTrim);
-overhangSlab.position.set(0, 3.28, 0);
+neOverhang.position.set(centralW / 2 + 0.88, 0, -2.55);
+const matTimberTrim = new THREE.MeshStandardMaterial({ color: '#9c9282', roughness: 0.86 });
+const matZincRoof = new THREE.MeshStandardMaterial({ color: '#8f989e', roughness: 0.46, metalness: 0.42 });
+
+// Cantilevered base slab + wooden corbel dentils ("corbeaux") underneath (no support posts!)
+const overhangSlab = new THREE.Mesh(new THREE.BoxGeometry(1.92, 0.22, 3.05), matStoneTrim);
+overhangSlab.position.set(0, 3.22, 0);
 overhangSlab.castShadow = true;
-const upperBathVolume = new THREE.Mesh(new THREE.BoxGeometry(3.0, 2.85, 4.7), matStone);
-upperBathVolume.position.set(0, 4.82, 0);
+for (let k = -4; k <= 4; k++) {
+  const corbel = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.24, 0.12), matTimberTrim);
+  corbel.position.set(0.82, 3.02, k * 0.34);
+  neOverhang.add(corbel);
+}
+// Timber-framed plastered 1st-floor shower/WC overhang box
+const upperBathVolume = new THREE.Mesh(new THREE.BoxGeometry(1.80, 2.75, 2.95), matStone);
+upperBathVolume.position.set(0, 4.68, 0);
 upperBathVolume.castShadow = true;
 upperBathVolume.receiveShadow = true;
-const upperBathRoof = new THREE.Mesh(new THREE.BoxGeometry(3.35, 0.22, 5.0), matSlate);
-upperBathRoof.position.set(0.08, 6.36, 0);
-upperBathRoof.rotation.z = -0.18;
-upperBathRoof.castShadow = true;
-const bathWin = createFrenchWindow(0.85, 1.25, false);
-bathWin.position.set(1.52, 4.9, 0);
-bathWin.rotation.y = Math.PI / 2;
-neOverhang.add(overhangSlab, upperBathVolume, upperBathRoof, bathWin);
+// Vertical & horizontal half-timbering bands on the NE face
+for (const tz of [-1.42, -0.58, 0.58, 1.42]) {
+  const post = new THREE.Mesh(new THREE.BoxGeometry(0.08, 2.75, 0.11), matTimberTrim);
+  post.position.set(0.90, 4.68, tz);
+  neOverhang.add(post);
+}
+const sillBeam = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.12, 2.98), matTimberTrim);
+sillBeam.position.set(0.90, 3.92, 0);
+neOverhang.add(sillBeam);
+
+// Diamond-lattice double window ("fenêtre à croisillons losangés") centered on the overhang NE face
+const ovWinGrp = new THREE.Group();
+ovWinGrp.position.set(0.93, 4.82, 0);
+const ovGlass = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.28, 1.04), matGlass);
+const ovFrameT = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.06, 1.12), matShutter);
+ovFrameT.position.y = 0.64;
+const ovFrameB = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.06, 1.12), matShutter);
+ovFrameB.position.y = -0.64;
+const ovFrameM = new THREE.Mesh(new THREE.BoxGeometry(0.11, 1.28, 0.05), matShutter);
+ovWinGrp.add(ovGlass, ovFrameT, ovFrameB, ovFrameM);
+for (const rotX of [0.68, -0.68]) {
+  for (const dz of [-0.26, 0.26]) {
+    const diag = new THREE.Mesh(new THREE.BoxGeometry(0.09, 1.18, 0.03), matShutter);
+    diag.position.set(0.01, 0, dz);
+    diag.rotation.x = rotX;
+    ovWinGrp.add(diag);
+  }
+}
+neOverhang.add(overhangSlab, upperBathVolume, ovWinGrp);
 chateau.add(neOverhang);
 
-// Glass French door ("porte vitrée") underneath the shower/toilet overhang!
-const overhangGlassDoor = createGlassDoor(1.45, 2.38);
-overhangGlassDoor.position.set(centralW / 2 + 0.04, 0, -2.9);
-overhangGlassDoor.rotation.y = Math.PI / 2;
-chateau.add(overhangGlassDoor);
+// Continuous gently-sloping zinc lean-to roof ("appentis en zinc") covering BOTH round turret AND cantilevered overhang!
+const sharedZincRoof = new THREE.Group();
+sharedZincRoof.position.set(centralW / 2 + 0.96, 6.18, -1.62);
+const zincSlope = new THREE.Mesh(new THREE.BoxGeometry(2.35, 0.14, 5.10), matZincRoof);
+zincSlope.rotation.z = -0.17;
+zincSlope.castShadow = true;
+zincSlope.receiveShadow = true;
+// Standing zinc ribs & decorative eaves bargeboard
+for (let r = -3; r <= 3; r++) {
+  const rib = new THREE.Mesh(new THREE.BoxGeometry(2.32, 0.05, 0.04), matZinc);
+  rib.position.set(0, 0.08, r * 0.78);
+  rib.rotation.z = -0.17;
+  sharedZincRoof.add(rib);
+}
+const eavesTrim = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.18, 5.12), matTimberTrim);
+eavesTrim.position.set(1.14, -0.22, 0);
+sharedZincRoof.add(zincSlope, eavesTrim);
+chateau.add(sharedZincRoof);
+
+// 3) GROUND-FLOOR KITCHEN GLASS DOOR ("PORTE VITRÉE DE LA CUISINE") WITH BLUE-GREY SHUTTERS UNDERNEATH OVERHANG!
+const kitchenDoorGrp = new THREE.Group();
+kitchenDoorGrp.position.set(centralW / 2 + 0.04, 0, -2.70);
+kitchenDoorGrp.rotation.y = Math.PI / 2;
+const kitchenDoor = createGlassDoor(1.18, 2.25);
+const matBlueShutter = new THREE.MeshStandardMaterial({ color: '#7a8ea3', roughness: 0.75 });
+for (const side of [-1, 1]) {
+  const ks = new THREE.Mesh(new THREE.BoxGeometry(0.54, 2.22, 0.06), matBlueShutter);
+  ks.position.set(side * 0.90, 1.12, 0.06);
+  kitchenDoorGrp.add(ks);
+}
+// Subtle warm interior kitchen glow behind the glass door
+const kitchenGlow = new THREE.Mesh(
+  new THREE.BoxGeometry(1.06, 2.12, 0.05),
+  new THREE.MeshStandardMaterial({ color: '#e6b86a', emissive: '#c9882c', emissiveIntensity: 0.35, roughness: 0.4 })
+);
+kitchenGlow.position.set(0, 1.12, -0.02);
+kitchenDoorGrp.add(kitchenDoor, kitchenGlow);
+chateau.add(kitchenDoorGrp);
+
+// 4) TO THE RIGHT (NW) OF THE KITCHEN DOOR & OVERHANG (FLUSH ON MAIN CHÂTEAU NE WALL):
+//   - Ground-floor toilet window ("fenêtre des toilettes") peeking above low garden bush
+const wcGroundWin = createFrenchWindow(0.72, 1.05, false);
+wcGroundWin.position.set(centralW / 2 + 0.04, 1.65, -4.85);
+wcGroundWin.rotation.y = Math.PI / 2;
+chateau.add(wcGroundWin);
+
+//   - 1st-floor French window with white shutter right (NW) of the overhang
+const neFirstWin = createFrenchWindow(1.02, 1.72, false);
+neFirstWin.position.set(centralW / 2 + 0.04, 4.85, -5.08);
+neFirstWin.rotation.y = Math.PI / 2;
+chateau.add(neFirstWin);
 
 // =========================================================================
 // 11. NEIGHBORING CONTEXT BUILDINGS (REAL IGN BD TOPO FOOTPRINTS — MUTED)
@@ -2031,17 +2245,102 @@ const nwCadastralWallPts = [
 estateGroup.add(createDrapedStoneWall(nwCadastralWallPts, 2.15, 0.44));
 
 // 3-sided iron pool fence connecting flush to the NW cadastral stone wall,
-// with TWO SE entrances: a single iron door in the south corner + a 2 m double gate in front of the pump shed!
+// with TWO SE entrances: 2 m double gate (grand portail) + open small iron gate in the south corner on SE side!
 const poolFencePts = [
   [38.5, -93.9],   // seg 0: NE side
   [58.0, -79.0],   // seg 1: SE side (55.3 m long — contains both SE entrances!)
-  [25.2, -34.5],   // seg 2: SW side
+  [25.2, -34.5],   // seg 2: SW side (lined with low trimmed hedge in front of pool)
   [5.2, -50.2]     // Meets NW cadastral stone wall on SW side of pool
 ];
 estateGroup.add(createDrapedFence(poolFencePts, [
   { segIdx: 1, tCenter: 0.65, width: 2.1, isDouble: true },   // Exact GPS grand portail piscine (43°34'44.31"N 2°06'54.12"E)
-  { segIdx: 1, tCenter: 0.93, width: 1.15, isDouble: false }  // Single iron door in south corner (SE side)
+  { segIdx: 1, tCenter: 0.93, width: 1.15, isDouble: false }  // Small iron door in south corner (SE side)
 ]));
+
+// Low trimmed green hedge along the NW half of the SW pool fence (visible in front of the pool on 20260614_084626.jpg)
+estateGroup.add(createDrapedHedge([[13.5, -43.7], [6.2, -49.4]], 1.05, 0.75));
+
+// Round garden trampoline with vertical safety net just SE of the SW pool gate + A-frame swing set ("balançoire") behind it!
+const TRAMPOLINE_POS = [29.2, -31.8];
+const SWING_POS = [34.2, -35.8];
+
+function createTrampoline() {
+  const g = new THREE.Group();
+  const r = 1.85;
+  const matMat = new THREE.MeshStandardMaterial({ color: '#1f2326', roughness: 0.85 });
+  const matPad = new THREE.MeshStandardMaterial({ color: '#2b4738', roughness: 0.75 });
+  const matNet = new THREE.MeshStandardMaterial({ color: '#2b3033', transparent: true, opacity: 0.34, side: THREE.DoubleSide, roughness: 0.9 });
+  const matSteel = new THREE.MeshStandardMaterial({ color: '#b5bec4', roughness: 0.4, metalness: 0.65 });
+
+  // Jumping mat & perimeter pad
+  const bed = new THREE.Mesh(new THREE.CylinderGeometry(r - 0.18, r - 0.18, 0.06, 24), matMat);
+  bed.position.y = 0.84;
+  bed.castShadow = true;
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(r - 0.08, 0.12, 8, 28), matPad);
+  rim.rotation.x = Math.PI / 2;
+  rim.position.y = 0.86;
+  // Steel frame legs & 6 safety-net poles
+  for (let i = 0; i < 6; i++) {
+    const a = (i / 6) * Math.PI * 2;
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.86, 6), matSteel);
+    leg.position.set(Math.cos(a) * (r - 0.08), 0.43, Math.sin(a) * (r - 0.08));
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.85, 6), matIron);
+    pole.position.set(Math.cos(a) * r, 1.76, Math.sin(a) * r);
+    g.add(leg, pole);
+  }
+  // Translucent safety enclosure net & top ring
+  const net = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 1.75, 24, 1, true), matNet);
+  net.position.y = 1.74;
+  const topRing = new THREE.Mesh(new THREE.TorusGeometry(r, 0.03, 6, 28), matIron);
+  topRing.rotation.x = Math.PI / 2;
+  topRing.position.y = 2.62;
+  g.add(bed, rim, net, topRing);
+  return g;
+}
+
+function createSwingSet() {
+  const g = new THREE.Group();
+  const matFrame = new THREE.MeshStandardMaterial({ color: '#6b4d32', roughness: 0.82 });
+  const matSeat = new THREE.MeshStandardMaterial({ color: '#c4523b', roughness: 0.7 });
+  const topY = 2.35;
+  const topBar = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 3.2, 8), matFrame);
+  topBar.rotation.z = Math.PI / 2;
+  topBar.position.y = topY;
+  topBar.castShadow = true;
+  g.add(topBar);
+  // Left & right A-frame legs
+  for (const sx of [-1.45, 1.45]) {
+    for (const sz of [-0.75, 0.75]) {
+      const len = Math.hypot(topY, Math.abs(sz));
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.055, len, 8), matFrame);
+      leg.position.set(sx, topY / 2, sz / 2);
+      leg.rotation.x = sz > 0 ? -Math.atan2(0.75, topY) : Math.atan2(0.75, topY);
+      leg.castShadow = true;
+      g.add(leg);
+    }
+  }
+  // Two suspended swings (ropes + seats)
+  for (const cx of [-0.58, 0.58]) {
+    for (const rx of [-0.20, 0.20]) {
+      const rope = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 1.75, 6), matStoneTrim);
+      rope.position.set(cx + rx, topY - 0.88, 0);
+      g.add(rope);
+    }
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.05, 0.22), matSeat);
+    seat.position.set(cx, topY - 1.76, 0);
+    g.add(seat);
+  }
+  return g;
+}
+
+const trampolineMesh = createTrampoline();
+trampolineMesh.position.set(TRAMPOLINE_POS[0], getElevation(TRAMPOLINE_POS[0], TRAMPOLINE_POS[1]) - 0.05, TRAMPOLINE_POS[1]);
+estateGroup.add(trampolineMesh);
+
+const swingMesh = createSwingSet();
+swingMesh.position.set(SWING_POS[0], getElevation(SWING_POS[0], SWING_POS[1]) - 0.05, SWING_POS[1]);
+swingMesh.rotation.y = AXIS_ANGLE + Math.PI / 2;
+estateGroup.add(swingMesh);
 
 // =========================================================================
 // 13. REAL IGN LiDAR HD VEGETATION (162 LASER-SCANNED TREES + EXACT CEDAR & 3 PRUNED LIMES)
@@ -2120,6 +2419,8 @@ lidarTrees.forEach(([tx, tz, th, tr], idx) => {
   if (distToPolyline(tx, tz, agriTrackPts) < 4.5) return;
   if (Math.hypot(tx - ROUNDABOUT_POS[0], tz - ROUNDABOUT_POS[1]) < 10.5) return;
   if (Math.hypot(tx - POOL_POS[0], tz - POOL_POS[1]) < 13.5) return;
+  if (Math.hypot(tx - TRAMPOLINE_POS[0], tz - TRAMPOLINE_POS[1]) < 4.5) return;
+  if (Math.hypot(tx - SWING_POS[0], tz - SWING_POS[1]) < 4.2) return;
   if (Math.hypot(tx - LAVOIR_POS[0], tz - LAVOIR_POS[1]) < 5.5) return;
   if (Math.hypot(tx - WELL_POS[0], tz - WELL_POS[1]) < 4.8) return;
   if (Math.hypot(tx - GATES_POS[0], tz - GATES_POS[1]) < 5.2) return;
@@ -2147,6 +2448,10 @@ lidarTrees.forEach(([tx, tz, th, tr], idx) => {
 //   -X = Sud-Ouest (tour gauche), +X = Nord-Est (tour droite + tourelle/débordement)
 //   +Z = Sud-Est (façade avant 5 fenêtres), -Z = Nord-Ouest (mur arrière + escalier)
 // =========================================================================
+const floor0Group = new THREE.Group();
+floor0Group.visible = false;
+scene.add(floor0Group);
+
 const floorGroup = new THREE.Group();
 floorGroup.visible = false;
 scene.add(floorGroup);
@@ -2406,7 +2711,7 @@ function addWallWithOpenings(x0, z0, x1, z1, t = 0.58, mat = matWallCut, opening
         winGrp.add(fM);
       }
       activeFloorTarget.add(winGrp);
-    } else if (op.type === 'door') {
+    } else if (op.type === 'door' || op.type === 'double-door') {
       // Lintel above doorway
       addWallSeg(ox0, oz0, ox1, oz1, t, mat, Math.max(0.15, WALL_H - DOOR_H), DOOR_H);
 
@@ -2422,28 +2727,52 @@ function addWallWithOpenings(x0, z0, x1, z1, t = 0.58, mat = matWallCut, opening
       jT.position.set(0, DOOR_H - 0.035, 0);
       dGrp.add(jL, jR, jT);
 
-      // Slightly ajar wooden door leaf + architectural floor swing arc
       const swing = op.swingDir ?? 1;
-      const hingeSide = op.hingeStart === false ? 1 : -1;
-      const leafW = Math.max(0.55, w - 0.12);
-      const leafPivot = new THREE.Group();
-      leafPivot.position.set(hingeSide * (w / 2 - 0.05), 0, swing * (t / 2));
-      leafPivot.rotation.y = hingeSide * swing * 0.95; // open ~55° matching floor swing arc!
-      const leaf = new THREE.Mesh(new THREE.BoxGeometry(leafW, DOOR_H - 0.08, 0.055), matDoorLeaf);
-      leaf.position.set(-hingeSide * (leafW / 2), (DOOR_H - 0.08) / 2 + 0.04, 0);
-      leaf.castShadow = true;
-      leafPivot.add(leaf);
-      dGrp.add(leafPivot);
+      if (op.type === 'double-door') {
+        // Symmetrical narrow double door (2 leaves + 2 quarter-circle floor swing arcs)
+        const leafW = Math.max(0.38, (w - 0.14) / 2);
+        for (const hingeSide of [-1, 1]) {
+          const leafPivot = new THREE.Group();
+          leafPivot.position.set(hingeSide * (w / 2 - 0.05), 0, swing * (t / 2));
+          leafPivot.rotation.y = hingeSide * swing * 0.90;
+          const leaf = new THREE.Mesh(new THREE.BoxGeometry(leafW, DOOR_H - 0.08, 0.05), matDoorLeaf);
+          leaf.position.set(-hingeSide * (leafW / 2), (DOOR_H - 0.08) / 2 + 0.04, 0);
+          leaf.castShadow = true;
+          leafPivot.add(leaf);
+          dGrp.add(leafPivot);
 
-      // Quarter-circle swing arc on the parquet floor
-      const arcPts = [];
-      for (let k = 0; k <= 12; k++) {
-        const a = (k / 12) * (Math.PI / 2);
-        const ax = hingeSide * (w / 2 - 0.05) - hingeSide * Math.cos(a) * leafW;
-        const az = swing * (t / 2) + swing * Math.sin(a) * leafW;
-        arcPts.push(new THREE.Vector3(ax, 0.085, az));
+          const arcPts = [];
+          for (let k = 0; k <= 10; k++) {
+            const a = (k / 10) * (Math.PI / 2);
+            const ax = hingeSide * (w / 2 - 0.05) - hingeSide * Math.cos(a) * leafW;
+            const az = swing * (t / 2) + swing * Math.sin(a) * leafW;
+            arcPts.push(new THREE.Vector3(ax, 0.085, az));
+          }
+          dGrp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(arcPts), matDoorSwing));
+        }
+      } else {
+        // Slightly ajar single wooden door leaf + architectural floor swing arc
+        const hingeSide = op.hingeStart === false ? 1 : -1;
+        const leafW = Math.max(0.55, w - 0.12);
+        const leafPivot = new THREE.Group();
+        leafPivot.position.set(hingeSide * (w / 2 - 0.05), 0, swing * (t / 2));
+        leafPivot.rotation.y = hingeSide * swing * 0.95; // open ~55° matching floor swing arc!
+        const leaf = new THREE.Mesh(new THREE.BoxGeometry(leafW, DOOR_H - 0.08, 0.055), matDoorLeaf);
+        leaf.position.set(-hingeSide * (leafW / 2), (DOOR_H - 0.08) / 2 + 0.04, 0);
+        leaf.castShadow = true;
+        leafPivot.add(leaf);
+        dGrp.add(leafPivot);
+
+        // Quarter-circle swing arc on the parquet floor
+        const arcPts = [];
+        for (let k = 0; k <= 12; k++) {
+          const a = (k / 12) * (Math.PI / 2);
+          const ax = hingeSide * (w / 2 - 0.05) - hingeSide * Math.cos(a) * leafW;
+          const az = swing * (t / 2) + swing * Math.sin(a) * leafW;
+          arcPts.push(new THREE.Vector3(ax, 0.085, az));
+        }
+        dGrp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(arcPts), matDoorSwing));
       }
-      dGrp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(arcPts), matDoorSwing));
       activeFloorTarget.add(dGrp);
     }
     cur = end;
@@ -2460,11 +2789,11 @@ function addWallWithOpenings(x0, z0, x1, z1, t = 0.58, mat = matWallCut, opening
 // 7 front windows: SW tower (1) + SW front room (2) + central corridor (1) + NE front room (2) + NE tower (1)
 addWallWithOpenings(-11.82, 5.64, 11.88, 5.64, 0.58, matWallCut, [
   { pos: 2.35, width: 0.96, type: 'window' },  // SW tower front window
-  { pos: 6.17, width: 0.96, type: 'window' },  // SW front room window 1
-  { pos: 8.59, width: 0.96, type: 'window' },  // SW front room window 2
-  { pos: 11.82, width: 0.96, type: 'window' }, // Central corridor window
-  { pos: 14.92, width: 0.96, type: 'window' }, // NE front room window 1
-  { pos: 17.57, width: 0.96, type: 'window' }, // NE front room window 2
+  { pos: 6.62, width: 0.96, type: 'window' },  // SW front room window 1 (X = -5.20)
+  { pos: 9.22, width: 0.96, type: 'window' },  // SW front room window 2 (X = -2.60)
+  { pos: 11.82, width: 0.96, type: 'window' }, // Central corridor window (X = 0.00)
+  { pos: 14.42, width: 0.96, type: 'window' }, // NE front room window 1 (X = +2.60)
+  { pos: 17.02, width: 0.96, type: 'window' }, // NE front room window 2 (X = +5.20)
   { pos: 21.25, width: 0.99, type: 'window' }  // NE tower front window
 ]);
 
@@ -2931,11 +3260,11 @@ addWallWithOpenings(-11.82, 5.64, 11.88, 5.64, 0.58, matWallCut, [
   { pos: 21.25, width: 0.99, type: 'window' }  // NE tower front window (APT renovation)
 ]);
 
-// Rear NW wall (Z = -5.64): 3 rear mansard dormers (SW dormer in D2, middle HIGH UP over stairs, NE dormer in APT)
+// Rear NW wall (Z = -5.64): 3 rear mansard dormers evenly & symmetrically spaced at X = -4.20, 0.00, +4.20 (matching exterior roof!)
 addWallWithOpenings(-7.14, -5.64, 7.14, -5.64, 0.58, matWallCut, [
-  { pos: 2.64, width: 0.96, type: 'window' },                         // Rear SW dormer (D2 storage room)
-  { pos: 7.14, width: 0.96, sill: 1.55, height: 0.92, type: 'window' }, // Rear MIDDLE dormer HIGH UP over staircase!
-  { pos: 10.94, width: 0.96, type: 'window' }                         // Rear NE dormer (APT renovation)
+  { pos: 2.94, width: 0.96, type: 'window' },                         // Rear SW dormer (X = -4.20, inside D2)
+  { pos: 7.14, width: 0.96, sill: 1.55, height: 0.92, type: 'window' }, // Rear MIDDLE dormer (X = 0.00, HIGH UP over E2 stairs!)
+  { pos: 11.34, width: 0.96, type: 'window' }                         // Rear NE dormer (X = +4.20, inside APT)
 ]);
 
 // SW Tower 3rd storey (G2 above T1) & SW rear exterior wall
@@ -2945,12 +3274,14 @@ addWallWithOpenings(-11.82, 0.72, -11.82, 5.64, 0.58, matWallCut, [
 addWallSeg(-11.82, 0.72, -6.85, 0.72, 0.58, matWallCut);
 addWallSeg(-6.85, -5.64, -6.85, 0.72, 0.58, matWallCut);
 
-// NE Tower 3rd storey (APT) & NE rear exterior wall
+// NE Tower 3rd storey (APT) & NE rear exterior wall (with the NE hipped-roof arched dormer facing NE!)
 addWallWithOpenings(11.88, 0.72, 11.88, 5.64, 0.58, matWallCut, [
   { pos: 2.45, width: 0.99, type: 'window' }
 ]);
 addWallSeg(6.85, 0.72, 11.88, 0.72, 0.58, matWallCut);
-addWallSeg(6.85, -5.64, 6.85, 0.72, 0.58, matWallCut);
+addWallWithOpenings(6.85, -5.64, 6.85, 0.72, 0.58, matWallCut, [
+  { pos: 3.50, width: 0.96, type: 'window' } // NE roof dormer above overhang/turret (matching NE facade photo!)
+]);
 
 // 2. INTERIOR PARTITIONS & EXACT DOORWAYS ON 2ND FLOOR
 // Wall between G2 (above T1) and P2 (small SW front room): COMMUNICATING DOOR ON THE SE SIDE!
@@ -2995,7 +3326,7 @@ addWallWithOpenings(-6.85, -1.65, -1.36, -1.65, 0.12, matPartition, [
   { pos: 4.35, width: 0.78, type: 'door', swingDir: -1 }  // Door into SDB2 shower room (staircase side)
 ]);
 
-// 3. CENTRAL STAIRWELL ARRIVAL (E2) WITH SAFETY RAILING & HIGH REAR MIDDLE DORMER
+// 3. CENTRAL STAIRWELL ARRIVAL (E2): arrives on SW side (-0.56), guardrail closes off NE side (+0.56)!
 const stair2Grp = new THREE.Group();
 stair2Grp.position.set(0, 0, -3.55);
 const wellVoid2 = new THREE.Mesh(
@@ -3006,12 +3337,12 @@ wellVoid2.position.set(0, 0.05, -0.15);
 stair2Grp.add(wellVoid2);
 for (let s = 0; s < 10; s++) {
   const step = new THREE.Mesh(new THREE.BoxGeometry(1.04, 0.16, 0.28), matWood);
-  step.position.set(0.56, 0.04 - s * 0.17, 1.38 - s * 0.28);
+  step.position.set(-0.56, 0.04 - s * 0.17, 1.38 - s * 0.28);
   stair2Grp.add(step);
 }
-// Wooden guardrail around open descending stairwell
+// Wooden guardrail closing off the NE half (+0.56) of the open stairwell
 const railFront = new THREE.Mesh(new THREE.BoxGeometry(1.12, 0.92, 0.08), matWood);
-railFront.position.set(-0.56, 0.52, 1.52);
+railFront.position.set(0.56, 0.52, 1.52);
 const railMid = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.92, 3.05), matWood);
 railMid.position.set(0, 0.52, 0);
 stair2Grp.add(railFront, railMid);
@@ -3056,8 +3387,15 @@ const prieDieu = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.82, 0.52), matVelv
 prieDieu.position.set(3.42, 0.44, 4.65);
 floor2Group.add(c2Dresser, c2Mirror, prieDieu);
 
-// SDB2 shower room (staircase side): shower in West corner (-2.85, -4.72), WC in North corner (-1.88, -4.92), sink
-addShowerTray(-2.85, -4.72);
+// SDB2 shower room (staircase side): clearly visible glass-enclosed shower in West corner (-2.88, -4.75), WC in North corner (-1.88, -4.92), sink
+addShowerTray(-2.88, -4.75);
+const sdb2GlassFront = new THREE.Mesh(new THREE.BoxGeometry(1.06, 1.95, 0.05), matWinGlass);
+sdb2GlassFront.position.set(-2.88, 1.04, -4.22);
+const sdb2GlassSide = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.95, 1.06), matWinGlass);
+sdb2GlassSide.position.set(-2.35, 1.04, -4.75);
+const sdb2ShowerCol = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.65, 8), matZinc);
+sdb2ShowerCol.position.set(-3.32, 1.15, -4.75);
+floor2Group.add(sdb2GlassFront, sdb2GlassSide, sdb2ShowerCol);
 addToilet(-1.88, -4.92, 0);
 addSink(-1.82, -2.95, -Math.PI / 2, false);
 
@@ -3091,7 +3429,7 @@ const floor2Labels = [
   ['G2', isEn ? 'SW Tower Room (above T1)' : 'Grande ch. SO (sur T1)', -9.3, 3.2],
   ['P2', isEn ? 'Small SW Bedroom' : 'Petite ch. SO', -5.2, 3.4],
   ['D2', isEn ? 'Storage Room (SW Dormer)' : 'Débarras (Lucarne SO)', -5.0, -3.5],
-  ['SDB2', isEn ? 'Shower Room (W shower · N WC)' : 'SDB (Douche O · WC N)', -2.5, -3.3],
+  ['SDB2', isEn ? 'Shower Room (W shower · N WC)' : 'SDB (Douche O · WC N)', -2.5, -2.4],
   ['H2', isEn ? 'SW Corridor' : 'Couloir SO', -4.0, -0.6],
   ['E2', isEn ? 'Stairs · High Dormer' : 'Escalier · Lucarne haute', 0.0, -2.6],
   ['M2', isEn ? 'Central 3-Dormer Room' : 'Ch. centrale (3 mansardes)', 0.0, 3.0],
@@ -3107,6 +3445,272 @@ for (const [ltr, cx, cz, isNorth] of floorCardinals) {
   sp.scale.set(2.4, 2.4, 1);
   sp.position.set(cx, 2.2, cz);
   floor2Group.add(sp);
+}
+
+// =========================================================================
+// MODE 4 : PLAN 3D DU REZ-DE-CHAUSSÉE (RDC — SUPERPOSÉ AU 1ER ÉTAGE)
+// =========================================================================
+activeFloorTarget = floor0Group;
+
+const matStoneFloor = new THREE.MeshStandardMaterial({ color: '#cec6b4', roughness: 0.78 });
+const matKitchenFloor = new THREE.MeshStandardMaterial({ color: '#d8d2c5', roughness: 0.65 });
+const matPlasterWhite = new THREE.MeshStandardMaterial({ color: '#f3f2ee', roughness: 0.92 });
+
+// Plinth & floor slabs (same footprint as 1st floor)
+addFloorSlab(-7.6, 7.6, -6.4, 6.35, -0.20, 0.36, matStoneTrim);
+addFloorSlab(-12.6, -7.0, 0.0, 6.35, -0.20, 0.36, matStoneTrim);
+addFloorSlab(7.0, 12.6, 0.0, 6.35, -0.20, 0.36, matStoneTrim);
+
+// Floors: stone hallway H0, parquet in dining/bedrooms/SW apartment, tiled kitchen & shower/WC
+addFloorSlab(-7.14, 7.14, -5.65, 5.65, 0.03, 0.06, matParquet);
+addFloorSlab(-11.82, -7.14, 0.72, 5.65, 0.03, 0.06, matParquet);
+addFloorSlab(7.14, 11.88, 0.72, 5.65, 0.03, 0.06, matParquet);
+addFloorSlab(-1.36, 1.36, -5.65, 5.65, 0.045, 0.04, matStoneFloor);       // Central hall H0
+addFloorSlab(1.36, 6.85, -2.75, 0.72, 0.045, 0.04, matKitchenFloor);      // Kitchen CUI
+addFloorSlab(1.36, 6.85, -5.35, -2.75, 0.045, 0.04, matTileFloor);        // SDB0 + C0 + WC0
+
+// 1. EXTERIOR STONE WALLS & GROUND-FLOOR DOORS / WINDOWS
+// Front SE wall (Z = +5.64): evenly distributed 5 central bays (-5.2, -2.6, 0, +2.6, +5.2) matching exterior facade!
+addWallWithOpenings(-11.82, 5.64, 11.88, 5.64, 0.58, matWallCut, [
+  { pos: 2.35, width: 0.96, type: 'window' },                         // SW tower (APT0) front window
+  { pos: 6.62, width: 0.96, type: 'window' },                         // Merged C1+C2 front window 1 (X = -5.20)
+  { pos: 9.22, width: 0.96, type: 'window' },                         // Merged C1+C2 front window 2 (X = -2.60)
+  { pos: 11.82, width: 1.32, type: 'door', swingDir: -1 },            // Main SE entrance door into H0 (X = 0.00)
+  { pos: 14.42, width: 0.96, type: 'window' },                        // Dining room SAM front window 1 (X = +2.60)
+  { pos: 17.02, width: 0.96, type: 'window' },                        // Dining room SAM front window 2 (X = +5.20)
+  { pos: 21.25, width: 1.10, type: 'window' }                         // NE tower (CH0 pellet-stove room) front window
+]);
+
+// Rear NW back wall (Z = -5.64)
+addWallSeg(-7.14, -5.64, 7.14, -5.64, 0.58, matWallCut);
+
+// SW Tower (APT0) & SW rear wall
+addWallWithOpenings(-11.82, 0.72, -11.82, 5.64, 0.58, matWallCut, [
+  { pos: 2.45, width: 0.96, type: 'window' }
+]);
+addWallSeg(-11.82, 0.72, -6.85, 0.72, 0.58, matWallCut);
+addWallWithOpenings(-6.85, -5.64, -6.85, 0.72, 0.58, matWallCut, [
+  { pos: 1.45, width: 0.96, type: 'window' }
+]);
+
+// NE Tower (CH0 — pellet stove bedroom): white plaster interior walls + NE side window
+addWallWithOpenings(11.88, 0.72, 11.88, 5.64, 0.58, matPlasterWhite, [
+  { pos: 2.45, width: 0.99, type: 'window' }
+]);
+addWallSeg(6.85, 0.72, 11.88, 0.72, 0.58, matPlasterWhite);
+
+// NE exterior wall behind NE tower (X = +6.85, Z from -5.64 to +0.72, len 6.36 m):
+//   - Ground-floor toilet window in WC0 (Z ≈ -4.55 -> pos = 1.09)
+//   - Glass kitchen door positioned further SE, cleanly BETWEEN the North-corner sink (Z = -2.35) & East-corner gas stove (Z = +0.16)!
+addWallWithOpenings(6.85, -5.64, 6.85, 0.72, 0.55, matWallCut, [
+  { pos: 1.09, width: 0.72, type: 'window' },                                 // WC0 NE ground-floor toilet window
+  { pos: 4.52, width: 1.16, type: 'door', swingDir: -1, hingeStart: false }   // Glass kitchen door opening OUTWARD (+X), hinged SE
+]);
+
+// 2. INTERIOR WALLS & EXACT GROUND-FLOOR DOORWAYS
+// Central corridor H0 walls (superposed to H at X = -1.36 & X = +1.36)
+addWallWithOpenings(-1.36, 5.64, -1.36, -5.64, 0.40, matWallCut, [
+  { pos: 2.84, width: 0.88, type: 'door', swingDir: 1 }               // Door into private SW apartment (merged C1+C2)
+]);
+// Condemned / sealed door directly opposite the kitchen door (X = -1.36, Z = -1.11) — closed leaf, no open swing!
+const sealedDoorGrp = new THREE.Group();
+sealedDoorGrp.position.set(-1.36, 0, -1.11);
+const sealedFrame = new THREE.Mesh(new THREE.BoxGeometry(0.46, DOOR_H, 0.96), matDoorLeaf);
+sealedFrame.position.y = DOOR_H / 2;
+const sealedLeaf = new THREE.Mesh(new THREE.BoxGeometry(0.48, DOOR_H - 0.10, 0.82), new THREE.MeshStandardMaterial({ color: '#5c4b3c', roughness: 0.85 }));
+sealedLeaf.position.y = (DOOR_H - 0.10) / 2 + 0.04;
+sealedDoorGrp.add(sealedFrame, sealedLeaf);
+floor0Group.add(sealedDoorGrp);
+
+addWallWithOpenings(1.36, 5.64, 1.36, -5.64, 0.40, matWallCut, [
+  { pos: 2.80, width: 1.12, type: 'double-door', swingDir: -1 },      // Narrow double door into Dining Room (SAM)
+  { pos: 6.75, width: 1.12, type: 'double-door', swingDir: -1 }       // Narrow double door into Kitchen (CUI)
+]);
+
+// SW private apartment: wall between T1 volume & merged C1+C2 volume (NO cross-wall between C1 and C2!)
+addWallWithOpenings(-6.85, 0.72, -6.85, 5.64, 0.52, matWallCut, [
+  { pos: 2.25, width: 0.88, type: 'door', swingDir: 1 }
+]);
+
+// Dividing wall between Dining Room (SAM) & Pellet-Stove Bedroom (CH0) at X = +6.85 (Z in [+0.72 .. +5.64]):
+//   Communicating NARROW DOUBLE DOOR ("double porte étroite") centered around Z = +3.15!
+addWallSeg(6.85, 0.72, 6.85, 2.55, 0.52, matWallCut);
+addWallSeg(6.85, 3.75, 6.85, 5.64, 0.52, matWallCut);
+addWallSeg(6.85, 2.55, 6.85, 3.75, 0.52, matWallCut, WALL_H - DOOR_H, DOOR_H); // Lintel over narrow double door
+// Two narrow wooden leaves (~0.54 m each) slightly ajar into CH0
+for (const [zHinge, rotSign] of [[2.60, -1], [3.70, 1]]) {
+  const leafPivot = new THREE.Group();
+  leafPivot.position.set(7.10, 0, zHinge);
+  leafPivot.rotation.y = rotSign * 0.75;
+  const leaf = new THREE.Mesh(new THREE.BoxGeometry(0.05, DOOR_H - 0.08, 0.54), matDoorLeaf);
+  leaf.position.set(0, (DOOR_H - 0.08) / 2 + 0.04, -rotSign * 0.27);
+  leaf.castShadow = true;
+  leafPivot.add(leaf);
+  floor0Group.add(leafPivot);
+}
+
+// Solid wall dividing Dining Room (SAM, Z > +0.72) & Kitchen (CUI, Z < +0.72) — NO door between SAM & CUI!
+addWallSeg(1.36, 0.72, 6.85, 0.72, 0.40, matWallCut);
+
+// Rear NE wet block (Z in [-5.64 .. -2.75], X in [+1.36 .. +6.85]):
+//   - SDB0 Shower (superposed to S1: X in [1.36 .. 3.40])
+//   - C0 Small corridor directly open to Kitchen (X in [3.40 .. 4.65]) giving access to SDB0 & WC0 doors!
+//   - WC0 Toilet (superposed to C4b: X in [4.65 .. 6.85])
+addWallSeg(1.36, -2.75, 3.40, -2.75, 0.14, matPartition);             // Kitchen/SDB0 wall
+addWallSeg(4.65, -2.75, 6.85, -2.75, 0.14, matPartition);             // Kitchen/WC0 wall (center X in [3.40..4.65] open to C0!)
+addWallWithOpenings(3.40, -5.64, 3.40, -2.75, 0.12, matPartition, [
+  { pos: 1.55, width: 0.74, type: 'door', swingDir: 1 }               // Door from C0 corridor into SDB0 shower
+]);
+addWallWithOpenings(4.65, -5.64, 4.65, -2.75, 0.12, matPartition, [
+  { pos: 1.55, width: 0.74, type: 'door', swingDir: -1 }              // Door from C0 corridor into WC0 toilet
+]);
+
+// 3. GROUND-FLOOR STAIRCASE ASCENDING AGAINST THE NE WALL (X = +0.56, turns opposite way!)
+const stair0Grp = new THREE.Group();
+stair0Grp.position.set(0, 0, -3.55);
+for (let s = 0; s < 12; s++) {
+  const stepUp = new THREE.Mesh(new THREE.BoxGeometry(1.04, 0.18, 0.27), matWood);
+  stepUp.position.set(0.56, 0.10 + s * 0.18, 1.52 - s * 0.27);
+  stepUp.castShadow = true;
+  stair0Grp.add(stepUp);
+}
+const rail0 = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.95, 3.0), matWood);
+rail0.position.set(0, 0.65, 0.25);
+stair0Grp.add(rail0);
+floor0Group.add(stair0Grp);
+
+// 4. GROUND-FLOOR FURNISHINGS
+// CH0 (Pellet-stove bedroom under T2): SINGLE bed + dark pellet stove ("poêle à pellets") in the NORTH corner (+X, -Z)!
+addBed(8.95, 2.15, false, 0);
+const stoveGrp = new THREE.Group();
+stoveGrp.position.set(11.05, 0.06, 1.42);
+stoveGrp.rotation.y = -Math.PI / 4;
+const matStove = new THREE.MeshStandardMaterial({ color: '#26292c', roughness: 0.55, metalness: 0.45 });
+const stoveBody = new THREE.Mesh(new THREE.BoxGeometry(0.56, 1.02, 0.52), matStove);
+stoveBody.position.y = 0.51;
+stoveBody.castShadow = true;
+const stoveFire = new THREE.Mesh(
+  new THREE.BoxGeometry(0.28, 0.30, 0.05),
+  new THREE.MeshStandardMaterial({ color: '#ff8a2b', emissive: '#e85d12', emissiveIntensity: 0.85 })
+);
+stoveFire.position.set(0, 0.52, 0.25);
+const stoveFlue = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.45, 10), matStove);
+stoveFlue.position.set(0, 1.72, -0.10);
+stoveGrp.add(stoveBody, stoveFire, stoveFlue);
+floor0Group.add(stoveGrp);
+
+// SAM (Dining Room): long antique wooden dining table + 6 chairs
+const dinTable = new THREE.Mesh(new THREE.BoxGeometry(2.55, 0.76, 1.15), matWood);
+dinTable.position.set(4.10, 0.42, 3.20);
+dinTable.castShadow = true;
+floor0Group.add(dinTable);
+for (const cx of [3.25, 4.10, 4.95]) {
+  for (const cz of [2.42, 3.98]) {
+    const ch = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.82, 0.44), matClosetWood);
+    ch.position.set(cx, 0.44, cz);
+    floor0Group.add(ch);
+  }
+}
+
+// CUI (Kitchen):
+//   - GAS STOVE ("cuisinière à gaz") on SE wall (X = 5.20, Z = +0.16) flanked on BOTH left & right by worktops!
+//   - SINK in the NORTH corner (X ≈ +6.08, Z ≈ -2.35) + WASHING MACHINE to its left/SW (X ≈ +5.18, Z ≈ -2.35)
+//   - NO central island: cupboards & worktops in WEST corner stopping cleanly BEFORE the SW door (Z < -1.60)!
+//   - FRIDGE & FREEZER in the SOUTH corner against the SE wall (X ≈ +2.02 & +2.78, Z ≈ +0.16)
+const gasStoveGrp = new THREE.Group();
+gasStoveGrp.position.set(5.20, 0.06, 0.16);
+const matSteelAppliance = new THREE.MeshStandardMaterial({ color: '#d9dde0', roughness: 0.35, metalness: 0.55 });
+const stoveRange = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.88, 0.68), matSteelAppliance);
+stoveRange.position.y = 0.44;
+stoveRange.castShadow = true;
+const ovenDoor = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.48, 0.05), matStove);
+ovenDoor.position.set(0, 0.36, -0.33);
+gasStoveGrp.add(stoveRange, ovenDoor);
+for (const [bx, bz] of [[-0.22, -0.14], [0.22, -0.14], [-0.22, 0.14], [0.22, 0.14]]) {
+  const burner = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.04, 12), matStove);
+  burner.position.set(bx, 0.89, bz);
+  gasStoveGrp.add(burner);
+}
+floor0Group.add(gasStoveGrp);
+// Worktops immediately to the LEFT (SW) and RIGHT (NE / East corner) of the gas stove!
+for (const [wx, ww] of [[4.12, 1.18], [6.14, 0.88]]) {
+  const base = new THREE.Mesh(new THREE.BoxGeometry(ww, 0.86, 0.64), matClosetWood);
+  base.position.set(wx, 0.46, 0.16);
+  const top = new THREE.Mesh(new THREE.BoxGeometry(ww + 0.04, 0.05, 0.68), matStoneTrim);
+  top.position.set(wx, 0.91, 0.16);
+  floor0Group.add(base, top);
+}
+
+// Sink in North corner (X = 6.08, Z = -2.35) + Washing Machine immediately to its left/SW (X = 5.18, Z = -2.35)
+const kitSinkUnit = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.86, 0.62), matShutter);
+kitSinkUnit.position.set(6.08, 0.46, -2.35);
+const kitSinkBasin = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.06, 0.42), matSteelAppliance);
+kitSinkBasin.position.set(6.08, 0.90, -2.35);
+const washer = new THREE.Group();
+washer.position.set(5.18, 0.06, -2.35);
+const washerBody = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.85, 0.60), matPorcelain);
+washerBody.position.y = 0.425;
+const washerDrum = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 0.05, 16), matStove);
+washerDrum.rotation.x = Math.PI / 2;
+washerDrum.position.set(0, 0.42, 0.30);
+washer.add(washerBody, washerDrum);
+floor0Group.add(kitSinkUnit, kitSinkBasin, washer);
+
+// Cupboards & worktops in the WEST corner — stops cleanly BEFORE the SW kitchen door (door is at Z in [-1.55 .. -0.67])!
+const westCounterN = new THREE.Mesh(new THREE.BoxGeometry(1.65, 0.88, 0.64), matClosetWood);
+westCounterN.position.set(2.45, 0.47, -2.35);
+const westTopN = new THREE.Mesh(new THREE.BoxGeometry(1.68, 0.05, 0.68), matStoneTrim);
+westTopN.position.set(2.45, 0.93, -2.35);
+const westCounterW = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.88, 0.82), matClosetWood);
+westCounterW.position.set(1.90, 0.47, -2.06);
+const westTopW = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.05, 0.86), matStoneTrim);
+westTopW.position.set(1.90, 0.93, -2.06);
+floor0Group.add(westCounterN, westTopN, westCounterW, westTopW);
+
+// Fridge & Freezer in the SOUTH corner against the SE wall (Z = +0.16)
+const fridge = new THREE.Mesh(new THREE.BoxGeometry(0.68, 1.88, 0.66), matPorcelain);
+fridge.position.set(2.02, 0.98, 0.16);
+fridge.castShadow = true;
+const freezer = new THREE.Mesh(new THREE.BoxGeometry(0.66, 1.52, 0.66), matPorcelain);
+freezer.position.set(2.78, 0.80, 0.16);
+freezer.castShadow = true;
+floor0Group.add(fridge, freezer);
+
+// SDB0 (under S1): full-width shower along the back SW wall (X = +1.56) + sink on NW wall on NE side near the door!
+const sdb0ShowerTray = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.12, 2.48), matShower);
+sdb0ShowerTray.position.set(2.04, 0.10, -4.08);
+const sdb0ShowerGlass = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.95, 1.65), matWinGlass);
+sdb0ShowerGlass.position.set(2.50, 1.04, -3.65);
+floor0Group.add(sdb0ShowerTray, sdb0ShowerGlass);
+addSink(2.96, -5.06, 0, false); // NW wall, NE side near the door
+
+// WC0 (under C4b): toilet against the NE wall (+X) + sink immediately to its right (SE side along NE wall)!
+addToilet(6.18, -4.75, -Math.PI / 2);
+addSink(6.22, -3.72, -Math.PI / 2, false);
+
+// APT0 (Private SW apartment: NO furniture shown — private!)
+
+// Floating room labels for Ground Floor (RDC)
+const floor0Labels = [
+  ['APT0', isEn ? 'Private Apt. (SW · C1+C2 merged)' : 'Appart. privé SO (C1+C2 fusionnés)', -5.2, 0.2],
+  ['H0', isEn ? 'Main Hall & Stairs' : 'Couloir central & escalier', 0.0, 2.2],
+  ['SAM', isEn ? 'Dining Room' : 'Salle à manger', 4.1, 3.2],
+  ['CH0', isEn ? 'Ground Bedroom (Pellet Stove)' : 'Ch. RDC (Poêle à pellets)', 9.4, 3.2],
+  ['CUI', isEn ? 'Kitchen (Gas Stove E)' : 'Cuisine (Cuisinière gaz E)', 4.2, -1.1],
+  ['SDB0', isEn ? 'Shower (under S1)' : 'Douche (sous S1)', 2.4, -4.2],
+  ['C0', isEn ? 'Corridor' : 'Couloir', 4.0, -4.1],
+  ['WC0', isEn ? 'Toilet (under C4b)' : 'Toilette (sous C4b)', 5.8, -4.2]
+];
+for (const [code, sub, rx, rz] of floor0Labels) {
+  const lbl = createRoomLabel(code, sub);
+  lbl.position.set(rx, 2.95, rz);
+  floor0Group.add(lbl);
+}
+for (const [ltr, cx, cz, isNorth] of floorCardinals) {
+  const sp = createCardinalSprite(ltr, isNorth);
+  sp.scale.set(2.4, 2.4, 1);
+  sp.position.set(cx, 2.2, cz);
+  floor0Group.add(sp);
 }
 
 activeFloorTarget = floorGroup;
@@ -3158,6 +3762,7 @@ function flyTo(camPos, targetPos) {
 }
 
 const btnEstate = document.getElementById('mode-estate');
+const btnFloor0 = document.getElementById('mode-floor0');
 const btnFloor1 = document.getElementById('mode-floor1');
 const btnFloor2 = document.getElementById('mode-floor2');
 const btnPan = document.getElementById('toggle-pan');
@@ -3211,11 +3816,13 @@ function renderPoiButtons(mode) {
 function setMode(mode) {
   currentMode = mode;
   estateGroup.visible = mode === 'estate';
+  floor0Group.visible = mode === 'floor0';
   floorGroup.visible = mode === 'floor1';
   floor2Group.visible = mode === 'floor2';
-  compassHud.hidden = false; // Show live N/S/E/O compass in exterior, 1st-floor, and 2nd-floor views!
+  compassHud.hidden = false; // Show live N/S/E/O compass in exterior and all 3 floor cutaways!
 
   btnEstate?.setAttribute('aria-pressed', String(mode === 'estate'));
+  btnFloor0?.setAttribute('aria-pressed', String(mode === 'floor0'));
   btnFloor1?.setAttribute('aria-pressed', String(mode === 'floor1'));
   btnFloor2?.setAttribute('aria-pressed', String(mode === 'floor2'));
 
@@ -3267,6 +3874,7 @@ function setNightMode(night) {
 }
 
 btnEstate?.addEventListener('click', () => setMode('estate'));
+btnFloor0?.addEventListener('click', () => setMode('floor0'));
 btnFloor1?.addEventListener('click', () => setMode('floor1'));
 btnFloor2?.addEventListener('click', () => setMode('floor2'));
 btnPan?.addEventListener('click', () => setPanMode(!isPanMode));
@@ -3410,7 +4018,7 @@ function animate() {
     const fx = controls.target.x - camera.position.x;
     const fz = controls.target.z - camera.position.z;
     let headingDeg = (Math.atan2(fx, -fz) * 180) / Math.PI;
-    if (currentMode === 'floor1' || currentMode === 'floor2') {
+    if (currentMode === 'floor0' || currentMode === 'floor1' || currentMode === 'floor2') {
       headingDeg -= (AXIS_ANGLE * 180) / Math.PI;
     }
     compassDialEl.setAttribute('transform', `rotate(${(-headingDeg).toFixed(1)} 50 50)`);

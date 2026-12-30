@@ -144,44 +144,44 @@ const POI_DATA = {
     },
     {
       id: 'suite-north',
-      label: isEn ? 'SW Wing Bedrooms (Front & Rear)' : 'Chambres aile Sud-Ouest',
+      label: isEn ? 'SW Wing (C1 Bedroom & C2 Linen Room)' : 'Aile Sud-Ouest (C1 & Lingerie C2)',
       tag: isEn ? '4.54 × 5.30 m & 4.54 × 5.00 m' : '4,54 × 5,30 m & 4,54 × 5,00 m',
       desc: isEn
-        ? 'Two generous period bedrooms separated by a 40 cm load-bearing wall: front room (5.30 m deep, 2 front windows) and rear room (5.00 m deep, SW window & back door toward annex).'
-        : 'Deux grandes chambres séparées par un mur porteur de 40 cm : chambre avant (5,30 m, 2 fenêtres SE) et chambre arrière (5,00 m, fenêtre SO et porte vers l\'annexe).',
+        ? 'Front family double bedroom C1 (2 front windows, 2 NW corner closets with collapsed sink on SW side) separated by a solid 40 cm wall from C2, used as a linen room with a NW door to the partially collapsed rear floor.'
+        : 'Chambre familiale avant C1 (lit double, 2 fenêtres SE, 2 placards au NO dont lavabo effondré côté SO), séparée par un mur plein de 40 cm de la lingerie C2 (porte NO vers la pièce au sol effondré).',
       pos: [-4.1, 1.2, 1.0],
       cam: [-10, 13, 15],
       target: [-4.1, 0.6, 0.5]
     },
     {
       id: 'tower-north',
-      label: isEn ? 'SW Projecting Square Tower' : 'Tour carrée Sud-Ouest',
-      tag: isEn ? '4.38 × 4.33 m · Corner fireplace & closets' : '4,38 × 4,33 m · Cheminée & placards',
+      label: isEn ? 'SW Tower T1 (Owner\'s Room · Private)' : 'Tour SO T1 (Chambre privée)',
+      tag: isEn ? '4.38 × 4.33 m · Not rented · 2 twin + WC' : '4,38 × 4,33 m · Non louée · 2 lits + WC',
       desc: isEn
-        ? 'SW tower bedroom (front wall aligned with the central facade) featuring a front-corner fireplace, 2 tall windows (SE & SW), and two built-in NW closet/WC alcoves (1.12 × 1.27 m).'
-        : 'Chambre de la tour sud-ouest (mur avant aligné avec la façade) avec cheminée d\'angle, 2 fenêtres (SE et SO) et deux alcôves/placards au nord-ouest (1,12 × 1,27 m).',
+        ? 'Owner\'s private twin bedroom (not normally rented out), aligned with the front facade, with corner fireplace, 2 single beds, NW closet and NE closet fitted with WC and small sink.'
+        : 'Chambre privée du propriétaire (non louée habituellement), mur avant aligné avec la façade, cheminée d\'angle, 2 lits simples, placard NO et placard NE équipé d\'un WC et d\'un petit lavabo.',
       pos: [-9.4, 1.2, 3.2],
       cam: [-17, 11, 14],
       target: [-9.4, 0.8, 3.0]
     },
     {
       id: 'suite-south',
-      label: isEn ? 'NE Wing (32 m² Room, Rear & Shower)' : 'Aile Nord-Est (32 m², arrière & douche)',
+      label: isEn ? 'NE Wing (C3 32 m², C4a/C4b & Shower)' : 'Aile Nord-Est (C3 32 m², C4a/C4b & S1)',
       tag: isEn ? '5.80 × 5.50 m · Douche 2.81 × 2.24 m' : '5,80 × 5,50 m · Douche 2,81 × 2,24 m',
       desc: isEn
-        ? 'Spacious 32 m² front bedroom (2 SE windows) connected to the rear 4.69 × 3.16 m room and the central tiled shower room (2.81 × 2.24 m) with its 1.78 m vestibule.'
-        : 'Grande chambre avant de 32 m² (2 fenêtres SE) ouvrant sur la pièce arrière (4,69 × 3,16 m) et la salle d\'eau centrale (2,81 × 2,24 m) avec sas de 1,78 m.',
+        ? 'Spacious 32 m² front double bedroom C3 (NE headboard, West-corner sink) opening onto the two unbedded rear rooms C4a and C4b (electric-heater storage) and the central tiled shower room S1.'
+        : 'Grande chambre avant C3 de 32 m² (tête de lit NE, lavabo coin ouest) ouvrant sur les deux pièces arrière sans lit C4a et C4b (débarras chauffages électriques) et la douche centrale S1.',
       pos: [4.2, 1.2, 1.0],
       cam: [11, 13, 15],
       target: [4.2, 0.6, 0.5]
     },
     {
       id: 'tower-south',
-      label: isEn ? 'NE Tower, Curved Turret & Overhang Shower' : 'Tour NE, angle rond & douche débordement',
-      tag: isEn ? '4.45 × 4.33 m · Curved wall · Douche 2.96 m' : '4,45 × 4,33 m · Mur courbe · Douche 2,96 m',
+      label: isEn ? 'NE Tower T2, Round Turret WC & Overhang' : 'Tour NE T2, tour ronde (WC) & débord.',
+      tag: isEn ? '4.45 × 4.33 m · Turret WC · NW Shower' : '4,45 × 4,33 m · Tour ronde WC · Douche',
       desc: isEn
-        ? 'NE tower room (front wall aligned with the central facade) with front-corner fireplace and 2 windows, backed by the curved quarter-circle turret wall and the 2.96 m shower room in the NE overhang.'
-        : 'Pièce de la tour nord-est (mur avant aligné avec la façade, cheminée d\'angle, 2 fenêtres), prolongée à l\'arrière par l\'angle arrondi de la petite tour ronde et la salle d\'eau de 2,96 m du débordement.',
+        ? 'NE tower room T2 (2 twin beds against NW wall, SW & North corner closets), backed by the round corner turret housing a WC and the NE overhang with its NW tiled shower.'
+        : 'Tour nord-est T2 (2 lits simples tête au NO, placards coins SO et N), prolongée à l\'arrière par la tour ronde contenant un WC et le débordement avec douche côté NO.',
       pos: [9.5, 1.2, 2.2],
       cam: [18, 12, 14],
       target: [9.4, 0.8, 1.5]
@@ -1794,12 +1794,7 @@ const matWinGlass = new THREE.MeshStandardMaterial({
 });
 const matTileFloor = new THREE.MeshStandardMaterial({ color: '#d7e2e4', roughness: 0.55 });
 
-// Exact base & parquet polygons matching PLAN_DU_CHATEAU.pdf footprint
-// (Front SE walls of SW tower, central body & NE tower are COMPLETELY ALIGNED along Z = +5.64!)
-// Central body: X in [-7.14 .. +7.14] (14.28 m), Z in [-5.93 .. +5.93]
-// SW Tower (left, -X): X in [-12.10 .. -7.14] (4.96 m), Z in [+0.45 .. +5.93] (flush front, open notch behind!)
-// NE Tower (right, +X): X in [+7.14 .. +12.17] (5.03 m), Z in [+0.45 .. +5.93] (flush front)
-// NE Rear wing behind NE tower (turret + Douche 2.96 m + room): X in [+7.14 .. +11.65], Z in [-5.60 .. +0.45]
+// Exact base & parquet polygons matching PLAN_DU_CHATEAU.pdf + real exterior turret & NE overhang
 function addFloorSlab(x0, x1, z0, z1, y, h, mat) {
   const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, h, z1 - z0), mat);
   m.position.set((x0 + x1) / 2, y, (z0 + z1) / 2);
@@ -1809,16 +1804,116 @@ function addFloorSlab(x0, x1, z0, z1, y, h, mat) {
 // Stone plinth base under the real aligned footprint
 addFloorSlab(-7.6, 7.6, -6.4, 6.35, -0.20, 0.36, matStoneTrim);
 addFloorSlab(-12.6, -7.0, 0.0, 6.35, -0.20, 0.36, matStoneTrim);
-addFloorSlab(7.0, 12.6, -6.1, 6.35, -0.20, 0.36, matStoneTrim);
+addFloorSlab(7.0, 12.6, 0.0, 6.35, -0.20, 0.36, matStoneTrim);
+addFloorSlab(7.0, 10.65, -5.85, 0.2, -0.20, 0.36, matStoneTrim); // NE overhang ("débordement") & round turret base
+addFloorSlab(-7.3, -2.9, -8.9, -5.8, -0.20, 0.36, matStoneTrim); // Adjoining NW room with collapsed floor
 
 // Parquet floors inside rooms
 addFloorSlab(-7.14, 7.14, -5.65, 5.65, 0.03, 0.06, matParquet);
 addFloorSlab(-11.82, -7.14, 0.72, 5.65, 0.03, 0.06, matParquet);
-addFloorSlab(7.14, 11.88, -5.35, 5.65, 0.03, 0.06, matParquet);
+addFloorSlab(7.14, 11.88, 0.72, 5.65, 0.03, 0.06, matParquet);
+addFloorSlab(7.14, 10.15, -5.35, 0.72, 0.03, 0.06, matParquet);
 
-// Tiled bathroom floors for both "Douche" rooms (central 2.81 x 2.24 m & NE overhang 2.96 m)
+// Tiled bathroom floors: central Douche S1, T1 NE toilet closet, & open TR/S2 overhang bathroom
 addFloorSlab(1.36, 3.60, -5.35, -2.54, 0.045, 0.04, matTileFloor);
-addFloorSlab(7.42, 9.85, -3.40, -0.44, 0.045, 0.04, matTileFloor);
+addFloorSlab(-8.28, -7.15, 0.80, 1.96, 0.045, 0.04, matTileFloor);
+addFloorSlab(7.15, 10.05, -5.25, 0.50, 0.045, 0.04, matTileFloor);
+
+// Interior furniture & sanitary helpers
+const matPorcelain = new THREE.MeshStandardMaterial({ color: '#f7f9fa', roughness: 0.22, metalness: 0.05 });
+const matRadiator = new THREE.MeshStandardMaterial({ color: '#eceee9', roughness: 0.45, metalness: 0.2 });
+const matLinen = new THREE.MeshStandardMaterial({ color: '#f3eee4', roughness: 0.9 });
+const matVelvet = new THREE.MeshStandardMaterial({ color: '#7a2f3a', roughness: 0.85 });
+
+function addToilet(x, z, rotY = 0) {
+  const g = new THREE.Group();
+  g.position.set(x, 0.06, z);
+  g.rotation.y = rotY;
+  const tank = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.78, 0.20), matPorcelain);
+  tank.position.set(0, 0.39, -0.22);
+  const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.15, 0.40, 14), matPorcelain);
+  bowl.position.set(0, 0.20, 0.06);
+  const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.21, 0.04, 14), matPorcelain);
+  lid.position.set(0, 0.42, 0.06);
+  g.add(tank, bowl, lid);
+  floorGroup.add(g);
+}
+
+function addSink(x, z, rotY = 0, collapsed = false) {
+  const g = new THREE.Group();
+  g.position.set(x, 0.06, z);
+  g.rotation.y = rotY;
+  if (collapsed) {
+    // Collapsed / fallen ceramic sink inside SW closet of C1
+    const basin = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.18, 0.42), matPorcelain);
+    basin.position.set(0, 0.16, 0.05);
+    basin.rotation.set(0.55, 0.22, -0.45);
+    const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.48, 8), matZinc);
+    pipe.position.set(-0.08, 0.38, -0.14);
+    pipe.rotation.z = 0.3;
+    g.add(basin, pipe);
+  } else {
+    const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.12, 0.78, 10), matPorcelain);
+    ped.position.y = 0.39;
+    const basin = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.18, 0.42), matPorcelain);
+    basin.position.set(0, 0.82, 0.04);
+    const faucet = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.14, 8), matZinc);
+    faucet.position.set(0, 0.96, -0.12);
+    g.add(ped, basin, faucet);
+  }
+  floorGroup.add(g);
+}
+
+function addBookcase(x, z, rotY = 0) {
+  const g = new THREE.Group();
+  g.position.set(x, 0.06, z);
+  g.rotation.y = rotY;
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(1.95, 2.15, 0.36), matWood);
+  frame.position.y = 1.075;
+  frame.castShadow = true;
+  g.add(frame);
+  const bookColors = ['#8c3232', '#2d5141', '#c79e4f', '#354d6e', '#6d4c3d'];
+  for (let shelf = 0; shelf < 4; shelf++) {
+    const sy = 0.38 + shelf * 0.44;
+    for (let b = 0; b < 7; b++) {
+      const bk = new THREE.Mesh(
+        new THREE.BoxGeometry(0.22, 0.28 + ((b + shelf) % 2) * 0.05, 0.24),
+        new THREE.MeshStandardMaterial({ color: bookColors[(b + shelf) % bookColors.length], roughness: 0.85 })
+      );
+      bk.position.set(-0.78 + b * 0.25, sy, 0.08);
+      g.add(bk);
+    }
+  }
+  floorGroup.add(g);
+}
+
+function addAntiqueDaybed(x, z, rotY = 0) {
+  const g = new THREE.Group();
+  g.position.set(x, 0.06, z);
+  g.rotation.y = rotY;
+  const base = new THREE.Mesh(new THREE.BoxGeometry(1.65, 0.38, 0.78), matWood);
+  base.position.y = 0.22;
+  const seat = new THREE.Mesh(new THREE.BoxGeometry(1.52, 0.18, 0.72), matVelvet);
+  seat.position.y = 0.48;
+  for (const sx of [-0.78, 0.78]) {
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.76, 0.78), matWood);
+    arm.position.set(sx, 0.42, 0);
+    const bolster = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.68, 12), matVelvet);
+    bolster.rotation.x = Math.PI / 2;
+    bolster.position.set(sx * 0.82, 0.62, 0);
+    g.add(arm, bolster);
+  }
+  g.add(base, seat);
+  floorGroup.add(g);
+}
+
+function addElectricRadiator(x, z, rotY = 0) {
+  const rad = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.62, 0.14), matRadiator);
+  rad.position.set(x, 0.38, z);
+  rad.rotation.y = rotY;
+  rad.castShadow = true;
+  floorGroup.add(rad);
+}
 
 // Distinct built-in wooden closet ("placard") so closets are never confused with room doors!
 const matClosetWood = new THREE.MeshStandardMaterial({ color: '#8a623c', roughness: 0.72 });
@@ -2009,48 +2104,67 @@ addWallWithOpenings(11.88, 0.72, 11.88, 5.64, 0.58, matWallCut, [
   { pos: 2.45, width: 0.99, type: 'window' } // NE tower side window
 ]);
 
-// NE Rear Wing behind NE Tower (curved turret corner + Douche 2.96 m + rear room 3.74 x 2.00 m)
-addWallWithOpenings(11.65, -5.35, 11.65, 0.72, 0.45, matWallCut, [
-  { pos: 3.0, width: 0.90, type: 'window' } // Window on NE overhang / shower side
+// NE Rear Overhang ("débordement / balcon" with NW Shower + Round Corner Turret with WC)
+addWallWithOpenings(10.15, -5.35, 10.15, -1.55, 0.38, matWallCut, [
+  { pos: 1.9, width: 0.88, type: 'window' } // Window on NE overhang wall
 ]);
-addWallSeg(7.14, -5.35, 11.65, -5.35, 0.45, matWallCut);
+addWallSeg(7.14, -5.35, 10.15, -5.35, 0.38, matWallCut);
+
+// Adjoining NW annex room behind C2 (partial collapsed wooden floor!)
+addWallSeg(-6.85, -8.65, -3.20, -8.65, 0.45, matWallCut);
+addWallSeg(-6.85, -8.65, -6.85, -5.64, 0.45, matWallCut);
+addWallSeg(-3.20, -8.65, -3.20, -5.64, 0.45, matWallCut);
+// Dark void + broken floor joists/planks showing the partially collapsed floor!
+addFloorSlab(-6.60, -3.42, -8.40, -5.92, -0.02, 0.04, new THREE.MeshStandardMaterial({ color: '#1f1b18', roughness: 0.96 }));
+addFloorSlab(-6.60, -5.20, -7.10, -5.92, 0.03, 0.06, matParquet); // remaining intact floor edge
+for (let j = 0; j < 5; j++) {
+  const joist = new THREE.Mesh(new THREE.BoxGeometry(3.1, 0.10, 0.14), matWood);
+  joist.position.set(-5.0, 0.01, -6.2 - j * 0.52);
+  if (j === 2 || j === 3) joist.rotation.z = 0.12;
+  floorGroup.add(joist);
+}
+const brokenPlank = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.05, 0.55), matParquet);
+brokenPlank.position.set(-4.3, -0.06, -7.4);
+brokenPlank.rotation.set(0.28, 0.18, -0.22);
+floorGroup.add(brokenPlank);
 
 // -------------------------------------------------------------------------
 // 2. INTERIOR LOAD-BEARING WALLS (40-58 cm) & EXACT DOORWAYS
 // -------------------------------------------------------------------------
-// Wall between Central Body & SW Tower (X = -6.85, Z from +0.72 to +5.64) -> door into SW tower
+// Wall between Central Body & SW Tower T1 (X = -6.85, Z from +0.72 to +5.64) -> door into T1
 addWallWithOpenings(-6.85, 0.72, -6.85, 5.64, 0.55, matWallCut, [
-  { pos: 1.55, width: 0.88, type: 'door', swingDir: 1 }
+  { pos: 2.25, width: 0.88, type: 'door', swingDir: 1 }
 ]);
 
-// Wall between Central Body & NE Wing (X = +6.85, Z from -5.64 to +5.64) -> doors to NE rear room, Douche 2.96 m & NE tower!
+// Wall between Central Body & NE Wing (X = +6.85, Z from -5.64 to +5.64)
+// Doors into: NE overhang/turret area (from C4a) + T2 NE Tower (from C3, clear of T2 SW corner closet!)
 addWallWithOpenings(6.85, -5.64, 6.85, 5.64, 0.55, matWallCut, [
-  { pos: 3.65, width: 0.86, type: 'door', swingDir: -1 }, // Door into NE overhang Douche (2.96 m)
-  { pos: 9.85, width: 0.88, type: 'door', swingDir: -1 }  // Door from NE front bedroom into NE tower
+  { pos: 3.65, width: 0.86, type: 'door', swingDir: -1 }, // Door from C4a into NE overhang ("balcon") & turret
+  { pos: 8.95, width: 0.88, type: 'door', swingDir: -1 }  // Door from C3 into T2 (Z ≈ +3.3)
 ]);
 
 // CENTRAL CORRIDOR WALLS (2.31 m wide, running FRONT-TO-BACK from Z = +5.64 to Z = -5.64!)
-// Left (SW) corridor wall at X = -1.36: 2 doors (87 cm each, at 2.40 m & 6.17 m from front wall!)
+// Left (SW) corridor wall at X = -1.36: 2 doors (87 cm each)
 addWallWithOpenings(-1.36, 5.64, -1.36, -5.64, 0.40, matWallCut, [
-  { pos: 2.84, width: 0.87, type: 'door', swingDir: 1 },  // Door to SW front bedroom (5.30 x 4.54 m)
-  { pos: 6.61, width: 0.87, type: 'door', swingDir: 1 }   // Door to SW rear bedroom (5.00 x 4.54 m)
+  { pos: 2.84, width: 0.87, type: 'door', swingDir: 1 },  // Door to C1
+  { pos: 6.61, width: 0.87, type: 'door', swingDir: 1 }   // Door to C2 (Lingerie)
 ]);
-// Right (NE) corridor wall at X = +1.36: 2 doors (87 cm front bedroom + 86 cm shower vestibule!)
+// Right (NE) corridor wall at X = +1.36: 2 doors (87 cm C3 + 86 cm S0)
 addWallWithOpenings(1.36, 5.64, 1.36, -5.64, 0.40, matWallCut, [
-  { pos: 2.84, width: 0.87, type: 'door', swingDir: -1 }, // Door to NE front bedroom (5.80 x 5.50 m)
-  { pos: 6.61, width: 0.86, type: 'door', swingDir: -1 }  // Door to central shower vestibule (2.24 m)
+  { pos: 2.40, width: 0.87, type: 'door', swingDir: -1 }, // Door to C3
+  { pos: 6.61, width: 0.86, type: 'door', swingDir: -1 }  // Door to S0 (Sas)
 ]);
 
-// Cross load-bearing wall dividing C1 (SW Front, 5.30 m) & C2 (SW Rear, 5.00 m) — SOLID wall (no door! Closets sit on the C1 side!)
+// Cross load-bearing wall dividing C1 & C2 — SOLID wall (no door! Closets sit on the C1 side)
 addWallSeg(-6.85, 0.05, -1.36, 0.05, 0.40, matWallCut);
 
-// Cross load-bearing wall dividing C3 (NE Front, 5.80 m) & C4 / Douche rooms (at Z = -0.45)
+// Cross load-bearing wall dividing C3 & C4a / S0 (at Z = -0.45)
 addWallWithOpenings(1.36, -0.45, 6.85, -0.45, 0.40, matWallCut, [
-  { pos: 4.15, width: 0.85, type: 'door', swingDir: -1 } // Door between C3 & C4
+  { pos: 4.15, width: 0.85, type: 'door', swingDir: -1 } // Door between C3 & C4a
 ]);
 
 // -------------------------------------------------------------------------
-// 3. INTERIOR PARTITIONS (10 cm) — SHOWER ROOMS, BUILT-IN CLOSETS ("PLACARDS") & CURVED TURRET WALL
+// 3. INTERIOR PARTITIONS (10 cm) — SHOWER ROOMS, C4 SPLIT, BUILT-IN CLOSETS & ROUND TURRET WC
 // -------------------------------------------------------------------------
 // Central Douche S1 (2.81 x 2.24 m) & Sas S0 (1.78 x 2.24 m) at X in [1.36 .. 3.60]
 addWallWithOpenings(3.60, -5.64, 3.60, -0.45, 0.12, matPartition, [
@@ -2060,34 +2174,69 @@ addWallWithOpenings(1.36, -2.54, 3.60, -2.54, 0.12, matPartition, [
   { pos: 1.15, width: 0.72, type: 'door', swingDir: -1 } // Door into central Douche S1
 ]);
 
-// Built-in wooden closets ("placards") matching PLAN_DU_CHATEAU.pdf:
-// - 2 built-in closets along NW back wall of T1 (Tour SO, 1.12 x 1.27 m each)
-addCloset(-10.85, 1.45, 1.15, 0.95, Math.PI / 2);
-addCloset(-10.85, 2.75, 1.15, 0.95, Math.PI / 2);
-// - 2 corner built-in closets along the back wall of C1 (Ch. SO Avant)
-addCloset(-6.05, 0.65, 1.10, 0.72, 0);
-addCloset(-2.15, 0.65, 1.10, 0.72, 0);
-// - Built-in closet in C3 (Ch. NE Avant) along the back wall beside S0
-addCloset(2.25, 0.18, 1.25, 0.72, 0);
+// C4 SPLIT INTO TWO ROOMS: C4a (front/SW half) & C4b (NE/North débarras with electric heaters!)
+addWallWithOpenings(3.60, -2.95, 6.85, -2.95, 0.12, matPartition, [
+  { pos: 1.60, width: 0.78, type: 'door', swingDir: -1 }
+]);
 
-// NE Tower back wall & curved quarter-circle corner (matching the small round corner turret!)
-addWallSeg(6.85, 0.72, 9.85, 0.72, 0.45, matWallCut);
-const curveSegs = 8;
-for (let c = 0; c < curveSegs; c++) {
-  const a0 = (c / curveSegs) * (Math.PI / 2);
-  const a1 = ((c + 1) / curveSegs) * (Math.PI / 2);
-  const rad = 1.65;
+// T1 (Tour SO): 2 walled closets with doors on the NW wall (Z = +0.72), leaving a 2.20 m central bay for the 2 twin beds!
+//   - SW/West NW corner closet (X in [-11.53 .. -10.50], Z in [+0.72 .. +1.88])
+addWallSeg(-10.50, 0.72, -10.50, 1.88, 0.12, matPartition);
+addWallWithOpenings(-11.53, 1.88, -10.50, 1.88, 0.12, matPartition, [
+  { pos: 0.52, width: 0.68, type: 'door', swingDir: 1 }
+]);
+//   - NE/North NW corner closet (WC + small sink, X in [-8.30 .. -7.13], Z in [+0.72 .. +1.98])
+addWallSeg(-8.30, 0.72, -8.30, 1.98, 0.12, matPartition);
+addWallWithOpenings(-8.30, 1.98, -7.13, 1.98, 0.12, matPartition, [
+  { pos: 0.58, width: 0.68, type: 'door', swingDir: 1 }
+]);
+addToilet(-7.95, 1.22, 0);
+addSink(-7.42, 1.50, -Math.PI / 2, false);
+
+// C1 (Ch. SO Avant): 2 walled closets with doors in the NW corners (Z = +0.05), double bed between them!
+//   - SW/West NW corner closet with COLLAPSED SINK inside (X in [-6.58 .. -5.45], Z in [+0.05 .. +1.22])
+addWallSeg(-5.45, 0.05, -5.45, 1.22, 0.12, matPartition);
+addWallWithOpenings(-6.58, 1.22, -5.45, 1.22, 0.12, matPartition, [
+  { pos: 0.56, width: 0.70, type: 'door', swingDir: 1 }
+]);
+addSink(-6.05, 0.62, 0, true);
+//   - NE/North NW corner closet (X in [-2.65 .. -1.56], Z in [+0.05 .. +1.22])
+addWallSeg(-2.65, 0.05, -2.65, 1.22, 0.12, matPartition);
+addWallWithOpenings(-2.65, 1.22, -1.56, 1.22, 0.12, matPartition, [
+  { pos: 0.54, width: 0.70, type: 'door', swingDir: 1 }
+]);
+
+// C3 (Ch. NE Avant): sink in the WEST corner (-X, -Z) against the SW wall (X = +1.56)!
+addSink(1.86, 0.25, Math.PI / 2, false);
+
+// T2 (Tour NE): 2 walled closets with doors on the NW wall (Z = +0.72), leaving central bay for the 2 twin beds!
+//   - West/SW-NW corner closet (X in [+7.13 .. +8.22], Z in [+0.72 .. +1.88])
+addWallSeg(8.22, 0.72, 8.22, 1.88, 0.12, matPartition);
+addWallWithOpenings(7.13, 1.88, 8.22, 1.88, 0.12, matPartition, [
+  { pos: 0.54, width: 0.68, type: 'door', swingDir: 1 }
+]);
+//   - North/NE-NW corner closet (X in [+10.48 .. +11.59], Z in [+0.72 .. +1.88])
+addWallSeg(10.48, 0.72, 10.48, 1.88, 0.12, matPartition);
+addWallWithOpenings(10.48, 1.88, 11.59, 1.88, 0.12, matPartition, [
+  { pos: 0.55, width: 0.68, type: 'door', swingDir: 1 }
+]);
+
+// NE Tower back wall + ROUND CORNER TURRET ("tour ronde" with WC) OPEN DIRECTLY INTO NE OVERHANG SHOWER S2 (NO PARTITION!)
+addWallSeg(6.85, 0.72, 11.88, 0.72, 0.45, matWallCut);
+// Exterior curved stone wall of the round corner turret (joins T2 back wall Z=+0.72 to NE overhang X=10.15, open internally toward NW shower S2!)
+const turretSegs = 10;
+for (let c = 0; c < turretSegs; c++) {
+  const a0 = -Math.PI * 0.26 + (c / turretSegs) * (Math.PI * 0.50);
+  const a1 = -Math.PI * 0.26 + ((c + 1) / turretSegs) * (Math.PI * 0.50);
+  const rad = 1.60;
   addWallSeg(
-    9.85 + Math.sin(a0) * rad, 0.72 - (rad - Math.cos(a0) * rad),
-    9.85 + Math.sin(a1) * rad, 0.72 - (rad - Math.cos(a1) * rad),
+    8.55 + Math.cos(a0) * rad, -0.45 - Math.sin(a0) * rad,
+    8.55 + Math.cos(a1) * rad, -0.45 - Math.sin(a1) * rad,
     0.32, matWallCut
   );
 }
-// NE overhang Douche (2.96 m) partition
-addWallWithOpenings(9.85, -3.40, 9.85, -0.44, 0.12, matPartition, [
-  { pos: 1.5, width: 0.75, type: 'door', swingDir: 1 }
-]);
-addWallSeg(6.85, -3.40, 11.65, -3.40, 0.12, matPartition);
+// Toilet inside the round corner turret (same open room as NW overhang shower S2 — no partition between TR and S2!)
+addToilet(8.95, -0.45, -Math.PI / 2);
 
 // -------------------------------------------------------------------------
 // 4. U-SHAPED 180° TURNING CENTRAL STAIRCASE (2.31 m wide x 3.66 m deep against NW back wall)
@@ -2161,38 +2310,66 @@ function addShowerTray(x, z) {
   floorGroup.add(tray);
 }
 
-// Beds matching the real room spaces
-addBed(-4.2, 2.8, true, Math.PI);     // SW front bedroom (4.54 x 5.30 m)
-addBed(-4.2, -3.0, false, 0);         // SW rear bedroom (4.54 x 5.00 m) — twin beds
-addBed(-2.7, -3.0, false, 0);
-addBed(-9.4, 3.8, true, Math.PI / 2); // SW tower bedroom (4.38 x 4.33 m, flush front!)
-addBed(4.1, 2.6, true, Math.PI);      // NE front master bedroom (5.50 x 5.80 m)
-addBed(5.2, -3.2, false, 0);          // NE rear room (3.16 x 4.69 m)
-addBed(9.5, 3.6, true, -Math.PI / 2); // NE tower bedroom (4.45 x 4.33 m, flush front!)
+// -------------------------------------------------------------------------
+// 5. REAL ROOM FURNISHINGS MATCHING USER'S FIRSTHAND WALKTHROUGH
+// -------------------------------------------------------------------------
+// T1 (Tour SO): 2 single beds BETWEEN the 2 NW closets with headboards against the NW wall!
+addBed(-9.94, 2.08, false, 0);
+addBed(-8.86, 2.08, false, 0);
 
-// Exact corner fireplaces from PLAN_DU_CHATEAU.pdf ("cheminée")
-addFireplace(-11.0, 4.85, -Math.PI / 4);    // SW tower front-SW corner
-addFireplace(11.0, 4.85, Math.PI / 4);      // NE tower front-NE corner
-addFireplace(-3.6, 0.55, 0);                // SW front room back wall
-addFireplace(4.1, 0.05, 0);                 // NE front room back wall
+// C1 (Ch. SO Avant): double bed BETWEEN the 2 NW closets with headboard against NW wall
+addBed(-4.05, 1.38, true, 0);
 
-// Both "Douche" trays from PLAN_DU_CHATEAU.pdf
-addShowerTray(2.5, -4.5);                   // Central Douche S1 (2.81 x 2.24 m)
-addShowerTray(8.6, -2.5);                   // NE overhang Douche S2 (2.96 m)
+// C2 (Lingerie SO Arrière): double bed with headboard SE, covered with stacks of folded white linen/sheets!
+addBed(-4.1, -1.55, true, Math.PI);
+for (const [lx, lz, h] of [[-4.55, -1.25, 0.34], [-3.75, -1.45, 0.44], [-4.20, -2.05, 0.28], [-3.65, -2.10, 0.36]]) {
+  const stack = new THREE.Mesh(new THREE.BoxGeometry(0.55, h, 0.48), matLinen);
+  stack.position.set(lx, 0.60 + h / 2, lz);
+  stack.castShadow = true;
+  floorGroup.add(stack);
+}
 
-// Named floating labels in every single 1st-floor room so the user can reference rooms easily!
+// C3 (Ch. NE Avant): double bed with headboard against NE wall (+X)
+addBed(5.35, 2.75, true, -Math.PI / 2);
+
+// T2 (Tour NE): 2 single beds BETWEEN the 2 NW closets with headboards against NW wall (-Z)
+addBed(8.80, 2.08, false, 0);
+addBed(9.90, 2.08, false, 0);
+
+// Hall H: bookcase against NE wall (+X) + antique daybed/sofa in front of the centered SE front window!
+addBookcase(0.96, 1.35, -Math.PI / 2);
+addAntiqueDaybed(0.0, 4.78, Math.PI);
+
+// C4b (NE/North storage room): stored electric wall heaters ("débarras chauffages électriques")
+addElectricRadiator(4.25, -5.05, 0);
+addElectricRadiator(5.35, -5.05, 0);
+addElectricRadiator(6.25, -4.45, -Math.PI / 2);
+addElectricRadiator(6.25, -3.55, -Math.PI / 2);
+
+// Exact corner fireplaces
+addFireplace(-11.0, 4.85, -Math.PI / 4);    // T1 front-SW corner
+addFireplace(11.0, 4.85, Math.PI / 4);      // T2 front-NE corner
+addFireplace(3.8, 0.05, 0);                 // C3 back wall
+
+// Both shower trays: central S1 + NW side of the NE overhang ("balcon")
+addShowerTray(2.5, -4.5);                   // Central Douche S1
+addShowerTray(8.6, -4.55);                  // Shower at NW end of the NE overhang
+
+// Named floating labels in every single 1st-floor room
 const roomLabels = [
-  ['T1', isEn ? 'SW Tower' : 'Tour SO', -9.2, 3.2],
-  ['C1', isEn ? 'SW Front' : 'Ch. SO Avant', -4.1, 3.0],
-  ['C2', isEn ? 'SW Rear' : 'Ch. SO Arrière', -4.1, -2.8],
-  ['H', isEn ? 'Corridor' : 'Couloir', 0.0, 2.2],
-  ['C3', isEn ? 'NE Front (32 m²)' : 'Ch. NE Avant', 4.1, 2.8],
+  ['T1', isEn ? 'SW Tower (Private)' : 'Tour SO (Privée)', -9.2, 3.2],
+  ['C1', isEn ? 'SW Front (Family)' : 'Ch. SO (Familiale)', -4.1, 3.0],
+  ['C2', isEn ? 'Linen Room (SW Rear)' : 'Lingerie (SO Arr.)', -4.1, -2.8],
+  ['A', isEn ? 'Collapsed Floor' : 'Sol effondré', -5.0, -7.2],
+  ['H', isEn ? 'Hall (Books & Daybed)' : 'Hall (Biblio & Divan)', 0.0, 2.3],
   ['S0', isEn ? 'Lobby' : 'Sas', 2.48, -1.5],
   ['S1', isEn ? 'Central Shower' : 'Douche centr.', 2.48, -4.1],
-  ['C4', isEn ? 'NE Rear' : 'Pièce NE Arr.', 5.2, -3.1],
-  ['T2', isEn ? 'NE Tower' : 'Tour NE', 9.4, 3.1],
-  ['S2', isEn ? 'Overhang Shower' : 'Douche débord.', 8.5, -1.9],
-  ['C5', isEn ? 'NE Rear Annex' : 'Pièce NE Déb.', 10.4, -4.4]
+  ['C3', isEn ? 'NE Front (32 m²)' : 'Ch. NE Avant', 4.1, 2.8],
+  ['C4a', isEn ? 'NE Rear Room' : 'Pièce NE Arr.', 5.2, -1.7],
+  ['C4b', isEn ? 'Heater Storage' : 'Débarras rad.', 5.2, -4.2],
+  ['T2', isEn ? 'NE Tower (2 twin)' : 'Tour NE (2 lits)', 9.4, 3.1],
+  ['TR', isEn ? 'Round Turret (WC)' : 'Tour ronde (WC)', 8.7, -0.5],
+  ['S2', isEn ? 'Overhang Shower' : 'Douche débord.', 8.6, -4.2]
 ];
 for (const [code, sub, rx, rz] of roomLabels) {
   const lbl = createRoomLabel(code, sub);

@@ -70,7 +70,7 @@
           <p class="eyebrow">Maquette interactive · Three.js · IGN LiDAR HD</p>
           <h1>Explorer le château et son parc en 3D</h1>
           <p class="section-intro">
-            Basculez entre la <strong>vue extérieure du domaine</strong> (calée sur le <strong>LiDAR HD IGN</strong> sol &amp; canopée des arbres, le cadastre, les orthophotos historiques et la BD TOPO) et le <strong>plan 3D du 1<sup>er</sup> étage</strong> aux cotes exactes.
+            Basculez entre la <strong>vue extérieure du domaine</strong> (calée sur le <strong>LiDAR HD IGN</strong> sol &amp; canopée des arbres, le cadastre, les orthophotos historiques et la BD TOPO), le <strong>plan 3D du 1<sup>er</sup> étage</strong> et le <strong>plan 3D du 2<sup>e</sup> étage</strong>.
           </p>
         </div>
 
@@ -80,6 +80,7 @@
               <div class="tour-toolbar-group">
                 <button type="button" id="mode-estate" class="tour-chip" aria-pressed="true">Le Domaine (Extérieur)</button>
                 <button type="button" id="mode-floor1" class="tour-chip" aria-pressed="false">Plan 3D · 1<sup>er</sup> étage</button>
+                <button type="button" id="mode-floor2" class="tour-chip" aria-pressed="false">Plan 3D · 2<sup>e</sup> étage</button>
               </div>
               <div class="tour-toolbar-group">
                 <button type="button" id="toggle-pan" class="tour-chip" aria-pressed="false">✋ Déplacer</button>
@@ -91,7 +92,7 @@
             <div id="stage-3d" class="stage-3d" role="region" aria-label="Scène 3D interactive du Château Belle au Bois Dormant"></div>
 
             <p class="tour-hint">
-              Glissez pour pivoter · Activez <strong>✋ Déplacer</strong> (ou clic droit / flèches) pour vous déplacer sur le domaine · Molette pour zoomer · Cliquez sur un losange doré pour focaliser un espace.
+              Glissez pour pivoter · Utilisez le pavé de navigation <strong>▲ ▼ ◀ ▶ / + −</strong>, les flèches ou <strong>✋ Déplacer</strong> pour vous déplacer et zoomer · Cliquez sur un losange doré pour focaliser un espace.
             </p>
           </div>
 

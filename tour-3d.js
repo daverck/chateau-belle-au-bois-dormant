@@ -86,7 +86,9 @@ const POI_DATA = {
         ? 'Chemin de Fontguitard runs straight from Route de Sémalens along the stream to the cleared château gate (tall cylindrical stone pillars with moulded capitals, off-white wrought-iron panelled double gates with spearhead finials, and flanking railings set on low stone dwarf walls), backed by the closed rectangular laurel hedge and metal shed. Behind sit the SW annex (3 hot-water heat pumps along its NW wall), garage, gîte entrance door (interior stairs), rear gîte garden hedges, and 2 exact roof-damage zones.'
         : 'Le Chemin de Fontguitard descend en ligne droite jusqu\'au portail du château (entrée dégagée, hauts piliers cylindriques en pierre à chapiteaux moulurés, double vantail en fer forgé blanc cassé à soubassement plein, rosaces et fers de lance, grilles latérales sur muret en pierre), prolongé par la haie de laurier fermée et le cabanon. En retrait : annexe SO (3 PAC), garage, porte du gîte (escalier intérieur), haies arrière et 2 zones endommagées en toiture.',
       photos: [
-        { file: 'portail-chateau.jpg', caption: isEn ? 'Real entrance gate: cylindrical stone pillars & off-white wrought-iron leaves (brush cleared since)' : 'Portail réel : piliers cylindriques en pierre et vantaux en fer forgé (entrée dégagée depuis)' }
+        { file: 'portail-chateau.jpg', caption: isEn ? 'Real entrance gate: cylindrical stone pillars & off-white wrought-iron leaves (brush cleared since)' : 'Portail réel : piliers cylindriques en pierre et vantaux en fer forgé (entrée dégagée depuis)' },
+        { file: 'gites-facade-so.jpg', caption: isEn ? 'Real SW annex facade: Gîte 1 door, garage opening & arched shuttered windows' : 'Façade SO réelle de l\'annexe : porte du gîte 1, garage et fenêtres cintrées à volets' },
+        { file: 'gite-2-porte-rouge.jpg', caption: isEn ? 'Real Gîte 2 facade: crimson-red door, flanking dark-wood windows & chimney' : 'Façade réelle du gîte 2 : porte rouge, fenêtres bois et cheminée' }
       ],
       pos: [GATES_POS[0], getElevation(GATES_POS[0], GATES_POS[1]) + 2.0, GATES_POS[1]],
       cam: [-44, getElevation(-44, 29) + 21, 31],
@@ -111,8 +113,10 @@ const POI_DATA = {
         ? 'On the NE flank: the round corner turret (outdoor-access toilet door at ground floor, narrow WC window above) and cantilevered timber-framed overhang (diamond-lattice shower window) share a continuous zinc lean-to roof beneath the NE roof dormer. Underneath sit the glass kitchen door with blue-grey shutters and, to its right (NW), the ground-floor toilet window beneath a 1st-floor French window. Beyond lie the weathered circular fountain and the extended NE pool enclosure.'
         : 'Sur la face NE : la petite tour ronde (porte blanche des toilettes extérieures au RDC, fenêtre étroite au 1er) et le débordement en encorbellement à pans de bois (fenêtre à losanges) partagent un toit appentis continu en zinc sous la lucarne NE. En dessous : la porte vitrée de la cuisine à volets gris-bleu et, à sa droite (NO), la fenêtre des toilettes du RDC sous une fenêtre du 1er étage. Plus loin : fontaine circulaire et enclos piscine.',
       photos: [
-        { file: 'facade-nord-est.jpg', caption: isEn ? 'Real NE flank: round turret, zinc roof, cantilevered overhang, kitchen door & BBQ (roof chimneys demolished since)' : 'Façade NE réelle : tour ronde, toit zinc, débordement, porte cuisine & barbecue (cheminées démolies depuis)' },
-        { file: 'piscine-parc.jpg', caption: isEn ? 'Real 12 × 6 m swimming pool in its enclosed wooded park' : 'Piscine 12 × 6 m réelle dans son parc arboré' }
+        { file: 'piscine-parc.jpg', caption: isEn ? 'Real 12 × 6 m swimming pool & limestone coping surrounded by lawn in the wooded park' : 'Piscine 12 × 6 m réelle, margelles claires et pelouse dans le parc arboré' },
+        { file: 'piscine-cloture.jpg', caption: isEn ? 'SW pool fence, open small iron gate, trampoline & swing set in the park' : 'Clôture SO de la piscine, petit portillon ouvert, trampoline et balançoire' },
+        { file: 'piscine-gites-ne.jpg', caption: isEn ? 'View across the pool lawn toward the NE facade of the gîtes (annex 0183)' : 'Vue depuis la pelouse de la piscine vers la façade NE des gîtes (annexe 0183)' },
+        { file: 'facade-nord-est.jpg', caption: isEn ? 'Real NE flank: round turret, zinc roof, cantilevered overhang, kitchen door & BBQ (roof chimneys demolished since)' : 'Façade NE réelle : tour ronde, toit zinc, débordement, porte cuisine & barbecue (cheminées démolies depuis)' }
       ],
       pos: [POOL_POS[0], getElevation(POOL_POS[0], POOL_POS[1]) + 1.8, POOL_POS[1]],
       cam: [68, getElevation(68, -68) + 27, -68],
@@ -125,7 +129,10 @@ const POI_DATA = {
       desc: isEn
         ? 'Located at your exact GPS pin north-east of the meadow (16.7 m tall in the IGN LiDAR HD laser scan), this majestic Atlas cedar (one of three Atlas cedars on the estate) overlooks the wide open sunlit meadow stretching to its south-west, surrounded by real IGN LiDAR HD park trees.'
         : 'Positionné sur votre repère GPS exact au nord-est de la clairière (16,7 m de haut mesurés par LiDAR HD IGN), ce majestueux cèdre de l\'Atlas (l\'un des trois cèdres de l\'Atlas du domaine) domine la vaste prairie dégagée au sud-ouest, au milieu des arbres réels issus du scan LiDAR HD.',
-      pos: [CEDAR_POS[0], getElevation(CEDAR_POS[0], CEDAR_POS[1]) + 11.5, CEDAR_POS[1]],
+      photos: [
+        { file: 'cedre-atlas.jpg', caption: isEn ? 'Real monumental Atlas cedar overlooking the sunlit park meadow' : 'Photo réelle du grand cèdre de l\'Atlas dominant la clairière du parc' }
+      ],
+      pos: [CEDAR_POS[0], getElevation(CEDAR_POS[0], CEDAR_POS[1]) + 21.5, CEDAR_POS[1]],
       cam: [116, getElevation(116, -24) + 25, -22],
       target: [CEDAR_POS[0] - 8, getElevation(CEDAR_POS[0], CEDAR_POS[1]) + 6.0, CEDAR_POS[1] + 6]
     },
@@ -149,6 +156,9 @@ const POI_DATA = {
       desc: isEn
         ? 'Central ground-floor corridor directly beneath Hall H, entered through the front SE double door and leading to the main wooden staircase, the dining room, the kitchen, and the private SW apartment.'
         : 'Couloir central du rez-de-chaussée superposé au hall H, accessible par la porte d\'entrée principale côté SE et desservant l\'escalier central, la salle à manger, la cuisine et l\'appartement privé SO.',
+      photos: [
+        { file: 'hall-rdc.jpg', caption: isEn ? 'Real ground-floor entrance hall H0: black-and-white checkerboard tiles & glazed front double door' : 'Hall d\'entrée H0 réel : carrelage en damier noir et blanc et double porte d\'entrée vitrée' }
+      ],
       pos: [0, 1.2, 1.0],
       cam: [0, 20, 18],
       target: [0, 0.5, 0.5]
@@ -160,6 +170,10 @@ const POI_DATA = {
       desc: isEn
         ? 'The dining room (same width as the NE tower room) opens via a narrow double door into the ground-floor bedroom beneath T2, equipped with a bed and a pellet stove.'
         : 'La salle à manger (dans le prolongement et de même largeur que la tour NE) communique par une double porte étroite avec la chambre du rez-de-chaussée sous T2, équipée d\'un lit et d\'un poêle à pellets.',
+      photos: [
+        { file: 'salle-a-manger.jpg', caption: isEn ? 'Real dining room SAM: white marble fireplace, Persian rug & double door to CH0' : 'Salle à manger SAM réelle : cheminée en marbre blanc, tapis persan et double porte vers CH0' },
+        { file: 'chambre-rdc-ch0.jpg', caption: isEn ? 'Real ground-floor room CH0: geometric cabochon tile floor & corner marble fireplace' : 'Chambre RDC CH0 réelle : carrelage géométrique à cabochons et cheminée d\'angle' }
+      ],
       pos: [6.8, 1.2, 3.0],
       cam: [15, 13, 15],
       target: [6.5, 0.6, 2.8]
@@ -171,6 +185,11 @@ const POI_DATA = {
       desc: isEn
         ? 'Kitchen with its glass door opening onto the NE garden under the overhang and a gas stove in the east corner (beneath C4a). A small corridor leads directly off the kitchen to the shower room (beneath S1) and toilet (beneath C4b, with its NE window).'
         : 'Cuisine ouverte sur le jardin NE par la porte vitrée sous le débordement, avec la cuisinière à gaz dans le coin est (sous C4a). Un petit couloir communiquant directement avec la cuisine dessert les portes de la douche (sous S1) et de la toilette (sous C4b, avec fenêtre NE).',
+      photos: [
+        { file: 'cuisine-rdc.jpg', caption: isEn ? 'Real kitchen CUI: blue & ochre checkerboard tiles, washing machine & outward glass garden door' : 'Cuisine CUI réelle : damier bleu et jaune ocre, lave-linge et porte vitrée vers le jardin' },
+        { file: 'douche-rdc.jpg', caption: isEn ? 'Real ground-floor shower SDB0: raised full-width white tiled shower & terracotta floor' : 'Douche RDC SDB0 réelle : receveur surélevé pleine largeur et sol en tomettes' },
+        { file: 'wc-rdc.jpg', caption: isEn ? 'Real ground-floor toilet WC0: toilet, pedestal sink & NE frosted window' : 'Toilettes RDC WC0 réelles : WC, lavabo sur colonne et fenêtre NE' }
+      ],
       pos: [4.2, 1.2, -2.5],
       cam: [13, 13, -10],
       target: [4.2, 0.6, -2.5]
@@ -195,6 +214,9 @@ const POI_DATA = {
       desc: isEn
         ? 'Central front-to-back parquet corridor (2.31 m wide, 10.70 m long) lit by the centered front SE window and ending at the U-shaped wooden staircase against the NW back wall (descending SW, ascending NE).'
         : 'Couloir traversant (2,31 m de large sur 10,70 m de long) éclairé par la fenêtre centrale SE et menant à l\'escalier tournant contre le mur arrière NO (descend côté SO, remonte côté NE).',
+      photos: [
+        { file: 'hall-1er-bibliotheque.jpg', caption: isEn ? 'Real 1st-floor Hall H: tall antique wooden bookcase, daybed, armchair & crystal chandelier' : 'Hall H du 1er étage réel : grande bibliothèque en bois, divan, fauteuil vert et lustre' }
+      ],
       pos: [0, 1.2, 0.5],
       cam: [0, 21, 18],
       target: [0, 0.6, 0.5]
@@ -207,7 +229,8 @@ const POI_DATA = {
         ? 'Front family double bedroom C1 (2 front windows, 2 NW corner closets with collapsed sink on SW side) separated by a solid 40 cm wall from C2, used as a linen room with a NW door to the partially collapsed rear floor.'
         : 'Chambre familiale avant C1 (lit double, 2 fenêtres SE, 2 placards au NO dont lavabo effondré côté SO), séparée par un mur plein de 40 cm de la lingerie C2 (porte NO vers la pièce au sol effondré).',
       photos: [
-        { file: 'chambre-double.jpg', caption: isEn ? 'Bedroom C1 ("Romance"): antique marquetry double bed & symmetrical concave curved closets' : 'Chambre C1 (« Romance ») : lit double en marqueterie et placards courbes concaves symétriques' }
+        { file: 'chambre-double.jpg', caption: isEn ? 'Bedroom C1 ("Romance"): antique marquetry double bed & symmetrical concave curved closets' : 'Chambre C1 (« Romance ») : lit double en marqueterie et placards courbes concaves symétriques' },
+        { file: 'lingerie-c2.jpg', caption: isEn ? 'Linen room C2: white arched door to collapsed-floor room A & dark-grey marble fireplace' : 'Lingerie C2 : porte cintrée blanche vers la pièce A et cheminée en marbre gris' }
       ],
       pos: [-4.1, 1.2, 1.0],
       cam: [-10, 13, 15],
@@ -222,7 +245,8 @@ const POI_DATA = {
         : 'Chambre privée du propriétaire (non louée habituellement), mur avant aligné avec la façade, cheminée d\'angle décorative en marbre sombre dans le coin sud, 2 lits simples, placard NO et placard NE équipé d\'un WC et d\'un petit lavabo.',
       photos: [
         { file: 'chambre-twin-romance.jpg', caption: isEn ? 'SW Tower T1: 2 single beds between rectangular NW closets' : 'Tour SO T1 : 2 lits simples entre les placards rectangulaires NO' },
-        { file: 'cheminee-t1.jpg', caption: isEn ? 'Decorative dark-marble corner fireplace in the south corner of T1' : 'Cheminée d\'angle décorative en marbre sombre dans le coin sud de T1' }
+        { file: 'cheminee-t1.jpg', caption: isEn ? 'Decorative dark-marble corner fireplace in the south corner of T1' : 'Cheminée d\'angle décorative en marbre sombre dans le coin sud de T1' },
+        { file: 'wc-placard-t1.jpg', caption: isEn ? 'WC & small corner basin inside T1\'s NE closet beneath the narrow vertical window' : 'WC et petit lavabo dans le placard NE de T1 sous la fenêtre verticale haute' }
       ],
       pos: [-9.4, 1.2, 3.2],
       cam: [-17, 11, 14],
@@ -250,7 +274,8 @@ const POI_DATA = {
         ? 'NE tower bedroom T2 enjoying a lovely view over the swimming pool through its NE window (2 twin beds against NW wall flanked by two convex rounded-corner closets), backed by the round corner turret WC and the NE overhang shower.'
         : 'Chambre de la tour nord-est T2 offrant une belle vue sur la piscine depuis sa fenêtre NE (2 lits simples tête au NO encadrés de deux placards aux angles arrondis convexes), prolongée par la tour ronde (WC) et la douche du débordement.',
       photos: [
-        { file: 'chambre-t2-piscine.jpg', caption: isEn ? 'NE Tower T2: convex rounded-corner closets & view over the swimming pool' : 'Tour NE T2 : placards aux angles arrondis convexes et vue sur la piscine' }
+        { file: 'chambre-t2-piscine.jpg', caption: isEn ? 'NE Tower T2: convex rounded-corner closets & view over the swimming pool' : 'Tour NE T2 : placards aux angles arrondis convexes et vue sur la piscine' },
+        { file: 'wc-tour-ronde-tr.jpg', caption: isEn ? 'Round turret WC (TR) on the 1st floor: toilet & small wall-hung washbasin' : 'Toilettes TR dans la tour ronde au 1er étage : WC et petit lave-mains' }
       ],
       pos: [9.5, 1.2, 2.2],
       cam: [18, 12, 14],
@@ -4099,30 +4124,43 @@ addFloorSlab(-7.6, 7.6, -6.4, 6.35, -0.20, 0.36, matStoneTrim);
 addFloorSlab(-12.6, -7.0, 0.0, 6.35, -0.20, 0.36, matStoneTrim);
 addFloorSlab(7.0, 12.6, 0.0, 6.35, -0.20, 0.36, matStoneTrim);
 
-// Floors: iconic black-and-white checkerboard tile in entrance hall H0 (photo 16.43.10 f), parquet in dining/bedrooms/SW apartment, tiled kitchen & shower/WC
-const matCheckerFloor = (() => {
+// Floors: iconic black-and-white checkerboard in H0, blue/ochre checkerboard in CUI, geometric cabochon tile in CH0, terracotta in SDB0/C0/WC0!
+function makeCheckerMat(c1, c2, repX, repY, cabochons = false) {
   const c = document.createElement('canvas');
   c.width = 256; c.height = 256;
   const ctx = c.getContext('2d');
   const n = 4, sz = 256 / n;
   for (let y = 0; y < n; y++) {
     for (let x = 0; x < n; x++) {
-      ctx.fillStyle = (x + y) % 2 === 0 ? '#ebe7de' : '#26292d';
+      ctx.fillStyle = (x + y) % 2 === 0 ? c1 : c2;
       ctx.fillRect(x * sz, y * sz, sz, sz);
+    }
+  }
+  if (cabochons) {
+    for (let y = 1; y < n; y++) {
+      for (let x = 1; x < n; x++) {
+        ctx.fillStyle = (x + y) % 2 === 0 ? '#a82c2c' : '#7ea844';
+        ctx.fillRect(x * sz - 6, y * sz - 6, 12, 12);
+      }
     }
   }
   const tex = new THREE.CanvasTexture(c);
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
-  tex.repeat.set(2.2, 9.2);
+  tex.repeat.set(repX, repY);
   tex.colorSpace = THREE.SRGBColorSpace;
   return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.48 });
-})();
+}
+const matCheckerFloor = makeCheckerMat('#ebe7de', '#26292d', 2.2, 9.2);           // H0 black & white checkerboard
+const matKitchenChecker = makeCheckerMat('#436694', '#cf9c4a', 3.4, 2.2);         // CUI blue & ochre-yellow checkerboard (photo 16.38.48)
+const matCh0Floor = makeCheckerMat('#dfd8c8', '#33363a', 2.6, 2.8, true);         // CH0 geometric black/cream with red/green cabochons (photo 16.38.35)
+const matTerracottaFloor = new THREE.MeshStandardMaterial({ color: '#8a4c36', roughness: 0.72 }); // SDB0 + C0 + WC0 terracotta tiles
+
 addFloorSlab(-7.14, 7.14, -5.65, 5.65, 0.03, 0.06, matParquet);
 addFloorSlab(-11.82, -7.14, 0.72, 5.65, 0.03, 0.06, matParquet);
-addFloorSlab(7.14, 11.88, 0.72, 5.65, 0.03, 0.06, matParquet);
+addFloorSlab(7.14, 11.88, 0.72, 5.65, 0.045, 0.04, matCh0Floor);          // CH0 geometric cabochon tile
 addFloorSlab(-1.36, 1.36, -5.65, 5.65, 0.045, 0.04, matCheckerFloor);     // Central hall H0 (damier noir & blanc)
-addFloorSlab(1.36, 6.85, -2.75, 0.72, 0.045, 0.04, matKitchenFloor);      // Kitchen CUI
-addFloorSlab(1.36, 6.85, -5.35, -2.75, 0.045, 0.04, matTileFloor);        // SDB0 + C0 + WC0
+addFloorSlab(1.36, 6.85, -2.75, 0.72, 0.045, 0.04, matKitchenChecker);    // Kitchen CUI (damier bleu & jaune ocre)
+addFloorSlab(1.36, 6.85, -5.35, -2.75, 0.045, 0.04, matTerracottaFloor);  // SDB0 + C0 + WC0 (tomettes terre cuite)
 
 // 1. EXTERIOR STONE WALLS & GROUND-FLOOR DOORS / WINDOWS
 // Front SE wall (Z = +5.64): evenly distributed 5 central bays (-5.2, -2.6, 0, +2.6, +5.2) with exterior shutters!
@@ -4243,8 +4281,15 @@ const h0Rad = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.76, 0.65), matRadiato
 h0Rad.position.set(1.06, 0.42, 4.65);
 floor0Group.add(h0Sofa, h0Rad);
 
-// CH0 (Pellet-stove bedroom under T2): SINGLE bed + dark pellet stove ("poêle à pellets") in the NORTH corner (+X, -Z)!
+// CH0 (Pellet-stove bedroom under T2 — photo 16.38.35): SINGLE bed + dark pellet stove in NORTH corner + East-corner marble fireplace + cream sofa!
 addBed(8.95, 2.15, false, 0);
+const ch0Fp = new THREE.Group();
+ch0Fp.position.set(10.95, 0.06, 4.78);
+ch0Fp.rotation.y = Math.PI / 4;
+const ch0FpMantel = new THREE.Mesh(new THREE.BoxGeometry(1.42, 1.05, 0.42), new THREE.MeshStandardMaterial({ color: '#4c5052', roughness: 0.45 }));
+ch0FpMantel.position.y = 0.525;
+ch0Fp.add(ch0FpMantel);
+floor0Group.add(ch0Fp);
 const stoveGrp = new THREE.Group();
 stoveGrp.position.set(11.05, 0.06, 1.42);
 stoveGrp.rotation.y = -Math.PI / 4;
@@ -4262,18 +4307,29 @@ stoveFlue.position.set(0, 1.72, -0.10);
 stoveGrp.add(stoveBody, stoveFire, stoveFlue);
 floor0Group.add(stoveGrp);
 
-// SAM (Dining Room): long antique wooden dining table + 6 chairs
-const dinTable = new THREE.Mesh(new THREE.BoxGeometry(2.55, 0.76, 1.15), matWood);
-dinTable.position.set(4.10, 0.42, 3.20);
+// SAM (Dining Room — photos 16.38.34 & 16.38.52): large burgundy Persian rug, plum-draped dining table,
+// NW white-marble fireplace + gilt mirror, and espresso machine on small table in the North corner!
+const samRug = new THREE.Mesh(new THREE.BoxGeometry(3.55, 0.02, 2.75), new THREE.MeshStandardMaterial({ color: '#8a2234', roughness: 0.92 }));
+samRug.position.set(4.10, 0.07, 3.15);
+const dinTable = new THREE.Mesh(new THREE.BoxGeometry(2.25, 0.76, 1.05), new THREE.MeshStandardMaterial({ color: '#6b4770', roughness: 0.84 }));
+dinTable.position.set(4.10, 0.42, 3.15);
 dinTable.castShadow = true;
-floor0Group.add(dinTable);
-for (const cx of [3.25, 4.10, 4.95]) {
-  for (const cz of [2.42, 3.98]) {
-    const ch = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.82, 0.44), matClosetWood);
-    ch.position.set(cx, 0.44, cz);
-    floor0Group.add(ch);
-  }
-}
+// NW wall white-marble fireplace + gilt mirror (backing kitchen CUI at Z = +0.72)
+const samFp = new THREE.Group();
+samFp.position.set(4.10, 0.06, 1.04);
+const samFpBody = new THREE.Mesh(new THREE.BoxGeometry(1.55, 1.12, 0.38), matStoneTrim);
+samFpBody.position.y = 0.56;
+const samFpHearth = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.76, 0.40), matStove);
+samFpHearth.position.set(0, 0.38, 0.02);
+const samMirror = new THREE.Mesh(new THREE.BoxGeometry(1.38, 1.25, 0.06), new THREE.MeshStandardMaterial({ color: '#c8d4dc', roughness: 0.15, metalness: 0.75 }));
+samMirror.position.set(0, 1.78, -0.10);
+samFp.add(samFpBody, samFpHearth, samMirror);
+// Espresso machine on small wooden table in North corner (just NW of CH0 double door)
+const espTable = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.76, 0.55), matWood);
+espTable.position.set(6.25, 0.42, 1.25);
+const espMachine = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.44, 0.42), new THREE.MeshStandardMaterial({ color: '#cfd4d8', roughness: 0.3, metalness: 0.7 }));
+espMachine.position.set(6.25, 1.02, 1.25);
+floor0Group.add(samRug, dinTable, samFp, espTable, espMachine);
 
 // CUI (Kitchen):
 //   - GAS STOVE ("cuisinière à gaz") on SE wall (X = 5.20, Z = +0.16) flanked on BOTH left & right by worktops!
@@ -4449,32 +4505,92 @@ const photoBtnEl = document.getElementById('poi-photo-btn');
 const photoImgEl = document.getElementById('poi-photo-img');
 const photoCaptionEl = document.getElementById('poi-photo-caption');
 const photoThumbsEl = document.getElementById('poi-photo-thumbs');
+const photoPrevEl = document.getElementById('poi-photo-prev');
+const photoNextEl = document.getElementById('poi-photo-next');
+const photoCounterEl = document.getElementById('poi-photo-counter');
+const stagePhotoBtnEl = document.getElementById('btn-stage-photo');
+const stagePhotoThumbEl = document.getElementById('stage-photo-thumb');
+const stagePhotoLabelEl = document.getElementById('stage-photo-label');
 const lightboxEl = document.getElementById('poi-lightbox');
 const lightboxImgEl = document.getElementById('poi-lightbox-img');
 const lightboxCaptionEl = document.getElementById('poi-lightbox-caption');
+const lightboxCounterEl = document.getElementById('poi-lightbox-counter');
+const lightboxPrevEl = document.getElementById('poi-lightbox-prev');
+const lightboxNextEl = document.getElementById('poi-lightbox-next');
 const lightboxCloseEl = document.getElementById('poi-lightbox-close');
 const imgBase = isEn ? '../images/' : 'images/';
 let currentPhotoSrc = '';
 let currentPhotoCaption = '';
+let activePoi = null;
+let activePhotoIndex = 0;
 
-function showPoiPhoto(photo) {
+function getModePhotoPlaylist() {
+  const list = [];
+  for (const poi of POI_DATA[currentMode] || []) {
+    (poi.photos || []).forEach((photo, idx) => {
+      list.push({ poi, photo, idx });
+    });
+  }
+  return list;
+}
+
+function updatePhotoCounters() {
+  const playlist = getModePhotoPlaylist();
+  const total = playlist.length;
+  const globalIdx = playlist.findIndex((item) => item.poi === activePoi && item.idx === activePhotoIndex);
+  const label = total > 0 && globalIdx >= 0 ? `${globalIdx + 1} / ${total}` : '';
+  if (photoCounterEl) photoCounterEl.textContent = label;
+  if (lightboxCounterEl) lightboxCounterEl.textContent = label;
+}
+
+function syncLightboxContent() {
+  if (lightboxImgEl) {
+    lightboxImgEl.src = currentPhotoSrc;
+    lightboxImgEl.alt = currentPhotoCaption;
+  }
+  if (lightboxCaptionEl) lightboxCaptionEl.textContent = currentPhotoCaption;
+  updatePhotoCounters();
+}
+
+function openPhotoLightbox() {
+  if (!lightboxEl || !currentPhotoSrc) return;
+  syncLightboxContent();
+  if (!lightboxEl.open) lightboxEl.showModal();
+}
+
+function showPoiPhoto(photo, photoIdx = 0) {
   if (!photo || !photoImgEl) return;
+  activePhotoIndex = photoIdx;
   currentPhotoSrc = imgBase + photo.file;
   currentPhotoCaption = photo.caption || '';
   photoImgEl.src = currentPhotoSrc;
   photoImgEl.alt = currentPhotoCaption;
+  if (stagePhotoThumbEl) stagePhotoThumbEl.src = currentPhotoSrc;
   if (photoCaptionEl) photoCaptionEl.textContent = currentPhotoCaption;
+  photoThumbsEl?.querySelectorAll('button').forEach((b, i) => {
+    b.setAttribute('aria-pressed', String(i === photoIdx));
+  });
+  if (lightboxEl?.open) syncLightboxContent();
+  else updatePhotoCounters();
 }
 
-function renderPoiPhotos(poi) {
+function renderPoiPhotos(poi, startIdx = 0) {
+  activePoi = poi;
   if (!photoWrapEl) return;
   const photos = poi?.photos || [];
   if (photos.length === 0) {
     photoWrapEl.hidden = true;
+    if (stagePhotoBtnEl) stagePhotoBtnEl.hidden = true;
     return;
   }
   photoWrapEl.hidden = false;
-  showPoiPhoto(photos[0]);
+  if (stagePhotoBtnEl) {
+    stagePhotoBtnEl.hidden = false;
+    if (stagePhotoLabelEl) {
+      const base = isEn ? 'Real photo' : 'Photo réelle';
+      stagePhotoLabelEl.textContent = photos.length > 1 ? `📷 ${base} (${photos.length})` : `📷 ${base}`;
+    }
+  }
 
   if (photoThumbsEl) {
     photoThumbsEl.innerHTML = '';
@@ -4484,33 +4600,50 @@ function renderPoiPhotos(poi) {
         const tb = document.createElement('button');
         tb.type = 'button';
         tb.className = 'poi-thumb-btn';
-        tb.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
+        tb.setAttribute('aria-pressed', idx === startIdx ? 'true' : 'false');
         tb.setAttribute('aria-label', ph.caption || `Photo ${idx + 1}`);
         const ti = document.createElement('img');
         ti.src = imgBase + ph.file;
         ti.alt = '';
         ti.loading = 'lazy';
         tb.appendChild(ti);
-        tb.addEventListener('click', () => {
-          showPoiPhoto(ph);
-          photoThumbsEl.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === tb)));
-        });
+        tb.addEventListener('click', () => showPoiPhoto(ph, idx));
         photoThumbsEl.appendChild(tb);
       });
     } else {
       photoThumbsEl.hidden = true;
     }
   }
+  showPoiPhoto(photos[startIdx] || photos[0], startIdx);
 }
 
-photoBtnEl?.addEventListener('click', () => {
-  if (!lightboxEl || !currentPhotoSrc) return;
-  if (lightboxImgEl) {
-    lightboxImgEl.src = currentPhotoSrc;
-    lightboxImgEl.alt = currentPhotoCaption;
+function stepModePhoto(delta) {
+  const playlist = getModePhotoPlaylist();
+  if (playlist.length === 0) return;
+  const cur = playlist.findIndex((item) => item.poi === activePoi && item.idx === activePhotoIndex);
+  const next = ((cur >= 0 ? cur : 0) + delta + playlist.length) % playlist.length;
+  const target = playlist[next];
+  if (target.poi !== activePoi) {
+    selectPoi(target.poi, target.idx);
+  } else {
+    showPoiPhoto(target.photo, target.idx);
   }
-  if (lightboxCaptionEl) lightboxCaptionEl.textContent = currentPhotoCaption;
-  lightboxEl.showModal();
+}
+
+photoBtnEl?.addEventListener('click', openPhotoLightbox);
+photoPrevEl?.addEventListener('click', () => stepModePhoto(-1));
+photoNextEl?.addEventListener('click', () => stepModePhoto(1));
+lightboxPrevEl?.addEventListener('click', () => stepModePhoto(-1));
+lightboxNextEl?.addEventListener('click', () => stepModePhoto(1));
+window.addEventListener('keydown', (e) => {
+  if (!lightboxEl?.open) return;
+  if (e.key === 'ArrowLeft') { e.preventDefault(); stepModePhoto(-1); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); stepModePhoto(1); }
+});
+stagePhotoBtnEl?.addEventListener('pointerdown', (e) => e.stopPropagation());
+stagePhotoBtnEl?.addEventListener('click', (e) => {
+  e.stopPropagation();
+  openPhotoLightbox();
 });
 lightboxCloseEl?.addEventListener('click', () => lightboxEl?.close());
 lightboxEl?.addEventListener('click', (e) => {
@@ -4530,11 +4663,11 @@ function setPanMode(pan) {
   controls.touches.ONE = pan ? THREE.TOUCH.PAN : THREE.TOUCH.ROTATE;
 }
 
-function selectPoi(poi) {
+function selectPoi(poi, photoStartIdx = 0) {
   if (infoTagEl) infoTagEl.textContent = poi.tag;
   if (infoTitleEl) infoTitleEl.textContent = poi.label;
   if (infoDescEl) infoDescEl.textContent = poi.desc;
-  renderPoiPhotos(poi);
+  renderPoiPhotos(poi, photoStartIdx);
 
   poiListEl?.querySelectorAll('button').forEach((b) => {
     b.setAttribute('aria-pressed', String(b.dataset.poiId === poi.id));

@@ -35,3 +35,17 @@ Suivi progressif des prises électriques, interrupteurs et points lumineux repé
 
 ## 7. Lingerie `C2` (1ᵉʳ étage — photo `16.43.13 g`)
 - **Applique murale double** visible en reflet dans le miroir sur le mur sud-est opposé à la cheminée.
+
+## 8. Salle à manger `SAM` (RDC — photos `16.38.34`, `16.38.52`)
+- **2 appliques murales doubles** encadrant la cheminée en marbre blanc sur le mur nord-ouest.
+- **1 interrupteur mural** sur le mur nord-est juste à gauche (côté NO) de la double porte vers `CH0`.
+- **1 prise murale** en partie basse du mur sud-est, sous la fenêtre côté sud-ouest (près du radiateur).
+
+## 9. Cuisine `CUI` (RDC — photo `16.38.48`)
+- **1 interrupteur mural** + **petit coffret/boîtier mural** sur le mur nord-est à gauche de la porte vitrée vers le jardin.
+- **Points lumineux plafonniers** (douilles/spots) dans l'axe du plafond.
+- **Alimentations électroménager** : micro-ondes (plan de travail NO), lave-vaisselle + lave-linge (mur NO côté nord), hotte aspirante + cuisinière (mur SE côté est), réfrigérateur/congélateur (angle sud).
+
+## 10. Douche `SDB0` (RDC — photo `16.38.35 (1)`)
+- **Rampe de 2 spots orientables** suspendue sur barre métallique au plafond.
+- **Grille de ventilation** en partie haute du mur au-dessus du miroir/lavabo.

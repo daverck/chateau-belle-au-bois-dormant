@@ -122,7 +122,12 @@
               <button type="button" id="sun-play" class="sun-play-btn" aria-pressed="false" aria-label="Animate sun path" title="Animate day cycle">▶</button>
             </div>
 
-            <div id="stage-3d" class="stage-3d" role="region" aria-label="Interactive 3D scene of Château Belle au Bois Dormant"></div>
+            <div id="stage-3d" class="stage-3d" role="region" aria-label="Interactive 3D scene of Château Belle au Bois Dormant">
+              <button type="button" id="btn-stage-photo" class="stage-photo-pill" hidden aria-label="View real photo of this space">
+                <img id="stage-photo-thumb" src="" alt="" width="34" height="26">
+                <span id="stage-photo-label">📷 Real photo</span>
+              </button>
+            </div>
 
             <p class="tour-hint">
               Drag to orbit · Use the on-screen <strong>▲ ▼ ◀ ▶ / + −</strong> controls, arrow keys or <strong>✋ Pan / Move</strong> to navigate and zoom · Click any golden marker to focus on a space.
@@ -133,17 +138,22 @@
             <div class="card" aria-live="polite">
               <p id="poi-tag" class="card-tag">19th century · 24.3 m · IGN footprint</p>
               <h2 id="poi-title" class="card-heading">Front Facade &amp; 3-Storey Towers</h2>
-              <p id="poi-desc">
-                Two projecting 3-storey corner towers, white louvered shutters, stone balustrade perron, five arched dormers and steep hipped Dourgne slate roofs.
-              </p>
               <div id="poi-photo-wrap" class="poi-photo-wrap" hidden>
                 <button type="button" id="poi-photo-btn" class="poi-photo-trigger" aria-label="Enlarge real photo">
                   <img id="poi-photo-img" src="" alt="" loading="lazy">
                   <span class="poi-photo-badge">Real photo · ⤢</span>
                 </button>
                 <p id="poi-photo-caption" class="poi-photo-caption"></p>
+                <div class="poi-photo-nav">
+                  <button type="button" id="poi-photo-prev" class="poi-nav-btn" aria-label="Previous photo">‹ Prev</button>
+                  <span id="poi-photo-counter" class="poi-photo-counter">1 / 1</span>
+                  <button type="button" id="poi-photo-next" class="poi-nav-btn" aria-label="Next photo">Next ›</button>
+                </div>
                 <div id="poi-photo-thumbs" class="poi-photo-thumbs" hidden></div>
               </div>
+              <p id="poi-desc">
+                Two projecting 3-storey corner towers, white louvered shutters, stone balustrade perron, five arched dormers and steep hipped Dourgne slate roofs.
+              </p>
             </div>
 
             <div class="card">
@@ -168,8 +178,13 @@
   <dialog id="poi-lightbox" class="poi-lightbox" aria-label="Real photo preview">
     <div class="poi-lightbox-inner">
       <button type="button" id="poi-lightbox-close" class="poi-lightbox-close" aria-label="Close">✕</button>
+      <button type="button" id="poi-lightbox-prev" class="poi-lightbox-arrow poi-lightbox-prev" aria-label="Previous photo">‹</button>
+      <button type="button" id="poi-lightbox-next" class="poi-lightbox-arrow poi-lightbox-next" aria-label="Next photo">›</button>
       <img id="poi-lightbox-img" src="" alt="">
-      <p id="poi-lightbox-caption" class="poi-lightbox-caption"></p>
+      <div class="poi-lightbox-footer">
+        <span id="poi-lightbox-counter" class="poi-lightbox-counter">1 / 1</span>
+        <p id="poi-lightbox-caption" class="poi-lightbox-caption"></p>
+      </div>
     </div>
   </dialog>
 

@@ -122,7 +122,12 @@
               <button type="button" id="sun-play" class="sun-play-btn" aria-pressed="false" aria-label="Animer la course du soleil" title="Animer la journée">▶</button>
             </div>
 
-            <div id="stage-3d" class="stage-3d" role="region" aria-label="Scène 3D interactive du Château Belle au Bois Dormant"></div>
+            <div id="stage-3d" class="stage-3d" role="region" aria-label="Scène 3D interactive du Château Belle au Bois Dormant">
+              <button type="button" id="btn-stage-photo" class="stage-photo-pill" hidden aria-label="Voir la photo réelle de cet espace">
+                <img id="stage-photo-thumb" src="" alt="" width="34" height="26">
+                <span id="stage-photo-label">📷 Photo réelle</span>
+              </button>
+            </div>
 
             <p class="tour-hint">
               Glissez pour pivoter · Utilisez le pavé de navigation <strong>▲ ▼ ◀ ▶ / + −</strong>, les flèches ou <strong>✋ Déplacer</strong> pour vous déplacer et zoomer · Cliquez sur un losange doré pour focaliser un espace.
@@ -133,17 +138,22 @@
             <div class="card" aria-live="polite">
               <p id="poi-tag" class="card-tag">XIXe siècle · 24,3 m · Emprise IGN</p>
               <h2 id="poi-title" class="card-heading">Façade SE &amp; tours (3 étages)</h2>
-              <p id="poi-desc">
-                Deux tours en saillie de 3 étages, volets blancs, perron à balustrade, cinq chiens-assis cintrés et toits en croupe pentus en ardoises de Dourgne.
-              </p>
               <div id="poi-photo-wrap" class="poi-photo-wrap" hidden>
                 <button type="button" id="poi-photo-btn" class="poi-photo-trigger" aria-label="Agrandir la photo réelle">
                   <img id="poi-photo-img" src="" alt="" loading="lazy">
                   <span class="poi-photo-badge">Photo réelle · ⤢</span>
                 </button>
                 <p id="poi-photo-caption" class="poi-photo-caption"></p>
+                <div class="poi-photo-nav">
+                  <button type="button" id="poi-photo-prev" class="poi-nav-btn" aria-label="Photo précédente">‹ Préc.</button>
+                  <span id="poi-photo-counter" class="poi-photo-counter">1 / 1</span>
+                  <button type="button" id="poi-photo-next" class="poi-nav-btn" aria-label="Photo suivante">Suiv. ›</button>
+                </div>
                 <div id="poi-photo-thumbs" class="poi-photo-thumbs" hidden></div>
               </div>
+              <p id="poi-desc">
+                Deux tours en saillie de 3 étages, volets blancs, perron à balustrade, cinq chiens-assis cintrés et toits en croupe pentus en ardoises de Dourgne.
+              </p>
             </div>
 
             <div class="card">
@@ -168,8 +178,13 @@
   <dialog id="poi-lightbox" class="poi-lightbox" aria-label="Aperçu de la photo réelle">
     <div class="poi-lightbox-inner">
       <button type="button" id="poi-lightbox-close" class="poi-lightbox-close" aria-label="Fermer">✕</button>
+      <button type="button" id="poi-lightbox-prev" class="poi-lightbox-arrow poi-lightbox-prev" aria-label="Photo précédente">‹</button>
+      <button type="button" id="poi-lightbox-next" class="poi-lightbox-arrow poi-lightbox-next" aria-label="Photo suivante">›</button>
       <img id="poi-lightbox-img" src="" alt="">
-      <p id="poi-lightbox-caption" class="poi-lightbox-caption"></p>
+      <div class="poi-lightbox-footer">
+        <span id="poi-lightbox-counter" class="poi-lightbox-counter">1 / 1</span>
+        <p id="poi-lightbox-caption" class="poi-lightbox-caption"></p>
+      </div>
     </div>
   </dialog>
 

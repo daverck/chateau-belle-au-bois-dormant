@@ -1364,6 +1364,25 @@
     display: grid;
   }
 
+  .tour-stage-card:fullscreen,
+  .tour-stage-card.is-fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    inline-size: 100vw;
+    block-size: 100dvh;
+    border-radius: 0;
+    border: none;
+    grid-template-rows: auto auto 1fr auto;
+    background: var(--color-surface);
+  }
+
+  .tour-stage-card:fullscreen .stage-3d,
+  .tour-stage-card.is-fullscreen .stage-3d {
+    block-size: 100%;
+    min-block-size: 0;
+  }
+
   .tour-toolbar {
     display: flex;
     flex-wrap: wrap;

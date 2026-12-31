@@ -1306,10 +1306,10 @@ if (GEO_DATA.outerBoundarySegs) {
   estateGroup.add(new THREE.LineSegments(bGeo, boundaryMat));
 }
 
-// 3. REAL IGN PUBLIC ROADS
+// 3. REAL IGN PUBLIC ROADS (elevated cleanly above Ruisseau so the stream passes UNDER Route de Sémalens!)
 for (const road of GEO_DATA.roads) {
   const isTrack = road.name === 'Chemin';
-  estateGroup.add(createDrapedRibbon(road.pts, isTrack ? 3.2 : 6.2, 0.10, isTrack ? matLane : matRoad, 3.5));
+  estateGroup.add(createDrapedRibbon(road.pts, isTrack ? 3.2 : 6.2, isTrack ? 0.14 : 0.28, isTrack ? matLane : matRoad, 3.5));
 }
 
 // 4. CLEARLY DIFFERENTIATED STREAM ("RUISSEAU") & RIVER ("LE SOR") WITH CONFLUENCE AT EXACT GPS [103.77, 27.64]
@@ -1333,7 +1333,7 @@ const ruisseauPts = [
   [95.0, 33.5],
   [103.77, 27.64] // Exact GPS confluence: 43°34'41.77"N 2°06'57.13"E
 ];
-estateGroup.add(createDrapedRibbon(ruisseauPts, 1.6, 0.22, matStream, 2.5, true));
+estateGroup.add(createDrapedRibbon(ruisseauPts, 1.6, 0.15, matStream, 2.5, true));
 
 // B) Wide deep-blue river "Le Sor" (9.5 m wide level water ribbon — 100% pure river blue, zero terrain/dirt bleed!)
 const leSorPts = [
@@ -1394,27 +1394,27 @@ const cheminPts = [
 ];
 estateGroup.add(createDrapedRibbon(cheminPts, 3.8, 0.12, matLane, 2.5));
 
-// Cadastral boundary fence lined with laurel vegetation along the NE side of Chemin de Fontguitard
-// Follows exact IGN outerBoundarySegs #43 -> #1 -> #2 -> #3 joining the NW stone wall at [-38.93, -22.34]
+// Fence lined with laurel vegetation along the NE side of Chemin de Fontguitard — exact satellite GPS coordinates:
+// 43°34'44.13"N 2°06'48.46"E ([-90.47, -45.22]) -> 43°34'43.57"N 2°06'50.77"E ([-38.73, -27.94]) -> NW stone wall
+// Keeps Chemin de Fontguitard 100% clear and places the lavoir ([-42.76, -25.47]) cleanly SW of the fence!
 const cheminNeFencePts = [
-  [-91.99, -41.23],
-  [-45.02, -22.46],
-  [-43.01, -24.87],
+  [-90.47, -45.22],
+  [-38.73, -27.94],
   [-38.93, -22.34]
 ];
 estateGroup.add(createDrapedFence(cheminNeFencePts));
 estateGroup.add(createDrapedHedge([
-  [-90.5, -40.2],
-  [-45.6, -21.8]
+  [-89.6, -46.1],
+  [-38.1, -28.9]
 ], 2.35, 1.35));
 
-// Neighbor easement driveway ("servitude de passage") branching W/SW off Chemin de Fontguitard at exact GPS 43°34'42.98"N 2°06'50.04"E ([-55.08, -9.73]) toward neighbor 0523!
+// Neighbor easement driveway ("servitude de passage") passing OVER the Ruisseau culvert (yOffset = 0.27 > 0.15)!
 const servitudePts = [
   [-55.08, -9.73],
   [-65.5, -5.2],
   [-76.5, 4.5]
 ];
-estateGroup.add(createDrapedRibbon(servitudePts, 3.0, 0.13, matLane, 2.0));
+estateGroup.add(createDrapedRibbon(servitudePts, 3.0, 0.27, matLane, 2.0));
 
 // Agricultural track joining the northern edge of the château park (43°34'46.07"N 2°06'54.21"E)
 const agriTrackPts = [
@@ -3975,6 +3975,8 @@ const btnFloor2 = document.getElementById('mode-floor2');
 const btnPan = document.getElementById('toggle-pan');
 const btnTheme = document.getElementById('toggle-night');
 const btnReset = document.getElementById('reset-cam');
+const btnFullscreen = document.getElementById('toggle-fullscreen');
+const stageCardEl = canvasContainer.closest('.tour-stage-card') || canvasContainer;
 const sunHourEl = document.getElementById('sun-hour');
 const sunReadoutEl = document.getElementById('sun-readout');
 const sunPlayEl = document.getElementById('sun-play');
@@ -4287,6 +4289,53 @@ btnReset?.addEventListener('click', () => {
   else flyTo([0, 21, 17], [0, 0.5, 0]);
 });
 
+function syncFullscreenUi() {
+  const isFs = document.fullscreenElement === stageCardEl || stageCardEl.classList.contains('is-fullscreen');
+  btnFullscreen?.setAttribute('aria-pressed', String(isFs));
+  document.body.style.overflow = stageCardEl.classList.contains('is-fullscreen') ? 'hidden' : '';
+  if (btnFullscreen) {
+    btnFullscreen.textContent = isFs
+      ? (isEn ? '✕ Exit fullscreen' : '✕ Quitter plein écran')
+      : (isEn ? '⤢ Fullscreen' : '⤢ Plein écran');
+  }
+  handleResize();
+}
+
+btnFullscreen?.addEventListener('click', async () => {
+  const isNativeFs = document.fullscreenElement === stageCardEl;
+  const isCssFs = stageCardEl.classList.contains('is-fullscreen');
+  if (isNativeFs) {
+    await document.exitFullscreen?.();
+    return;
+  }
+  if (isCssFs) {
+    stageCardEl.classList.remove('is-fullscreen');
+    syncFullscreenUi();
+    return;
+  }
+  if (document.fullscreenEnabled && stageCardEl.requestFullscreen) {
+    try {
+      await Promise.race([
+        stageCardEl.requestFullscreen(),
+        new Promise((r) => setTimeout(r, 200))
+      ]);
+    } catch {
+      // Fallback to CSS viewport fullscreen below
+    }
+  }
+  if (document.fullscreenElement !== stageCardEl) {
+    stageCardEl.classList.add('is-fullscreen');
+    syncFullscreenUi();
+  }
+});
+document.addEventListener('fullscreenchange', syncFullscreenUi);
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && stageCardEl.classList.contains('is-fullscreen')) {
+    stageCardEl.classList.remove('is-fullscreen');
+    syncFullscreenUi();
+  }
+});
+
 // On-screen 3D navigation & zoom buttons (supports single clicks and press-and-hold!)
 const activeNavActions = new Set();
 const _navForward = new THREE.Vector3();
@@ -4297,11 +4346,14 @@ function applyNavStep(action, stepSec) {
   const dist = camera.position.distanceTo(controls.target);
   const panDist = Math.max(2.5, dist * 0.65) * stepSec;
   if (action === 'up' || action === 'down' || action === 'left' || action === 'right') {
-    camera.getWorldDirection(_navForward);
-    _navForward.y = 0;
-    if (_navForward.lengthSq() < 1e-6) _navForward.set(0, 0, -1);
-    _navForward.normalize();
-    _navRight.crossVectors(_navForward, camera.up).normalize();
+    // Derive horizontal screen-right & screen-up directly from camera matrixWorld column 0
+    // (100% singularity-free even in pure top-down view — never drifts diagonally!)
+    camera.updateMatrixWorld();
+    _navRight.setFromMatrixColumn(camera.matrixWorld, 0);
+    _navRight.y = 0;
+    if (_navRight.lengthSq() < 1e-6) _navRight.set(1, 0, 0);
+    _navRight.normalize();
+    _navForward.crossVectors(camera.up, _navRight).normalize();
     _navOffset.set(0, 0, 0);
     if (action === 'up') _navOffset.addScaledVector(_navForward, panDist);
     if (action === 'down') _navOffset.addScaledVector(_navForward, -panDist);

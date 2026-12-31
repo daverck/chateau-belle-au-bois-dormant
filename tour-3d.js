@@ -70,6 +70,10 @@ const POI_DATA = {
       desc: isEn
         ? 'Symmetrical front facade with two windows on each side of the central entrance door, two projecting 3-storey square towers (wrought-iron cresting on central roof & right tower only), 5 arched dormers, white shutters, and 1 m planted flowerbeds.'
         : 'Façade avant symétrique avec deux fenêtres de chaque côté de la porte centrale, deux tours carrées de 3 étages (crête en fer forgé sur le toit central et la tour droite uniquement), 5 chiens-assis, volets blancs et parterres plantés (~1 m).',
+      photos: [
+        { file: 'facade-chateau.jpg', caption: isEn ? 'Real SE front facade, symmetrical 5 bays & 3-storey square towers' : 'Photo réelle de la façade SE symétrique et des deux tours carrées' },
+        { file: 'toiture-ardoises.jpg', caption: isEn ? 'Traditional Dourgne slate roof & curved bellcast eaves flare' : 'Ardoises de Dourgne et bas de toiture arrondi (coyau) des tours' }
+      ],
       pos: [1.5, CHATEAU_Y + 7.5, 3.0],
       cam: [28, CHATEAU_Y + 12.0, 20],
       target: [-1, CHATEAU_Y + 4.5, 0]
@@ -81,6 +85,9 @@ const POI_DATA = {
       desc: isEn
         ? 'Chemin de Fontguitard runs straight from Route de Sémalens along the stream to the cleared château gate (tall cylindrical stone pillars with moulded capitals, off-white wrought-iron panelled double gates with spearhead finials, and flanking railings set on low stone dwarf walls), backed by the closed rectangular laurel hedge and metal shed. Behind sit the SW annex (3 hot-water heat pumps along its NW wall), garage, gîte entrance door (interior stairs), rear gîte garden hedges, and 2 exact roof-damage zones.'
         : 'Le Chemin de Fontguitard descend en ligne droite jusqu\'au portail du château (entrée dégagée, hauts piliers cylindriques en pierre à chapiteaux moulurés, double vantail en fer forgé blanc cassé à soubassement plein, rosaces et fers de lance, grilles latérales sur muret en pierre), prolongé par la haie de laurier fermée et le cabanon. En retrait : annexe SO (3 PAC), garage, porte du gîte (escalier intérieur), haies arrière et 2 zones endommagées en toiture.',
+      photos: [
+        { file: 'portail-chateau.jpg', caption: isEn ? 'Real entrance gate: cylindrical stone pillars & off-white wrought-iron leaves (brush cleared since)' : 'Portail réel : piliers cylindriques en pierre et vantaux en fer forgé (entrée dégagée depuis)' }
+      ],
       pos: [GATES_POS[0], getElevation(GATES_POS[0], GATES_POS[1]) + 2.0, GATES_POS[1]],
       cam: [-44, getElevation(-44, 29) + 21, 31],
       target: [-16, CHATEAU_Y + 2.0, 5]
@@ -103,17 +110,21 @@ const POI_DATA = {
       desc: isEn
         ? 'On the NE flank: the round corner turret (outdoor-access toilet door at ground floor, narrow WC window above) and cantilevered timber-framed overhang (diamond-lattice shower window) share a continuous zinc lean-to roof beneath the NE roof dormer. Underneath sit the glass kitchen door with blue-grey shutters and, to its right (NW), the ground-floor toilet window beneath a 1st-floor French window. Beyond lie the weathered circular fountain and the extended NE pool enclosure.'
         : 'Sur la face NE : la petite tour ronde (porte blanche des toilettes extérieures au RDC, fenêtre étroite au 1er) et le débordement en encorbellement à pans de bois (fenêtre à losanges) partagent un toit appentis continu en zinc sous la lucarne NE. En dessous : la porte vitrée de la cuisine à volets gris-bleu et, à sa droite (NO), la fenêtre des toilettes du RDC sous une fenêtre du 1er étage. Plus loin : fontaine circulaire et enclos piscine.',
+      photos: [
+        { file: 'facade-nord-est.jpg', caption: isEn ? 'Real NE flank: round turret, zinc roof, cantilevered overhang, kitchen door & BBQ (roof chimneys demolished since)' : 'Façade NE réelle : tour ronde, toit zinc, débordement, porte cuisine & barbecue (cheminées démolies depuis)' },
+        { file: 'piscine-parc.jpg', caption: isEn ? 'Real 12 × 6 m swimming pool in its enclosed wooded park' : 'Piscine 12 × 6 m réelle dans son parc arboré' }
+      ],
       pos: [POOL_POS[0], getElevation(POOL_POS[0], POOL_POS[1]) + 1.8, POOL_POS[1]],
       cam: [68, getElevation(68, -68) + 27, -68],
       target: [15, CHATEAU_Y + 1.5, -34]
     },
     {
       id: 'cedar',
-      label: isEn ? 'Great Cedar of Lebanon & Meadow (NE)' : 'Grand Cèdre du Liban & clairière (NE)',
-      tag: isEn ? 'GPS 43.57894, 2.11565 · LiDAR 16.7 m' : 'GPS 43.57894, 2.11565 · LiDAR 16,7 m',
+      label: isEn ? 'Great Atlas Cedar & Meadow (NE)' : 'Grand Cèdre de l\'Atlas & clairière (NE)',
+      tag: isEn ? 'GPS 43.57894, 2.11565 · 3 Atlas cedars · LiDAR 16.7 m' : 'GPS 43.57894, 2.11565 · 3 cèdres de l\'Atlas · 16,7 m',
       desc: isEn
-        ? 'Located at your exact GPS pin north-east of the meadow (16.7 m tall in the IGN LiDAR HD laser scan), the Great Cedar of Lebanon overlooks the wide open sunlit meadow stretching to its south-west, with all surrounding park trees positioned from IGN LiDAR HD.'
-        : 'Positionné sur votre repère GPS exact au nord-est de la clairière (16,7 m de haut mesurés par LiDAR HD IGN), le grand Cèdre du Liban domine la vaste prairie dégagée au sud-ouest, au milieu des arbres réels issus du scan LiDAR HD.',
+        ? 'Located at your exact GPS pin north-east of the meadow (16.7 m tall in the IGN LiDAR HD laser scan), this majestic Atlas cedar (one of three Atlas cedars on the estate) overlooks the wide open sunlit meadow stretching to its south-west, surrounded by real IGN LiDAR HD park trees.'
+        : 'Positionné sur votre repère GPS exact au nord-est de la clairière (16,7 m de haut mesurés par LiDAR HD IGN), ce majestueux cèdre de l\'Atlas (l\'un des trois cèdres de l\'Atlas du domaine) domine la vaste prairie dégagée au sud-ouest, au milieu des arbres réels issus du scan LiDAR HD.',
       pos: [CEDAR_POS[0], getElevation(CEDAR_POS[0], CEDAR_POS[1]) + 11.5, CEDAR_POS[1]],
       cam: [116, getElevation(116, -24) + 25, -22],
       target: [CEDAR_POS[0] - 8, getElevation(CEDAR_POS[0], CEDAR_POS[1]) + 6.0, CEDAR_POS[1] + 6]
@@ -195,6 +206,9 @@ const POI_DATA = {
       desc: isEn
         ? 'Front family double bedroom C1 (2 front windows, 2 NW corner closets with collapsed sink on SW side) separated by a solid 40 cm wall from C2, used as a linen room with a NW door to the partially collapsed rear floor.'
         : 'Chambre familiale avant C1 (lit double, 2 fenêtres SE, 2 placards au NO dont lavabo effondré côté SO), séparée par un mur plein de 40 cm de la lingerie C2 (porte NO vers la pièce au sol effondré).',
+      photos: [
+        { file: 'chambre-double.jpg', caption: isEn ? 'Bedroom C1 ("Romance"): antique marquetry double bed & symmetrical concave curved closets' : 'Chambre C1 (« Romance ») : lit double en marqueterie et placards courbes concaves symétriques' }
+      ],
       pos: [-4.1, 1.2, 1.0],
       cam: [-10, 13, 15],
       target: [-4.1, 0.6, 0.5]
@@ -206,6 +220,10 @@ const POI_DATA = {
       desc: isEn
         ? 'Owner\'s private twin bedroom (not normally rented out), aligned with the front facade, featuring a decorative dark-marble corner fireplace in the south corner, 2 single beds, NW closet and NE closet fitted with WC and small sink.'
         : 'Chambre privée du propriétaire (non louée habituellement), mur avant aligné avec la façade, cheminée d\'angle décorative en marbre sombre dans le coin sud, 2 lits simples, placard NO et placard NE équipé d\'un WC et d\'un petit lavabo.',
+      photos: [
+        { file: 'chambre-twin-romance.jpg', caption: isEn ? 'SW Tower T1: 2 single beds between rectangular NW closets' : 'Tour SO T1 : 2 lits simples entre les placards rectangulaires NO' },
+        { file: 'cheminee-t1.jpg', caption: isEn ? 'Decorative dark-marble corner fireplace in the south corner of T1' : 'Cheminée d\'angle décorative en marbre sombre dans le coin sud de T1' }
+      ],
       pos: [-9.4, 1.2, 3.2],
       cam: [-17, 11, 14],
       target: [-9.4, 0.8, 3.0]
@@ -217,6 +235,9 @@ const POI_DATA = {
       desc: isEn
         ? 'Spacious 32 m² front double bedroom C3 (NE headboard, West-corner sink) opening onto the two unbedded rear rooms C4a and C4b (electric-heater storage) and the central tiled shower room S1.'
         : 'Grande chambre avant C3 de 32 m² (tête de lit NE, lavabo coin ouest) ouvrant sur les deux pièces arrière sans lit C4a et C4b (débarras chauffages électriques) et la douche centrale S1.',
+      photos: [
+        { file: 'chambre-c3.jpg', caption: isEn ? 'Bedroom C3 (32 m²): canopy bed, mustard sofa & SE-corner doorway into T2' : 'Chambre C3 (32 m²) : lit à baldaquin, canapé doré et porte vers T2 au coin SE' }
+      ],
       pos: [4.2, 1.2, 1.0],
       cam: [11, 13, 15],
       target: [4.2, 0.6, 0.5]
@@ -228,6 +249,9 @@ const POI_DATA = {
       desc: isEn
         ? 'NE tower bedroom T2 enjoying a lovely view over the swimming pool through its NE window (2 twin beds against NW wall flanked by two convex rounded-corner closets), backed by the round corner turret WC and the NE overhang shower.'
         : 'Chambre de la tour nord-est T2 offrant une belle vue sur la piscine depuis sa fenêtre NE (2 lits simples tête au NO encadrés de deux placards aux angles arrondis convexes), prolongée par la tour ronde (WC) et la douche du débordement.',
+      photos: [
+        { file: 'chambre-t2-piscine.jpg', caption: isEn ? 'NE Tower T2: convex rounded-corner closets & view over the swimming pool' : 'Tour NE T2 : placards aux angles arrondis convexes et vue sur la piscine' }
+      ],
       pos: [9.5, 1.2, 2.2],
       cam: [18, 12, 14],
       target: [9.4, 0.8, 1.5]
@@ -241,6 +265,10 @@ const POI_DATA = {
       desc: isEn
         ? 'Large central mansard bedroom lit by the 3 central SE arched dormers, with two lace-skirted wooden dressing tables tucked between the dormers, antique carved double bed against the NE wall, prie-Dieu and mirrored wooden dresser.'
         : 'Grande chambre mansardée centrale éclairée par les 3 fenêtres mansardées centrales côté SE, avec deux consoles en bois nappées de dentelle entre les lucarnes, lit double sculpté côté NE, prie-Dieu et commode à miroir.',
+      photos: [
+        { file: 'chambre-mansarde-m2.jpg', caption: isEn ? 'Central 2nd-floor bedroom M2: 3 arched dormers & 2 lace-skirted consoles' : 'Grande chambre centrale M2 : 3 fenêtres mansardées et 2 consoles nappées' },
+        { file: 'chambre-double-celeste.jpg', caption: isEn ? 'Carved wooden double bed & antique mirrored dresser in M2' : 'Lit double sculpté et commode à miroir dans la chambre M2' }
+      ],
       pos: [0, 1.2, 3.0],
       cam: [0, 16, 15],
       target: [0, 0.6, 2.6]
@@ -383,22 +411,170 @@ const fillLight = new THREE.DirectionalLight('#bfd7e8', 0.48);
 fillLight.position.set(-42, 28, -36);
 scene.add(fillLight);
 
+// =========================================================================
+// LIGHTWEIGHT PROCEDURAL CANVAS TEXTURES (0 KB EXTRA DOWNLOADS!)
+// =========================================================================
+function makeProceduralTex(size, drawFn, repeatX = 1, repeatY = 1) {
+  const c = document.createElement('canvas');
+  c.width = size;
+  c.height = size;
+  drawFn(c.getContext('2d'), size);
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(repeatX, repeatY);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+// 1. Dourgne fish-scale slates ("ardoises de Dourgne en écailles arrondies")
+const texSlate = makeProceduralTex(256, (ctx, s) => {
+  ctx.fillStyle = '#4e545b';
+  ctx.fillRect(0, 0, s, s);
+  const rows = 8;
+  const cols = 8;
+  const rw = s / cols;
+  const rh = s / rows;
+  const shades = ['#5a6067', '#666d74', '#525860', '#6d737a', '#575e65'];
+  for (let r = -1; r <= rows; r++) {
+    const offset = (r % 2) * (rw * 0.5);
+    for (let c = -1; c <= cols; c++) {
+      const cx = c * rw + offset + rw * 0.5;
+      const cy = r * rh + rh * 0.55;
+      const rad = rw * 0.52;
+      ctx.fillStyle = shades[Math.abs(r * 7 + c * 13) % shades.length];
+      ctx.beginPath();
+      ctx.rect(cx - rad, r * rh - 2, rad * 2, rh * 0.6);
+      ctx.arc(cx, cy, rad, 0, Math.PI, false);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(26, 30, 34, 0.42)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(cx, cy, rad, 0.08 * Math.PI, 0.92 * Math.PI, false);
+      ctx.stroke();
+      // Subtle weathered highlight / pale lichen fleck
+      if ((r * 11 + c * 5) % 9 === 0) {
+        ctx.fillStyle = 'rgba(205, 210, 198, 0.16)';
+        ctx.beginPath();
+        ctx.arc(cx - 2, cy - 3, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+  }
+}, 1, 1);
+
+// 2. Occitanie canal tiles ("tuiles canal en terre cuite")
+const texCanalTile = makeProceduralTex(256, (ctx, s) => {
+  ctx.fillStyle = '#a85432';
+  ctx.fillRect(0, 0, s, s);
+  const cols = 10;
+  const cw = s / cols;
+  const shades = ['#b8603c', '#c56b45', '#a65130', '#bd643f', '#9c4c2c'];
+  for (let c = 0; c < cols; c++) {
+    const x = c * cw;
+    const g = ctx.createLinearGradient(x, 0, x + cw, 0);
+    g.addColorStop(0, '#7c381f');
+    g.addColorStop(0.28, shades[c % shades.length]);
+    g.addColorStop(0.55, '#cf764f');
+    g.addColorStop(0.85, shades[(c + 2) % shades.length]);
+    g.addColorStop(1, '#75341c');
+    ctx.fillStyle = g;
+    ctx.fillRect(x, 0, cw, s);
+  }
+  // Horizontal tile course overlaps
+  for (let y = 0; y < s; y += 32) {
+    ctx.fillStyle = 'rgba(58, 22, 10, 0.24)';
+    ctx.fillRect(0, y, s, 2.2);
+  }
+}, 5, 10);
+
+// 3. Weathered Tarn limestone plaster ("pierre patinée / enduit calcaire")
+const texStonePlaster = makeProceduralTex(256, (ctx, s) => {
+  ctx.fillStyle = '#d9ceb7';
+  ctx.fillRect(0, 0, s, s);
+  let seed = 42;
+  const rand = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  for (let i = 0; i < 420; i++) {
+    const x = rand() * s, y = rand() * s, r = 4 + rand() * 22;
+    ctx.fillStyle = rand() > 0.5 ? 'rgba(246, 240, 226, 0.14)' : 'rgba(148, 136, 114, 0.11)';
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  // Subtle masonry course patina
+  for (let y = 0; y < s; y += 64) {
+    ctx.fillStyle = 'rgba(128, 118, 98, 0.08)';
+    ctx.fillRect(0, y, s, 1.5);
+  }
+}, 2, 2);
+
+// 4. Aged oak parquet floorboards ("parquet bois ancien")
+const texParquet = makeProceduralTex(256, (ctx, s) => {
+  ctx.fillStyle = '#b48756';
+  ctx.fillRect(0, 0, s, s);
+  const planks = 8;
+  const pw = s / planks;
+  const tones = ['#b88a58', '#aa7c4b', '#be9260', '#a37545', '#b48654'];
+  for (let p = 0; p < planks; p++) {
+    ctx.fillStyle = tones[p % tones.length];
+    ctx.fillRect(p * pw, 0, pw, s);
+    // Subtle woodgrain lines
+    ctx.strokeStyle = 'rgba(84, 54, 28, 0.14)';
+    ctx.lineWidth = 1;
+    for (let g = 0; g < 4; g++) {
+      const gx = p * pw + 4 + g * (pw / 4.2);
+      ctx.beginPath();
+      ctx.moveTo(gx, 0);
+      ctx.lineTo(gx + ((p + g) % 2 ? 1.5 : -1.5), s);
+      ctx.stroke();
+    }
+    // Plank vertical seam & staggered butt joint
+    ctx.fillStyle = 'rgba(66, 42, 22, 0.32)';
+    ctx.fillRect(p * pw, 0, 1.4, s);
+    const jy = ((p * 83) % (s - 32)) + 16;
+    ctx.fillRect(p * pw, jy, pw, 1.4);
+  }
+}, 3, 3);
+
+// 5. Shimmering water caustics (Pool & Le Sor River)
+function makeWaterTex(baseHex, rippleRgba, highlightRgba, rx, ry) {
+  return makeProceduralTex(256, (ctx, s) => {
+    ctx.fillStyle = baseHex;
+    ctx.fillRect(0, 0, s, s);
+    for (let i = 0; i < 18; i++) {
+      const y = (i / 18) * s;
+      ctx.strokeStyle = i % 3 === 0 ? highlightRgba : rippleRgba;
+      ctx.lineWidth = i % 3 === 0 ? 2.2 : 1.5;
+      ctx.beginPath();
+      for (let x = 0; x <= s; x += 8) {
+        const wy = y + Math.sin((x / s) * Math.PI * 4 + i * 1.1) * 5.5;
+        if (x === 0) ctx.moveTo(x, wy);
+        else ctx.lineTo(x, wy);
+      }
+      ctx.stroke();
+    }
+  }, rx, ry);
+}
+const texPoolWater = makeWaterTex('#21a5b5', 'rgba(128, 232, 240, 0.28)', 'rgba(235, 252, 255, 0.42)', 2.5, 1.5);
+const texRiverWater = makeWaterTex('#1b5572', 'rgba(88, 165, 198, 0.26)', 'rgba(205, 236, 248, 0.32)', 1, 1);
+
 // Materials matched to facade-chateau.jpg & IGN orthophotos
-const matStone = new THREE.MeshStandardMaterial({ color: '#d9ceb7', roughness: 0.88 });
+const matStone = new THREE.MeshStandardMaterial({ color: '#ece6da', map: texStonePlaster, roughness: 0.88 });
 const matStoneRuin = new THREE.MeshStandardMaterial({ color: '#9e9585', roughness: 0.95 });
 const matStoneTrim = new THREE.MeshStandardMaterial({ color: '#e6dfd0', roughness: 0.78 });
 const matBoundaryWall = new THREE.MeshStandardMaterial({ color: '#c4b8a1', roughness: 0.92 });
 const matContextWall = new THREE.MeshStandardMaterial({ color: '#cbc4b6', roughness: 0.9 });
 const matContextRoof = new THREE.MeshStandardMaterial({ color: '#b47b5c', roughness: 0.88 });
-const matSlate = new THREE.MeshStandardMaterial({ color: '#5f656b', roughness: 0.68, metalness: 0.08 });
+const matSlate = new THREE.MeshStandardMaterial({ color: '#d0d5da', map: texSlate, roughness: 0.68, metalness: 0.08 });
 const matZinc = new THREE.MeshStandardMaterial({ color: '#cfd4d8', roughness: 0.45, metalness: 0.4 });
 const matSheetMetal = new THREE.MeshStandardMaterial({ color: '#8a9196', roughness: 0.48, metalness: 0.58 });
 const matSheetRoof = new THREE.MeshStandardMaterial({ color: '#757c82', roughness: 0.42, metalness: 0.65 });
-const matTile = new THREE.MeshStandardMaterial({ color: '#b5613b', roughness: 0.82 });
+const matTile = new THREE.MeshStandardMaterial({ color: '#e8d7cc', map: texCanalTile, roughness: 0.82 });
 const matShutter = new THREE.MeshStandardMaterial({ color: '#f3f1ec', roughness: 0.62 });
 const matWood = new THREE.MeshStandardMaterial({ color: '#4d3320', roughness: 0.78 });
 const matSoil = new THREE.MeshStandardMaterial({ color: '#5a4635', roughness: 0.96 });
-const matParquet = new THREE.MeshStandardMaterial({ color: '#b48756', roughness: 0.72 });
+const matParquet = new THREE.MeshStandardMaterial({ color: '#e5d4be', map: texParquet, roughness: 0.72 });
 const matWallCut = new THREE.MeshStandardMaterial({ color: '#e8e0cf', roughness: 0.86 });
 const matPartition = new THREE.MeshStandardMaterial({ color: '#f4efe5', roughness: 0.82 });
 const matGlass = new THREE.MeshStandardMaterial({
@@ -409,11 +585,12 @@ const matGlass = new THREE.MeshStandardMaterial({
   metalness: 0.45
 });
 const matPoolWater = new THREE.MeshStandardMaterial({
-  color: '#22a6b6',
+  color: '#d8f6fa',
+  map: texPoolWater,
   emissive: '#0c4e59',
   emissiveIntensity: 0.18,
   roughness: 0.16,
-  metalness: 0.15
+  metalness: 0.18
 });
 const matStream = new THREE.MeshStandardMaterial({
   color: '#5b8f99',
@@ -427,7 +604,8 @@ const matStreamBank = new THREE.MeshStandardMaterial({
   roughness: 0.95
 });
 const matRiverSor = new THREE.MeshStandardMaterial({
-  color: '#1b5572',
+  color: '#cce6f2',
+  map: texRiverWater,
   roughness: 0.15,
   metalness: 0.22,
   polygonOffset: true,
@@ -449,8 +627,8 @@ const matShower = new THREE.MeshStandardMaterial({ color: '#d8e7eb', roughness: 
 const matShrub = new THREE.MeshStandardMaterial({ color: '#3b6639', roughness: 0.9 });
 const matFlower = new THREE.MeshStandardMaterial({ color: '#c96f82', roughness: 0.8 });
 const matFlowerWhite = new THREE.MeshStandardMaterial({ color: '#eeeae0', roughness: 0.82 });
-const matCedarDark = new THREE.MeshStandardMaterial({ color: '#1e4234', roughness: 0.88 });
-const matCedarMid = new THREE.MeshStandardMaterial({ color: '#295642', roughness: 0.88 });
+const matCedarDark = new THREE.MeshStandardMaterial({ color: '#2b5350', roughness: 0.86 }); // Glaucous blue-green Atlas cedar
+const matCedarMid = new THREE.MeshStandardMaterial({ color: '#3f6e69', roughness: 0.86 });
 
 // Starfield (visible in night mode)
 const starCount = 700;
@@ -513,11 +691,14 @@ function createDrapedRibbon(points, width, yOffset, material, subdivideLen = 3.0
   dense.push(points[points.length - 1]);
 
   const positions = [];
+  const uvs = [];
   const indices = [];
   const hw = width / 2;
+  let alongDist = 0;
 
   for (let i = 0; i < dense.length; i++) {
     const [x, z] = dense[i];
+    if (i > 0) alongDist += Math.hypot(x - dense[i - 1][0], z - dense[i - 1][1]);
     const prev = dense[Math.max(0, i - 1)];
     const next = dense[Math.min(dense.length - 1, i + 1)];
     let dx = next[0] - prev[0];
@@ -542,6 +723,8 @@ function createDrapedRibbon(points, width, yOffset, material, subdivideLen = 3.0
       ry = topY;
     }
     positions.push(lx, ly, lz, rx, ry, rz);
+    const vCoord = alongDist * 0.12;
+    uvs.push(0, vCoord, 1.4, vCoord);
 
     if (i < dense.length - 1) {
       const a = i * 2;
@@ -554,6 +737,7 @@ function createDrapedRibbon(points, width, yOffset, material, subdivideLen = 3.0
 
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
   geo.setIndex(indices);
   geo.computeVertexNormals();
   const mesh = new THREE.Mesh(geo, material);
@@ -757,29 +941,29 @@ function createMetalShed(w, d, h = 2.45) {
   return g;
 }
 
-// Monumental Cedar of Lebanon ("Grand Cèdre du Liban") with broad horizontal tiered boughs
-function createCedarOfLebanon(x, z) {
+// Monumental Atlas Cedar ("Cèdre de l'Atlas" — Cedrus atlantica) with glaucous blue-green tiered boughs
+function createAtlasCedar(x, z) {
   const g = new THREE.Group();
   const baseY = getElevation(x, z) - 0.25;
   g.position.set(x, baseY, z);
 
   const trunkMat = new THREE.MeshStandardMaterial({ color: '#4d3a2c', roughness: 0.95 });
-  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.95, 9.5, 10), trunkMat);
-  trunk.position.y = 4.75;
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.95, 9.8, 10), trunkMat);
+  trunk.position.y = 4.9;
   trunk.castShadow = true;
   g.add(trunk);
 
-  // Heavy spreading limbs supporting flat tabular foliage tiers
+  // Ascending tiered blue-green foliage pads characteristic of Atlas cedar
   const tiers = [
-    [6.8, 6.2, 1.45, 0, 0, matCedarDark],
-    [9.4, 5.4, 1.35, 1.2, -0.8, matCedarMid],
-    [9.8, 4.9, 1.25, -1.6, 1.1, matCedarDark],
-    [12.2, 4.6, 1.2, 0.4, 0.5, matCedarMid],
-    [14.5, 3.8, 1.05, -0.6, -0.4, matCedarDark],
-    [16.4, 2.7, 0.95, 0.2, 0.1, matCedarMid]
+    [6.8, 6.1, 1.45, 0, 0, matCedarDark],
+    [9.4, 5.2, 1.35, 1.1, -0.7, matCedarMid],
+    [9.8, 4.7, 1.25, -1.5, 1.0, matCedarDark],
+    [12.2, 4.3, 1.2, 0.4, 0.5, matCedarMid],
+    [14.6, 3.4, 1.05, -0.5, -0.3, matCedarDark],
+    [16.8, 2.2, 1.05, 0.1, 0.1, matCedarMid]
   ];
   for (const [ty, rad, thick, ox, oz, mat] of tiers) {
-    const pad = new THREE.Mesh(new THREE.CylinderGeometry(rad * 0.88, rad, thick, 11), mat);
+    const pad = new THREE.Mesh(new THREE.CylinderGeometry(rad * 0.82, rad, thick, 11), mat);
     pad.position.set(ox, ty, oz);
     pad.castShadow = true;
     pad.receiveShadow = true;
@@ -888,24 +1072,33 @@ function createHippedRoof(width, depth, height, ridgeLen, ridgeAlongX = true, ha
   }
 
   const verts = [];
-  function pushQuad(a, b, c, d) {
+  const uvs = [];
+  const slateScale = 0.42; // World-meter scale so Dourgne fish-scale slates tile cleanly!
+  function pushQuad(a, b, c, d, useZAsU = false) {
+    const ua = (useZAsU ? a[2] : a[0]) * slateScale, va = a[1] * slateScale;
+    const ub = (useZAsU ? b[2] : b[0]) * slateScale, vb = b[1] * slateScale;
+    const uc = (useZAsU ? c[2] : c[0]) * slateScale, vc = c[1] * slateScale;
+    const ud = (useZAsU ? d[2] : d[0]) * slateScale, vd = d[1] * slateScale;
     verts.push(...a, ...b, ...c);
+    uvs.push(ua, va, ub, vb, uc, vc);
     if (Math.hypot(c[0] - d[0], c[1] - d[1], c[2] - d[2]) > 1e-4) {
       verts.push(...a, ...c, ...d);
+      uvs.push(ua, va, uc, vc, ud, vd);
     }
   }
   for (let s = 0; s < steps; s++) {
     const lo = rings[s];
     const hi = rings[s + 1];
     // Front (+Z), Back (-Z), Right (+X), Left (-X)
-    pushQuad(lo[0], lo[1], hi[1], hi[0]);
-    pushQuad(lo[2], lo[3], hi[3], hi[2]);
-    pushQuad(lo[1], lo[2], hi[2], hi[1]);
-    pushQuad(lo[3], lo[0], hi[0], hi[3]);
+    pushQuad(lo[0], lo[1], hi[1], hi[0], false);
+    pushQuad(lo[2], lo[3], hi[3], hi[2], false);
+    pushQuad(lo[1], lo[2], hi[2], hi[1], true);
+    pushQuad(lo[3], lo[0], hi[0], hi[3], true);
   }
 
   const geo = new THREE.BufferGeometry();
   geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
   geo.computeVertexNormals();
   const mesh = new THREE.Mesh(geo, matSlate);
   mesh.castShadow = true;
@@ -1200,6 +1393,20 @@ const cheminPts = [
   GATES_POS
 ];
 estateGroup.add(createDrapedRibbon(cheminPts, 3.8, 0.12, matLane, 2.5));
+
+// Cadastral boundary fence lined with laurel vegetation along the NE side of Chemin de Fontguitard
+// Follows exact IGN outerBoundarySegs #43 -> #1 -> #2 -> #3 joining the NW stone wall at [-38.93, -22.34]
+const cheminNeFencePts = [
+  [-91.99, -41.23],
+  [-45.02, -22.46],
+  [-43.01, -24.87],
+  [-38.93, -22.34]
+];
+estateGroup.add(createDrapedFence(cheminNeFencePts));
+estateGroup.add(createDrapedHedge([
+  [-90.5, -40.2],
+  [-45.6, -21.8]
+], 2.35, 1.35));
 
 // Neighbor easement driveway ("servitude de passage") branching W/SW off Chemin de Fontguitard at exact GPS 43°34'42.98"N 2°06'50.04"E ([-55.08, -9.73]) toward neighbor 0523!
 const servitudePts = [
@@ -2343,13 +2550,13 @@ swingMesh.rotation.y = AXIS_ANGLE + Math.PI / 2;
 estateGroup.add(swingMesh);
 
 // =========================================================================
-// 13. REAL IGN LiDAR HD VEGETATION (162 LASER-SCANNED TREES + EXACT CEDAR & 3 PRUNED LIMES)
+// 13. REAL IGN LiDAR HD VEGETATION (162 LASER-SCANNED TREES + 3 ATLAS CEDARS & 3 PRUNED LIMES)
 // =========================================================================
-// Great Cedar of Lebanon at exact user GPS pin (43.578938, 2.115650 — LiDAR measured 16.7 m!)
-estateGroup.add(createCedarOfLebanon(CEDAR_POS[0], CEDAR_POS[1]));
+// Atlas Cedar #1 at exact user GPS pin (43.578938, 2.115650 — LiDAR measured 16.7 m!)
+estateGroup.add(createAtlasCedar(CEDAR_POS[0], CEDAR_POS[1]));
 
-// Monumental pale blue-green cedar visible on IGN 2016-2020 orthophoto along the SE river bank
-const riverCedar = createCedarOfLebanon(129.0, 10.0);
+// Atlas Cedar #2 visible on IGN orthophoto along the SE river bank
+const riverCedar = createAtlasCedar(129.0, 10.0);
 riverCedar.scale.setScalar(1.12);
 estateGroup.add(riverCedar);
 
@@ -2432,9 +2639,9 @@ lidarTrees.forEach(([tx, tz, th, tr], idx) => {
   for (const r of GEO_DATA.roads) {
     if (distToPolyline(tx, tz, r.pts) < 5.5) return;
   }
-  // If very tall cedar-like specimen (>23 m) in SE river valley, render as monumental layered cedar
+  // If very tall cedar-like specimen (>23 m) in SE river valley, render as monumental Atlas cedar
   if (th > 23.0 && tx > 40 && tz > 10) {
-    const c = createCedarOfLebanon(tx, tz);
+    const c = createAtlasCedar(tx, tz);
     c.scale.setScalar(Math.min(1.3, th / 18.0));
     estateGroup.add(c);
     return;
@@ -3768,10 +3975,86 @@ const btnFloor2 = document.getElementById('mode-floor2');
 const btnPan = document.getElementById('toggle-pan');
 const btnTheme = document.getElementById('toggle-night');
 const btnReset = document.getElementById('reset-cam');
+const sunHourEl = document.getElementById('sun-hour');
+const sunReadoutEl = document.getElementById('sun-readout');
+const sunPlayEl = document.getElementById('sun-play');
+const sunSeasonBtns = document.querySelectorAll('.sun-season-btn');
 const poiListEl = document.getElementById('poi-list');
 const infoTagEl = document.getElementById('poi-tag');
 const infoTitleEl = document.getElementById('poi-title');
 const infoDescEl = document.getElementById('poi-desc');
+const photoWrapEl = document.getElementById('poi-photo-wrap');
+const photoBtnEl = document.getElementById('poi-photo-btn');
+const photoImgEl = document.getElementById('poi-photo-img');
+const photoCaptionEl = document.getElementById('poi-photo-caption');
+const photoThumbsEl = document.getElementById('poi-photo-thumbs');
+const lightboxEl = document.getElementById('poi-lightbox');
+const lightboxImgEl = document.getElementById('poi-lightbox-img');
+const lightboxCaptionEl = document.getElementById('poi-lightbox-caption');
+const lightboxCloseEl = document.getElementById('poi-lightbox-close');
+const imgBase = isEn ? '../images/' : 'images/';
+let currentPhotoSrc = '';
+let currentPhotoCaption = '';
+
+function showPoiPhoto(photo) {
+  if (!photo || !photoImgEl) return;
+  currentPhotoSrc = imgBase + photo.file;
+  currentPhotoCaption = photo.caption || '';
+  photoImgEl.src = currentPhotoSrc;
+  photoImgEl.alt = currentPhotoCaption;
+  if (photoCaptionEl) photoCaptionEl.textContent = currentPhotoCaption;
+}
+
+function renderPoiPhotos(poi) {
+  if (!photoWrapEl) return;
+  const photos = poi?.photos || [];
+  if (photos.length === 0) {
+    photoWrapEl.hidden = true;
+    return;
+  }
+  photoWrapEl.hidden = false;
+  showPoiPhoto(photos[0]);
+
+  if (photoThumbsEl) {
+    photoThumbsEl.innerHTML = '';
+    if (photos.length > 1) {
+      photoThumbsEl.hidden = false;
+      photos.forEach((ph, idx) => {
+        const tb = document.createElement('button');
+        tb.type = 'button';
+        tb.className = 'poi-thumb-btn';
+        tb.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
+        tb.setAttribute('aria-label', ph.caption || `Photo ${idx + 1}`);
+        const ti = document.createElement('img');
+        ti.src = imgBase + ph.file;
+        ti.alt = '';
+        ti.loading = 'lazy';
+        tb.appendChild(ti);
+        tb.addEventListener('click', () => {
+          showPoiPhoto(ph);
+          photoThumbsEl.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === tb)));
+        });
+        photoThumbsEl.appendChild(tb);
+      });
+    } else {
+      photoThumbsEl.hidden = true;
+    }
+  }
+}
+
+photoBtnEl?.addEventListener('click', () => {
+  if (!lightboxEl || !currentPhotoSrc) return;
+  if (lightboxImgEl) {
+    lightboxImgEl.src = currentPhotoSrc;
+    lightboxImgEl.alt = currentPhotoCaption;
+  }
+  if (lightboxCaptionEl) lightboxCaptionEl.textContent = currentPhotoCaption;
+  lightboxEl.showModal();
+});
+lightboxCloseEl?.addEventListener('click', () => lightboxEl?.close());
+lightboxEl?.addEventListener('click', (e) => {
+  if (e.target === lightboxEl) lightboxEl.close();
+});
 
 let currentMode = 'estate';
 let isNight = false;
@@ -3790,6 +4073,7 @@ function selectPoi(poi) {
   if (infoTagEl) infoTagEl.textContent = poi.tag;
   if (infoTitleEl) infoTitleEl.textContent = poi.label;
   if (infoDescEl) infoDescEl.textContent = poi.desc;
+  renderPoiPhotos(poi);
 
   poiListEl?.querySelectorAll('button').forEach((b) => {
     b.setAttribute('aria-pressed', String(b.dataset.poiId === poi.id));
@@ -3807,7 +4091,7 @@ function renderPoiButtons(mode) {
     btn.className = 'poi-btn';
     btn.dataset.poiId = poi.id;
     btn.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
-    btn.textContent = poi.label;
+    btn.textContent = poi.photos?.length ? `${poi.label} 📷` : poi.label;
     btn.addEventListener('click', () => selectPoi(poi));
     poiListEl.append(btn);
   });
@@ -3834,6 +4118,7 @@ function setMode(mode) {
     if (infoTagEl) infoTagEl.textContent = first.tag;
     if (infoTitleEl) infoTitleEl.textContent = first.label;
     if (infoDescEl) infoDescEl.textContent = first.desc;
+    renderPoiPhotos(first);
   }
 
   if (mode === 'estate') {
@@ -3841,37 +4126,155 @@ function setMode(mode) {
   } else {
     flyTo([0, 21, 17], [0, 0.5, 0]);
   }
+  updateSunPosition();
 }
 
-function setNightMode(night) {
-  isNight = night;
-  btnTheme?.setAttribute('aria-pressed', String(night));
+// =========================================================================
+// REAL ASTRONOMICAL SUN SIMULATOR — CAMBOUNET-SUR-LE-SOR (43.5785° N, 2.1145° E)
+// =========================================================================
+const LAT_RAD = (43.5785 * Math.PI) / 180;
+const LON_DEG = 2.1145;
+const SEASONS = {
+  summer:  { declDeg:  23.44, tz: 2 }, // June 21 (CEST, UTC+2)
+  equinox: { declDeg:   0.00, tz: 2 }, // Spring / Autumn equinox
+  winter:  { declDeg: -23.44, tz: 1 }  // Dec 21 (CET, UTC+1)
+};
+let currentSeason = 'summer';
+let currentSunHour = 14.5;
+let isSunPlaying = false;
+
+const goldenSkyColor = new THREE.Color('#e8c2a0');
+const twilightSkyColor = new THREE.Color('#20314a');
+const _tmpSky = new THREE.Color();
+const _tmpSunCol = new THREE.Color();
+
+function formatSunHour(h) {
+  const hh = Math.floor(h) % 24;
+  const mm = Math.round((h - Math.floor(h)) * 60);
+  const mmStr = String(mm).padStart(2, '0');
+  return isEn ? `${String(hh).padStart(2, '0')}:${mmStr}` : `${hh}h${mmStr}`;
+}
+
+function updateSunPosition() {
+  const { declDeg, tz } = SEASONS[currentSeason] || SEASONS.summer;
+  const decl = (declDeg * Math.PI) / 180;
+  // Local solar time in France (UTC+2 summer, UTC+1 winter)
+  const solarTime = currentSunHour - tz + LON_DEG / 15;
+  const hourAngle = ((solarTime - 12) * 15 * Math.PI) / 180;
+
+  const sinAlt = Math.sin(LAT_RAD) * Math.sin(decl) + Math.cos(LAT_RAD) * Math.cos(decl) * Math.cos(hourAngle);
+  const alt = Math.asin(THREE.MathUtils.clamp(sinAlt, -1, 1));
+  const altDeg = (alt * 180) / Math.PI;
+
+  // Azimuth clockwise from true North (0 = N, PI/2 = E, PI = S, 3PI/2 = W)
+  const az = Math.atan2(
+    -Math.sin(hourAngle),
+    Math.tan(decl) * Math.cos(LAT_RAD) - Math.sin(LAT_RAD) * Math.cos(hourAngle)
+  );
+
+  // World direction (+X = East, -Z = North, +Z = South, +Y = Up)
+  const r = 95;
+  let sx = r * Math.cos(alt) * Math.sin(az);
+  let sy = Math.max(8, r * Math.sin(alt));
+  let sz = -r * Math.cos(alt) * Math.cos(az);
+
+  // In interior floor cutaways (which are rotated by -AXIS_ANGLE relative to true North), rotate sun to match true compass!
+  if (currentMode !== 'estate') {
+    const ca = Math.cos(-AXIS_ANGLE);
+    const sa = Math.sin(-AXIS_ANGLE);
+    const rx = sx * ca + sz * sa;
+    const rz = -sx * sa + sz * ca;
+    sx = rx;
+    sz = rz;
+  }
+  sunLight.position.set(sx, sy, sz);
+
+  // Update lighting, sky, shadows, glowing windows & stars smoothly from sun altitude
+  const nightNow = altDeg <= -5;
+  isNight = nightNow;
+  btnTheme?.setAttribute('aria-pressed', String(nightNow));
   if (btnTheme) {
-    btnTheme.textContent = night
+    btnTheme.textContent = nightNow
       ? (isEn ? '☀ Day view' : '☀ Vue Jour')
       : (isEn ? '✦ Starry night' : '✦ Nuit étoilée');
   }
 
-  if (night) {
-    scene.background = nightSkyColor.clone();
-    scene.fog.color.copy(nightSkyColor);
-    sunLight.color.set('#7fa6d6');
+  if (altDeg >= 16) {
+    _tmpSky.copy(daySkyColor);
+    _tmpSunCol.set('#fff5e0');
+    sunLight.intensity = 1.45 + Math.min(0.32, (altDeg - 16) * 0.006);
+    hemiLight.intensity = 0.88;
+    matGlass.emissiveIntensity = 0;
+    matPoolWater.emissiveIntensity = 0.18;
+    starMat.opacity = 0;
+  } else if (altDeg > 0) {
+    const t = altDeg / 16; // 0 at horizon -> 1 at 16°
+    _tmpSky.lerpColors(goldenSkyColor, daySkyColor, t);
+    _tmpSunCol.lerpColors(new THREE.Color('#ff9d52'), new THREE.Color('#fff5e0'), t);
+    sunLight.intensity = 0.65 + t * 0.80;
+    hemiLight.intensity = 0.55 + t * 0.33;
+    matGlass.emissiveIntensity = (1 - t) * 0.35;
+    matPoolWater.emissiveIntensity = 0.22 + (1 - t) * 0.12;
+    starMat.opacity = 0;
+  } else if (altDeg > -6) {
+    const t = (altDeg + 6) / 6; // 0 at -6° -> 1 at horizon
+    _tmpSky.lerpColors(twilightSkyColor, goldenSkyColor, t);
+    _tmpSunCol.lerpColors(new THREE.Color('#7fa6d6'), new THREE.Color('#ff8e47'), t);
+    sunLight.intensity = 0.42 + t * 0.23;
+    hemiLight.intensity = 0.32 + t * 0.23;
+    matGlass.emissiveIntensity = 0.35 + (1 - t) * 0.55;
+    matPoolWater.emissiveIntensity = 0.35 + (1 - t) * 0.20;
+    starMat.opacity = (1 - t) * 0.75;
+  } else {
+    _tmpSky.copy(nightSkyColor);
+    _tmpSunCol.set('#7fa6d6');
     sunLight.intensity = 0.45;
     hemiLight.intensity = 0.28;
     matGlass.emissiveIntensity = 0.9;
     matPoolWater.emissiveIntensity = 0.55;
     starMat.opacity = 0.95;
-  } else {
-    scene.background = daySkyColor.clone();
-    scene.fog.color.copy(daySkyColor);
-    sunLight.color.set('#fff5e0');
-    sunLight.intensity = 1.65;
-    hemiLight.intensity = 0.9;
-    matGlass.emissiveIntensity = 0;
-    matPoolWater.emissiveIntensity = 0.18;
-    starMat.opacity = 0;
+  }
+
+  scene.background = _tmpSky.clone();
+  scene.fog.color.copy(_tmpSky);
+  sunLight.color.copy(_tmpSunCol);
+
+  if (sunReadoutEl) {
+    const altText = altDeg > 0 ? `${Math.round(altDeg)}°` : (isEn ? 'Night' : 'Nuit');
+    sunReadoutEl.textContent = `${formatSunHour(currentSunHour)} · ${altText}`;
   }
 }
+
+function setNightMode(night) {
+  isSunPlaying = false;
+  sunPlayEl?.setAttribute('aria-pressed', 'false');
+  if (sunPlayEl) sunPlayEl.textContent = '▶';
+  currentSunHour = night ? 22.5 : 14.5;
+  if (sunHourEl) sunHourEl.value = String(currentSunHour);
+  updateSunPosition();
+}
+
+sunHourEl?.addEventListener('input', () => {
+  isSunPlaying = false;
+  sunPlayEl?.setAttribute('aria-pressed', 'false');
+  if (sunPlayEl) sunPlayEl.textContent = '▶';
+  currentSunHour = parseFloat(sunHourEl.value);
+  updateSunPosition();
+});
+
+sunSeasonBtns.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    currentSeason = btn.dataset.season || 'summer';
+    sunSeasonBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    updateSunPosition();
+  });
+});
+
+sunPlayEl?.addEventListener('click', () => {
+  isSunPlaying = !isSunPlaying;
+  sunPlayEl.setAttribute('aria-pressed', String(isSunPlaying));
+  sunPlayEl.textContent = isSunPlaying ? '⏸' : '▶';
+});
 
 btnEstate?.addEventListener('click', () => setMode('estate'));
 btnFloor0?.addEventListener('click', () => setMode('floor0'));
@@ -3996,6 +4399,11 @@ function animate() {
       pin.rotation.y = elapsed * 1.2 + i;
       pin.position.y += Math.sin(elapsed * 2.2 + i) * 0.0025;
     });
+    // Subtle animated water shimmer on the swimming pool & Le Sor river
+    texPoolWater.offset.x = (elapsed * 0.032) % 1;
+    texPoolWater.offset.y = Math.sin(elapsed * 0.45) * 0.08;
+    texRiverWater.offset.y = (-elapsed * 0.14) % 1;
+    texRiverWater.offset.x = Math.sin(elapsed * 0.6) * 0.04;
   }
 
   if (camAnim) {
@@ -4004,6 +4412,13 @@ function animate() {
     camera.position.lerpVectors(camAnim.startCam, camAnim.endCam, ease);
     controls.target.lerpVectors(camAnim.startTarget, camAnim.endTarget, ease);
     if (camAnim.t >= 1) camAnim = null;
+  }
+
+  if (isSunPlaying) {
+    currentSunHour += dt * 1.4;
+    if (currentSunHour > 22.5) currentSunHour = 5.0;
+    if (sunHourEl) sunHourEl.value = currentSunHour.toFixed(2);
+    updateSunPosition();
   }
 
   if (activeNavActions.size > 0) {

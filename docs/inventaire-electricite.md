@@ -24,3 +24,14 @@ Suivi progressif des prises électriques, interrupteurs et points lumineux repé
 - **Repéré** : clairement identifiable sur la photographie.
 - **À confirmer** : élément visible sur photo dont la fonction exacte (prise 2P/2P+T, interrupteur, sonnette, sortie d'applique) reste à vérifier sur place.
 - À compléter au fil des prochaines photos (couloir `H`, `C2`, `C3`, `C4a/C4b`, salles d'eau `S1/S2`, rez-de-chaussée, tableau électrique principal et départs vers les pompes à chaleur).
+
+## 5. Couloir d'entrée `H0` (RDC — photo `16.43.10 f`)
+- **2 interrupteurs blancs** superposés verticalement sur le jambage sud-ouest (droite en regardant vers la porte d'entrée SE).
+- **2 suspensions plafonnières** (abat-jour en verre) dans l'axe central du couloir `H0`.
+
+## 6. Hall 1ᵉʳ étage `H` (photo `16.43.10 g`)
+- **Lustre à pampilles** suspendu sur rosace centrale au plafond.
+- **Gaine / tuyauterie apparente** en angle haut NE/SE.
+
+## 7. Lingerie `C2` (1ᵉʳ étage — photo `16.43.13 g`)
+- **Applique murale double** visible en reflet dans le miroir sur le mur sud-est opposé à la cheminée.

@@ -91,9 +91,13 @@
             <div class="tour-toolbar" role="toolbar" aria-label="3D view controls">
               <div class="tour-toolbar-group">
                 <button type="button" id="mode-estate" class="tour-chip" aria-pressed="true">The Estate (Exterior)</button>
-                <button type="button" id="mode-floor0" class="tour-chip" aria-pressed="false">3D Plan · Ground Floor</button>
-                <button type="button" id="mode-floor1" class="tour-chip" aria-pressed="false">3D Plan · 1<sup>st</sup> Floor</button>
-                <button type="button" id="mode-floor2" class="tour-chip" aria-pressed="false">3D Plan · 2<sup>nd</sup> Floor</button>
+                <div class="floor-switcher" role="group" aria-label="3D floor plans">
+                  <button type="button" id="floor-down" class="floor-step-btn" aria-label="Go down one floor" title="Lower floor">▼</button>
+                  <button type="button" id="mode-floor0" class="floor-seg-btn" aria-pressed="false">Ground</button>
+                  <button type="button" id="mode-floor1" class="floor-seg-btn" aria-pressed="false">1<sup>st</sup></button>
+                  <button type="button" id="mode-floor2" class="floor-seg-btn" aria-pressed="false">2<sup>nd</sup></button>
+                  <button type="button" id="floor-up" class="floor-step-btn" aria-label="Go up one floor" title="Upper floor">▲</button>
+                </div>
               </div>
               <div class="tour-toolbar-group">
                 <button type="button" id="toggle-pan" class="tour-chip" aria-pressed="false">✋ Pan / Move</button>

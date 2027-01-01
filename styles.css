@@ -1785,6 +1785,60 @@
     border: 1px solid rgb(255 255 255 / 0.35);
   }
 
+  /* Compact color-coded legend for Roof Framing ("Charp.") mode (bottom-left of stage) */
+  .charp-legend {
+    position: absolute;
+    inset-block-end: 0.75rem;
+    inset-inline-start: 0.75rem;
+    z-index: 6;
+    padding: 0.55rem 0.75rem;
+    border-radius: 0.65rem;
+    border: 1px solid rgb(255 255 255 / 0.22);
+    background: rgb(20 34 28 / 0.86);
+    backdrop-filter: blur(8px);
+    color: #f4f1ea;
+    font: 500 0.74rem/1.35 var(--font-sans);
+    box-shadow: 0 6px 18px rgb(0 0 0 / 0.28);
+    pointer-events: auto;
+  }
+
+  .charp-legend[hidden] {
+    display: none;
+  }
+
+  .charp-legend-title {
+    margin: 0 0 0.35rem;
+    font-weight: 700;
+    font-size: 0.76rem;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+
+  .charp-legend ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.22rem;
+  }
+
+  .charp-legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    white-space: nowrap;
+  }
+
+  .charp-legend .swatch {
+    inline-size: 0.78rem;
+    block-size: 0.78rem;
+    border-radius: 0.2rem;
+    background: var(--sw);
+    border: 1px solid rgb(255 255 255 / 0.4);
+    flex-shrink: 0;
+  }
+
   .poi-photo-wrap {
     margin-block: 0.65rem 0.85rem;
     display: grid;

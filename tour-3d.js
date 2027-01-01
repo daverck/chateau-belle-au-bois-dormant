@@ -347,6 +347,10 @@ const POI_DATA = {
       desc: isEn
         ? 'The north-east wing of the 2nd floor — including both north-east windows and the 3rd-storey NE tower volume — is being converted into an independent apartment.'
         : 'Toute la partie nord-est du 2e étage — intégrant les deux fenêtres au nord-est et le niveau supérieur de la tour NE — fait partie de l\'appartement en cours d\'aménagement.',
+      photos: [
+        { file: 'apt-2e-travaux-charpente.jpg', caption: isEn ? '2nd-floor NE apartment under renovation: exposed oak roof framing, new PVC mansard window & open floorboards' : 'Appartement NE au 2e étage en travaux : charpente et voligeage apparents, nouvelle lucarne mansardée PVC et plancher ouvert' },
+        { file: 'apt-2e-travaux-isolation.jpg', caption: isEn ? '2nd-floor NE apartment under renovation: metal stud framing, acoustic/thermal wool insulation, electrical conduits & plumbing/HVAC lines' : 'Appartement NE au 2e étage en travaux : ossature métallique, isolation en laine acoustique/thermique, gaines électriques et réseaux fluides' }
+      ],
       pos: [7.2, 1.2, 0.8],
       cam: [18, 14, 14],
       target: [6.8, 0.6, 0.6]
@@ -3313,7 +3317,8 @@ function addCloset(x, z, w, d, rotY = 0) {
   floorGroup.add(g);
 }
 
-// Crisp floating room name badge for the 1st-floor cutaway
+// Crisp floating room name badge for the floor cutaways
+const roomLabelSprites = [];
 function createRoomLabel(code, subtitle) {
   const c = document.createElement('canvas');
   c.width = 320;
@@ -3337,6 +3342,7 @@ function createRoomLabel(code, subtitle) {
   const tex = new THREE.CanvasTexture(c);
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false }));
   sp.scale.set(3.2, 0.96, 1);
+  roomLabelSprites.push(sp);
   return sp;
 }
 
@@ -3354,7 +3360,7 @@ function addWallSeg(x0, z0, x1, z1, t = 0.40, mat = matWallCut, h = WALL_H, yBas
 
 // Helper: wall with clearly cut-out WINDOWS & DOORS (with frames, glass, ajar wooden leaves & swing arcs!)
 // openings: [{ pos (m from start), width, type: 'door'|'window', swingDir?: 1|-1, hingeStart?: true|false }]
-function addWallWithOpenings(x0, z0, x1, z1, t = 0.58, mat = matWallCut, openings = []) {
+function addWallWithOpenings(x0, z0, x1, z1, t = 0.58, mat = matWallCut, openings = [], wallH = WALL_H) {
   const totalLen = Math.hypot(x1 - x0, z1 - z0);
   const ux = (x1 - x0) / totalLen;
   const uz = (z1 - z0) / totalLen;
@@ -3366,7 +3372,7 @@ function addWallWithOpenings(x0, z0, x1, z1, t = 0.58, mat = matWallCut, opening
     const start = Math.max(cur, op.pos - op.width / 2);
     const end = Math.min(totalLen, op.pos + op.width / 2);
     if (start > cur + 0.02) {
-      addWallSeg(x0 + ux * cur, z0 + uz * cur, x0 + ux * start, z0 + uz * start, t, mat, WALL_H, 0);
+      addWallSeg(x0 + ux * cur, z0 + uz * cur, x0 + ux * start, z0 + uz * start, t, mat, wallH, 0);
     }
 
     const ox0 = x0 + ux * start, oz0 = z0 + uz * start;
@@ -3380,6 +3386,13 @@ function addWallWithOpenings(x0, z0, x1, z1, t = 0.58, mat = matWallCut, opening
       // Lower wall sill below window + thin lintel above
       addWallSeg(ox0, oz0, ox1, oz1, t, mat, sillH, 0);
       addWallSeg(ox0, oz0, ox1, oz1, t, mat, Math.max(0.15, WALL_H - (sillH + winH)), sillH + winH);
+      // If wall is reduced to mansard kneewall height, add narrow dormer side piers around the window
+      if (wallH < WALL_H - 0.1) {
+        const pierW = 0.14;
+        const pH = WALL_H - wallH;
+        addWallSeg(ox0 - ux * pierW, oz0 - uz * pierW, ox0, oz0, t, mat, pH, wallH);
+        addWallSeg(ox1, oz1, ox1 + ux * pierW, oz1 + uz * pierW, t, mat, pH, wallH);
+      }
 
       const winGrp = new THREE.Group();
       winGrp.position.set(mx, sillH, mz);
@@ -3485,7 +3498,7 @@ function addWallWithOpenings(x0, z0, x1, z1, t = 0.58, mat = matWallCut, opening
     cur = end;
   }
   if (cur < totalLen - 0.02) {
-    addWallSeg(x0 + ux * cur, z0 + uz * cur, x1, z1, t, mat, WALL_H, 0);
+    addWallSeg(x0 + ux * cur, z0 + uz * cur, x1, z1, t, mat, wallH, 0);
   }
 }
 
@@ -3981,39 +3994,51 @@ addFloorSlab(3.90, 6.85, 0.35, 5.35, 0.045, 0.04, matFloorReno);
 addFloorSlab(7.12, 11.60, 1.00, 5.35, 0.045, 0.04, matFloorReno);
 
 // 1. EXTERIOR WALLS & EXACT 2ND-FLOOR WINDOWS / MANSARD DORMERS
-// Front SE wall (Z = +5.64): SW tower (closed shutters!) + 5 front mansard dormers + NE tower (open shutters!)
-addWallWithOpenings(-11.82, 5.64, 11.88, 5.64, 0.58, matWallCut, [
-  { pos: 2.35, width: 0.96, type: 'window', shutters: 1, shuttersClosed: true }, // G2 (above T1) closed shutters
-  { pos: 6.62, width: 0.96, type: 'window' },  // Front SW dormer #1 (P2 small bedroom)
-  { pos: 9.22, width: 0.96, type: 'window' },  // Central dormer #2 (C2-Centre)
-  { pos: 11.82, width: 0.96, type: 'window' }, // Central dormer #3 (C2-Centre)
-  { pos: 14.42, width: 0.96, type: 'window' }, // Central dormer #4 (C2-Centre)
-  { pos: 17.02, width: 0.96, type: 'window' }, // Front NE dormer #5 (APT renovation)
-  { pos: 21.25, width: 0.99, type: 'window', shutters: 1 } // NE tower front window (APT renovation)
+// Front SE wall (Z = +5.64):
+//   - SW tower (full height WALL_H, closed shutters)
+//   - Central mansard attic X in [-6.85 .. +6.85] (reduced to kneewall height 1.08 m between the 5 mansard dormers!)
+//   - NE tower (full height WALL_H, open shutters)
+const MANSARD_KNEE_H = 1.08;
+addWallWithOpenings(-11.82, 5.64, -6.85, 5.64, 0.58, matWallCut, [
+  { pos: 2.35, width: 0.96, type: 'window', shutters: 1, shuttersClosed: true } // G2 (above T1) closed shutters
+]);
+addWallWithOpenings(-6.85, 5.64, 6.85, 5.64, 0.58, matWallCut, [
+  { pos: 1.65, width: 0.96, type: 'window' },  // Front SW dormer #1 (X = -5.20, P2 small bedroom)
+  { pos: 4.25, width: 0.96, type: 'window' },  // Central dormer #2 (X = -2.60, C2-Centre)
+  { pos: 6.85, width: 0.96, type: 'window' },  // Central dormer #3 (X =  0.00, C2-Centre)
+  { pos: 9.45, width: 0.96, type: 'window' },  // Central dormer #4 (X = +2.60, C2-Centre)
+  { pos: 12.05, width: 0.96, type: 'window' }  // Front NE dormer #5 (X = +5.20, APT renovation)
+], MANSARD_KNEE_H);
+addWallWithOpenings(6.85, 5.64, 11.88, 5.64, 0.58, matWallCut, [
+  { pos: 2.58, width: 0.99, type: 'window', shutters: 1 } // NE tower front window (X = +9.43, APT renovation)
 ]);
 
-// Rear NW wall (Z = -5.64): 3 rear mansard dormers evenly & symmetrically spaced at X = -4.20, 0.00, +4.20 (matching exterior roof!)
-addWallWithOpenings(-7.14, -5.64, 7.14, -5.64, 0.58, matWallCut, [
-  { pos: 2.94, width: 0.96, type: 'window' },                         // Rear SW dormer (X = -4.20, inside D2)
-  { pos: 7.14, width: 0.96, sill: 1.55, height: 0.92, type: 'window' }, // Rear MIDDLE dormer (X = 0.00, HIGH UP over E2 stairs!)
-  { pos: 11.34, width: 0.96, type: 'window' }                         // Rear NE dormer (X = +4.20, inside APT)
+// Rear NW wall (Z = -5.64): 3 rear mansard dormers at X = -4.20, 0.00, +4.20 (kneewall 1.08 m on SW & NE attic wings, full height at E2 stairwell)
+addWallWithOpenings(-7.14, -5.64, -1.36, -5.64, 0.58, matWallCut, [
+  { pos: 2.94, width: 0.96, type: 'window' }                           // Rear SW dormer (X = -4.20, inside D2)
+], MANSARD_KNEE_H);
+addWallWithOpenings(-1.36, -5.64, 1.36, -5.64, 0.58, matWallCut, [
+  { pos: 1.36, width: 0.96, sill: 1.55, height: 0.92, type: 'window' } // Rear MIDDLE dormer (X = 0.00, HIGH UP over E2 stairs!)
 ]);
+addWallWithOpenings(1.36, -5.64, 7.14, -5.64, 0.58, matWallCut, [
+  { pos: 2.84, width: 0.96, type: 'window' }                           // Rear NE dormer (X = +4.20, inside APT)
+], MANSARD_KNEE_H);
 
-// SW Tower 3rd storey (G2 above T1) & SW rear exterior wall
+// SW Tower 3rd storey (G2 above T1) & SW rear hipped-roof (croupe) kneewall
 addWallWithOpenings(-11.82, 0.72, -11.82, 5.64, 0.58, matWallCut, [
   { pos: 2.45, width: 0.96, type: 'window', shutters: 1 }
 ]);
 addWallSeg(-11.82, 0.72, -6.85, 0.72, 0.58, matWallCut);
-addWallSeg(-6.85, -5.64, -6.85, 0.72, 0.58, matWallCut);
+addWallSeg(-6.85, -5.64, -6.85, 0.72, 0.58, matWallCut, MANSARD_KNEE_H, 0);
 
-// NE Tower 3rd storey (APT) & NE rear exterior wall (with the NE hipped-roof arched dormer facing NE!)
+// NE Tower 3rd storey (APT) & NE rear hipped-roof (croupe) kneewall (with the NE roof dormer rising above!)
 addWallWithOpenings(11.88, 0.72, 11.88, 5.64, 0.58, matWallCut, [
   { pos: 2.45, width: 0.99, type: 'window', shutters: -1 }
 ]);
 addWallSeg(6.85, 0.72, 11.88, 0.72, 0.58, matWallCut);
 addWallWithOpenings(6.85, -5.64, 6.85, 0.72, 0.58, matWallCut, [
   { pos: 3.50, width: 0.96, type: 'window' } // NE roof dormer above overhang/turret (matching NE facade photo!)
-]);
+], MANSARD_KNEE_H);
 
 // 2. INTERIOR PARTITIONS & EXACT DOORWAYS ON 2ND FLOOR
 // Wall between G2 (above T1) and P2 (small SW front room): COMMUNICATING DOOR ON THE SE SIDE!
@@ -4021,25 +4046,105 @@ addWallWithOpenings(-6.85, 0.72, -6.85, 5.64, 0.52, matWallCut, [
   { pos: 3.65, width: 0.86, type: 'door', swingDir: 1 } // SE-side door (Z ≈ +4.37)
 ]);
 
-// Wall between NE apartment central bay & NE tower (doorway open into tower)
-addWallWithOpenings(6.85, 0.72, 6.85, 5.64, 0.52, matWallCut, [
-  { pos: 2.45, width: 0.90, type: 'door', swingDir: -1 }
-]);
+// Wall between NE apartment central bay & NE tower (X = 6.85, thickness 0.58 m -> X in [6.56..7.14]):
+// Full-height load-bearing tower wall closing all 4 corners of the 3rd-storey NE tower cleanly (Z in [0.43..5.93]),
+// with open doorway (Z in [2.72..3.62], height 2.05 m) framed on the central-bay face by the sloped oak rafters
+// of photo 055_apt-2e-travaux.jpg (SE mansard slope & NW roof valley)!
+{
+  const aptWallShape = new THREE.Shape();
+  aptWallShape.moveTo(0.43, 0);
+  aptWallShape.lineTo(2.72, 0);
+  aptWallShape.lineTo(2.72, 2.05);
+  aptWallShape.lineTo(3.62, 2.05);
+  aptWallShape.lineTo(3.62, 0);
+  aptWallShape.lineTo(5.93, 0);
+  aptWallShape.lineTo(5.93, WALL_H);
+  aptWallShape.lineTo(0.43, WALL_H);
+  aptWallShape.closePath();
+  const aptWallGeo = new THREE.ExtrudeGeometry(aptWallShape, { depth: 0.58, bevelEnabled: false });
+  const aptWallMesh = new THREE.Mesh(aptWallGeo, matWallCut);
+  // rotation.y = -PI/2 maps local (x, y, z) -> world (-z, y, +x), so z_local in [0..0.58] spans X in [6.56..7.14]
+  aptWallMesh.rotation.y = -Math.PI / 2;
+  aptWallMesh.position.set(7.14, 0, 0);
+  aptWallMesh.castShadow = true;
+  aptWallMesh.receiveShadow = true;
+  floor2Group.add(aptWallMesh);
+
+  // Exposed oak rafters & timber lintel framing the sloped roof junction on the central-bay face (X ≈ 6.50)
+  const matAptRafter = new THREE.MeshStandardMaterial({ color: '#7d5634', roughness: 0.88 });
+  const addAptSlopedRafter = (z0, y0, z1, y1, xPos = 6.50, thick = 0.14) => {
+    const len = Math.hypot(z1 - z0, y1 - y0);
+    const beam = new THREE.Mesh(new THREE.BoxGeometry(thick, 0.14, len), matAptRafter);
+    beam.position.set(xPos, (y0 + y1) / 2 + 0.03, (z0 + z1) / 2);
+    // rotation.x: y' = -z*sin(a), z' = z*cos(a) -> for slope dy/dz, angle = -atan2(dy, dz)
+    beam.rotation.x = -Math.atan2(y1 - y0, z1 - z0);
+    beam.castShadow = true;
+    floor2Group.add(beam);
+  };
+  // Steep SE roof rafter descending from above doorway to SE kneewall (1.08 m)
+  addAptSlopedRafter(3.02, 2.60, 5.32, MANSARD_KNEE_H, 6.50, 0.14);
+  // Parallel secondary timber beam on SE slope (doubled rafter visible in photo 055)
+  addAptSlopedRafter(3.15, 2.52, 5.18, 1.18, 6.36, 0.11);
+  // Opposing NW valley rafter descending on the left of the doorway
+  addAptSlopedRafter(1.01, MANSARD_KNEE_H, 2.88, 2.60, 6.50, 0.14);
+  // Timber lintel across doorway soffit
+  const aptLintel = new THREE.Mesh(new THREE.BoxGeometry(0.60, 0.10, 0.94), matAptRafter);
+  aptLintel.position.set(6.85, 2.08, 3.17);
+  floor2Group.add(aptLintel);
+}
+
+// Helper for interior partitions running perpendicular to a mansard outer wall:
+// full height WALL_H inside, sloping cleanly down to MANSARD_KNEE_H (1.08 m) over the outer 1.05 m run!
+function addMansardPartition(x, zInner, zOuter, t, mat) {
+  const dir = Math.sign(zOuter - zInner);
+  const zSlopeStart = zOuter - dir * 1.05;
+  const s = new THREE.Shape();
+  s.moveTo(zInner, 0);
+  s.lineTo(zOuter, 0);
+  s.lineTo(zOuter, MANSARD_KNEE_H);
+  s.lineTo(zSlopeStart, WALL_H);
+  s.lineTo(zInner, WALL_H);
+  s.closePath();
+  const m = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: t, bevelEnabled: false }), mat);
+  m.rotation.y = -Math.PI / 2;
+  m.position.set(x + t / 2, 0, 0);
+  m.castShadow = true;
+  m.receiveShadow = true;
+  floor2Group.add(m);
+}
 
 // Wall dividing P2 (small SW front room) & C2-Centre (3-dormer central bedroom) at X = -3.90
-addWallSeg(-3.90, 0.35, -3.90, 5.64, 0.14, matPartition);
+addMansardPartition(-3.90, 0.35, 5.35, 0.14, matPartition);
 
 // Wall dividing C2-Centre (3-dormer central bedroom) & NE Apartment (APT) at X = +3.90
-addWallSeg(3.90, 0.35, 3.90, 5.64, 0.18, matPartition);
+addMansardPartition(3.90, 0.35, 5.35, 0.18, matPartition);
 
 // Wall between central staircase landing E2 (X = +1.36) & NE Apartment (APT) on NW half
 addWallWithOpenings(1.36, -5.64, 1.36, 0.35, 0.24, matWallCut, [
   { pos: 4.90, width: 0.86, type: 'door', swingDir: -1 } // Entry door into NE apartment
 ]);
 
+// Helper for short sloped wall wing meeting the SW croupe slope (X in [-6.56 .. xJoin] at fixed z)
+function addSwCroupeWallWing(zPos, xJoin, t, mat) {
+  const yJoin = Math.min(WALL_H, MANSARD_KNEE_H + ((xJoin - (-6.42)) / 1.05) * (WALL_H - MANSARD_KNEE_H));
+  const s = new THREE.Shape();
+  s.moveTo(-6.56, 0);
+  s.lineTo(xJoin, 0);
+  s.lineTo(xJoin, yJoin);
+  s.lineTo(-6.42, MANSARD_KNEE_H);
+  s.lineTo(-6.56, MANSARD_KNEE_H);
+  s.closePath();
+  const m = new THREE.Mesh(new THREE.ExtrudeGeometry(s, { depth: t, bevelEnabled: false }), mat);
+  m.position.set(0, 0, zPos - t / 2);
+  m.castShadow = true;
+  m.receiveShadow = true;
+  floor2Group.add(m);
+}
+
 // Wall along SE edge of landing/corridor (Z = +0.35): doors into P2 & C2-Centre
-addWallWithOpenings(-6.85, 0.35, -3.90, 0.35, 0.14, matPartition, [
-  { pos: 1.50, width: 0.82, type: 'door', swingDir: 1 } // Door from corridor H2 into P2
+addSwCroupeWallWing(0.35, -5.76, 0.14, matPartition);
+addWallWithOpenings(-5.76, 0.35, -3.90, 0.35, 0.14, matPartition, [
+  { pos: 0.41, width: 0.82, type: 'door', swingDir: 1 } // Door from corridor H2 into P2 (X = -5.35)
 ]);
 addWallWithOpenings(-3.90, 0.35, 3.90, 0.35, 0.14, matPartition, [
   { pos: 3.90, width: 0.88, type: 'door', swingDir: 1 } // Centered door from landing E2 into C2-Centre
@@ -4052,10 +4157,11 @@ addWallWithOpenings(-3.90, 0.35, 3.90, 0.35, 0.14, matPartition, [
 addWallWithOpenings(-1.36, -5.64, -1.36, 0.35, 0.24, matWallCut, [
   { pos: 4.99, width: 0.86, type: 'door', swingDir: 1 } // Door between stairwell E2 & corridor H2 (Z ≈ -0.65)
 ]);
-addWallSeg(-3.45, -5.64, -3.45, -1.65, 0.12, matPartition); // Divider between D2 (SW) & SDB2 (staircase side)
-addWallWithOpenings(-6.85, -1.65, -1.36, -1.65, 0.12, matPartition, [
-  { pos: 1.75, width: 0.80, type: 'door', swingDir: -1 }, // Door into D2 small storage room
-  { pos: 4.35, width: 0.78, type: 'door', swingDir: -1 }  // Door into SDB2 shower room (staircase side)
+addMansardPartition(-3.45, -1.65, -5.35, 0.12, matPartition); // Divider between D2 (SW) & SDB2 (staircase side)
+addSwCroupeWallWing(-1.65, -5.50, 0.12, matPartition);
+addWallWithOpenings(-5.50, -1.65, -1.36, -1.65, 0.12, matPartition, [
+  { pos: 0.40, width: 0.80, type: 'door', swingDir: -1 }, // Door into D2 small storage room (X = -5.10)
+  { pos: 3.00, width: 0.78, type: 'door', swingDir: -1 }  // Door into SDB2 shower room (X = -2.50)
 ]);
 
 // 3. CENTRAL STAIRWELL ARRIVAL (E2): arrives on SW side (-0.56), guardrail closes off NE side (+0.56)!
@@ -4084,13 +4190,14 @@ floor2Group.add(stair2Grp);
 //    Slopes inward from kneewall height (y = 1.08 m) at the outer wall up to y = WALL_H (2.65 m) ~1.10 m inside,
 //    leaving every dormer bay cut cleanly open just like floor2-central-1.jpg & floor2-central-2.jpg!
 const matMansardSlope = new THREE.MeshStandardMaterial({ color: '#f5f2eb', roughness: 0.86, side: THREE.DoubleSide });
-function addMansardSlope(x0, x1, zWall, inwardSign) {
+const matMansardTimber = new THREE.MeshStandardMaterial({ color: '#9c7852', roughness: 0.90, side: THREE.DoubleSide });
+function addMansardSlope(x0, x1, zWall, inwardSign, mat = matMansardSlope) {
   const w = x1 - x0;
   if (w < 0.15) return;
   const run = 1.05;
   const rise = WALL_H - 1.08; // 1.57 m rise over 1.05 m horizontal run (~56° attic slope)
   const slopeLen = Math.hypot(run, rise);
-  const slab = new THREE.Mesh(new THREE.BoxGeometry(w, 0.08, slopeLen), matMansardSlope);
+  const slab = new THREE.Mesh(new THREE.BoxGeometry(w, 0.08, slopeLen), mat);
   // Start just inside the inner face of the outer wall so it never pokes through exterior stucco
   const zInnerWall = zWall + inwardSign * 0.14;
   slab.position.set((x0 + x1) / 2, 1.08 + rise / 2, zInnerWall + inwardSign * (run / 2));
@@ -4111,10 +4218,184 @@ addMansardSlope(-3.84, -3.10, 5.35, -1);
 addMansardSlope(-2.10, -0.50, 5.35, -1); // Left sloped ramp above left lace console
 addMansardSlope(0.50, 2.10, 5.35, -1);   // Right sloped ramp above right lace console
 addMansardSlope(3.10, 3.82, 5.35, -1);
+//   - APT NE apartment SE wall (exposed timber planking around front NE dormer at X = +5.20 -> [4.72 .. 5.68], meeting the sloped tower doorway wall!)
+addMansardSlope(3.98, 4.70, 5.35, -1, matMansardTimber);
+addMansardSlope(5.70, 6.56, 5.35, -1, matMansardTimber);
 // Rear NW wall (Z = -5.35, sloping inward toward +Z):
-//   - D2 small storage room (left & right of rear SW dormer at X = -4.20 -> [-4.68 .. -3.72])
-addMansardSlope(-6.56, -4.70, -5.35, 1);
+//   - D2 small storage room (right of rear SW dormer at X = -4.20 -> [-4.68 .. -3.72]; left side mitered below at West hip ridge!)
 addMansardSlope(-3.70, -3.50, -5.35, 1);
+//   - APT NE apartment NW wall (exposed timber planking around rear NE dormer at X = +4.20 -> [3.72 .. 4.68])
+addMansardSlope(1.52, 3.70, -5.35, 1, matMansardTimber);
+
+// Cleanly mitered 3D trapezoid roof slab (4 exact coplanar corners b0, b1, t1, t0 extruded by thick)
+// so intersecting hip slopes in the North & West corners meet edge-to-edge along the 45° arêtier with zero overlap!
+function addMansardTrapezoid(b0, b1, t1, t0, mat, thick = 0.08) {
+  const v0 = new THREE.Vector3(...b0), v1 = new THREE.Vector3(...b1);
+  const v2 = new THREE.Vector3(...t1), v3 = new THREE.Vector3(...t0);
+  const e1 = new THREE.Vector3().subVectors(v1, v0);
+  const e2 = new THREE.Vector3().subVectors(v3, v0);
+  const n = new THREE.Vector3().crossVectors(e1, e2).normalize();
+  if (n.y < 0) n.negate();
+  const half = n.clone().multiplyScalar(thick / 2);
+  const p = [v0, v1, v2, v3].map(v => v.clone().add(half));       // top face 0..3
+  const q = [v0, v1, v2, v3].map(v => v.clone().sub(half));       // bottom face 4..7
+  const pts = [...p, ...q];
+  const pos = [];
+  const pushTri = (a, b, c) => {
+    pos.push(pts[a].x, pts[a].y, pts[a].z, pts[b].x, pts[b].y, pts[b].z, pts[c].x, pts[c].y, pts[c].z);
+  };
+  // Top face & bottom face
+  pushTri(0, 1, 2); pushTri(0, 2, 3);
+  pushTri(4, 6, 5); pushTri(4, 7, 6);
+  // 4 side edges
+  for (let i = 0; i < 4; i++) {
+    const j = (i + 1) % 4;
+    pushTri(i, i + 4, j + 4);
+    pushTri(i, j + 4, j);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.computeVertexNormals();
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  floor2Group.add(mesh);
+}
+
+// West corner of D2: NW slope & SW croupe slope (D2 + H2) mitered cleanly along the 45° West hip ridge (-6.42,1.08,-5.21) -> (-5.37,2.65,-4.16)
+addMansardTrapezoid(
+  [-6.42, MANSARD_KNEE_H, -5.21],
+  [-4.70, MANSARD_KNEE_H, -5.21],
+  [-4.70, WALL_H, -4.16],
+  [-5.37, WALL_H, -4.16],
+  matMansardSlope
+);
+addMansardTrapezoid(
+  [-6.42, MANSARD_KNEE_H, 0.72],
+  [-6.42, MANSARD_KNEE_H, -5.21],
+  [-5.37, WALL_H, -4.16],
+  [-5.37, WALL_H, 0.72],
+  matMansardSlope
+);
+
+// North corner of APT: NW slope & NE croupe slope mitered cleanly along the 45° hip ridge (6.56,1.08,-5.21) -> (5.51,2.65,-4.16)
+addMansardTrapezoid(
+  [4.70, MANSARD_KNEE_H, -5.21],
+  [6.56, MANSARD_KNEE_H, -5.21],
+  [5.51, WALL_H, -4.16],
+  [4.70, WALL_H, -4.16],
+  matMansardTimber
+);
+
+// Close triangular dormer cheeks ("joues de lucarne") & top soffit/roof cap between every mansard window and the roof slope!
+function addDormerEnclosureZ(dx, zWall, inwardSign, winW = 0.96) {
+  const halfW = winW / 2;
+  const cheekT = 0.14;
+  const zOuter = zWall - inwardSign * 0.29; // outer face of 0.58 m wall (Z = ±5.93? Wait: zWall is centerline ±5.64 -> outer face is ±5.93, inner face is ±5.35)
+  const zFace = zWall; // centerline ±5.64 (flush inside the 0.58 m dormer piers without poking outside!)
+  const zSlopeBot = (zWall + inwardSign * 0.29) + inwardSign * 0.14; // matches addMansardSlope zInnerWall (±5.21)
+  const zSlopeTop = zSlopeBot + inwardSign * 1.05;                  // where mansard slope reaches WALL_H (±4.16)
+  // 4-point cheek polygon in (Z, Y) sealing exact space between dormer pier & mansard roof slope
+  const cheekShape = new THREE.Shape();
+  cheekShape.moveTo(zFace, MANSARD_KNEE_H);
+  cheekShape.lineTo(zFace, WALL_H);
+  cheekShape.lineTo(zSlopeTop, WALL_H);
+  cheekShape.lineTo(zSlopeBot, MANSARD_KNEE_H);
+  cheekShape.closePath();
+  const cheekGeo = new THREE.ExtrudeGeometry(cheekShape, { depth: cheekT, bevelEnabled: false });
+  for (const side of [-1, 1]) {
+    const cheek = new THREE.Mesh(cheekGeo, matWallCut);
+    // rotation.y = -PI/2 maps local (x, y, z) -> world (-z, y, +x); z_local in [0..cheekT] spans [xPos - cheekT .. xPos]
+    cheek.rotation.y = -Math.PI / 2;
+    const xOuterEdge = side > 0 ? (dx + halfW + cheekT) : (dx - halfW);
+    cheek.position.set(xOuterEdge, 0, 0);
+    cheek.castShadow = true;
+    cheek.receiveShadow = true;
+    floor2Group.add(cheek);
+  }
+  // Flat dormer roof/ceiling cap connecting dormer lintel inward to mansard slope top
+  const capDepth = Math.abs(zFace - zSlopeTop);
+  const cap = new THREE.Mesh(new THREE.BoxGeometry(winW + cheekT * 2, 0.08, capDepth), matWallCut);
+  cap.position.set(dx, WALL_H - 0.04, (zFace + zSlopeTop) / 2);
+  cap.castShadow = true;
+  cap.receiveShadow = true;
+  floor2Group.add(cap);
+}
+for (const dx of [-5.20, -2.60, 0.00, 2.60, 5.20]) {
+  addDormerEnclosureZ(dx, 5.64, -1, 0.96);
+}
+for (const dx of [-4.20, 4.20]) {
+  addDormerEnclosureZ(dx, -5.64, 1, 0.96);
+}
+
+// NE croupe (hipped roof slope) along X = +6.56 sloping inward toward -X around the NE dormer (Z = -2.14)
+function addMansardSlopeX(z0, z1, xInnerFace, inwardSign, mat = matMansardTimber) {
+  const w = z1 - z0;
+  if (w < 0.15) return;
+  const run = 1.05;
+  const rise = WALL_H - MANSARD_KNEE_H;
+  const slopeLen = Math.hypot(run, rise);
+  const slab = new THREE.Mesh(new THREE.BoxGeometry(slopeLen, 0.08, w), mat);
+  const xStart = xInnerFace + inwardSign * 0.14;
+  slab.position.set(xStart + inwardSign * (run / 2), MANSARD_KNEE_H + rise / 2, (z0 + z1) / 2);
+  // Right-hand rule around +Z: y' = +x*sin(theta). For inwardSign = -1 (-X goes up), theta < 0.
+  slab.rotation.z = inwardSign * Math.atan2(rise, run);
+  slab.castShadow = true;
+  slab.receiveShadow = true;
+  floor2Group.add(slab);
+}
+// NE croupe slope (flush at xBot = 6.56 against inner face of X = 6.85 wall):
+//   - NW side mitered cleanly at the 45° North hip ridge (arêtier)
+//   - SE side runs flush to the NE tower corner (Z = +1.01) and connects seamlessly via the NW roof valley (noue) to aptWallMesh!
+addMansardTrapezoid(
+  [6.56, MANSARD_KNEE_H, -5.21],
+  [6.56, MANSARD_KNEE_H, -2.64],
+  [5.51, WALL_H, -2.64],
+  [5.51, WALL_H, -4.16],
+  matMansardTimber
+);
+addMansardTrapezoid(
+  [6.56, MANSARD_KNEE_H, -1.64],
+  [6.56, MANSARD_KNEE_H, 1.01],
+  [5.51, WALL_H, 1.01],
+  [5.51, WALL_H, -1.64],
+  matMansardTimber
+);
+// Triangular roof valley (noue) sealing the NE croupe slope cleanly into the NE tower corner & NW doorway rafter!
+addMansardTrapezoid(
+  [6.56, MANSARD_KNEE_H, 1.01],
+  [6.56, MANSARD_KNEE_H, 1.02],
+  [6.56, 2.62, 2.85],
+  [5.51, WALL_H, 1.01],
+  matMansardTimber
+);
+// Close NE croupe dormer cheeks & top cap (Z = -2.14, width 0.96)
+{
+  const dz = -2.14, halfW = 0.48, cheekT = 0.14;
+  const xFace = 6.85;
+  const xSlopeBot = 6.56;
+  const xSlopeTop = xSlopeBot - 1.05; // 5.51
+  const cShape = new THREE.Shape();
+  cShape.moveTo(xFace, MANSARD_KNEE_H);
+  cShape.lineTo(xFace, WALL_H);
+  cShape.lineTo(xSlopeTop, WALL_H);
+  cShape.lineTo(xSlopeBot, MANSARD_KNEE_H);
+  cShape.closePath();
+  const cGeo = new THREE.ExtrudeGeometry(cShape, { depth: cheekT, bevelEnabled: false });
+  for (const side of [-1, 1]) {
+    const cheek = new THREE.Mesh(cGeo, matWallCut);
+    const zStart = side > 0 ? (dz + halfW) : (dz - halfW - cheekT);
+    cheek.position.set(0, 0, zStart);
+    cheek.castShadow = true;
+    cheek.receiveShadow = true;
+    floor2Group.add(cheek);
+  }
+  const cap = new THREE.Mesh(new THREE.BoxGeometry(xFace - xSlopeTop, 0.08, 0.96 + cheekT * 2), matWallCut);
+  cap.position.set((xFace + xSlopeTop) / 2, WALL_H - 0.04, dz);
+  cap.castShadow = true;
+  cap.receiveShadow = true;
+  floor2Group.add(cap);
+}
 
 // 5. FURNISHINGS MATCHING PHOTOS & DESCRIPTION
 // Central 3-dormer bedroom (C2-Centre):
@@ -4943,6 +5224,7 @@ const btnFloor3 = document.getElementById('mode-floor3');
 const btnFloorDown = document.getElementById('floor-down');
 const btnFloorUp = document.getElementById('floor-up');
 const FLOOR_ORDER = ['floor0', 'floor1', 'floor2', 'floor3'];
+const btnLabels = document.getElementById('toggle-labels');
 const btnPan = document.getElementById('toggle-pan');
 const btnTheme = document.getElementById('toggle-night');
 const btnReset = document.getElementById('reset-cam');
@@ -5157,6 +5439,7 @@ function setMode(mode, keepFloorCamera = false) {
   floor2Group.visible = mode === 'floor2';
   floor3Group.visible = mode === 'floor3';
   if (charpLegendEl) charpLegendEl.hidden = mode !== 'floor3';
+  if (btnLabels) btnLabels.hidden = mode === 'estate';
   compassHud.hidden = false; // Show live N/S/E/O compass in exterior and all 4 interior/roof cutaways!
 
   btnEstate?.setAttribute('aria-pressed', String(mode === 'estate'));
@@ -5333,6 +5616,13 @@ sunPlayEl?.addEventListener('click', () => {
   isSunPlaying = !isSunPlaying;
   sunPlayEl.setAttribute('aria-pressed', String(isSunPlaying));
   sunPlayEl.textContent = isSunPlaying ? '⏸' : '▶';
+});
+
+let showRoomLabels = true;
+btnLabels?.addEventListener('click', () => {
+  showRoomLabels = !showRoomLabels;
+  btnLabels.setAttribute('aria-pressed', String(showRoomLabels));
+  for (const sp of roomLabelSprites) sp.visible = showRoomLabels;
 });
 
 btnEstate?.addEventListener('click', () => setMode('estate'));

@@ -4637,16 +4637,19 @@ addTimberBeam([-5.15, cRidgeY, 0], [5.15, cRidgeY, 0], 0.20, 0.24, matPanne); //
 for (const side of [-1, 1]) {
   addTimberBeam([-6.10, cMidY, side * 2.75], [6.10, cMidY, side * 2.75], 0.18, 0.20, matPanne); // Pannes
 }
-// 3 Interior central trusses (fermes courantes with mid-height collar beam "faux-entrait" from photo 086)
+// 3 Interior central trusses (fermes courantes): OPEN below faux-entrait (no lower king-post!),
+// upper king-post ABOVE faux-entrait (cMidY -> cRidgeY), and contre-jambes from mid-lower arbalétriers to faux-entrait!
 for (const tx of [-2.58, 0.0, 2.58]) {
-  addTimberBeam([tx, cEaveY, -5.45], [tx, cEaveY, 5.45], 0.22, 0.26, matOldOak);       // Entrait
-  addTimberBeam([tx, cEaveY, 0], [tx, cRidgeY, 0], 0.22, 0.22, matPoincon);            // Poinçon
+  addTimberBeam([tx, cEaveY, -5.45], [tx, cEaveY, 5.45], 0.22, 0.26, matOldOak);       // Entrait bas
   addTimberBeam([tx, cEaveY, -5.45], [tx, cRidgeY, 0], 0.20, 0.22, matPrincipal);      // Arbalétrier NW
   addTimberBeam([tx, cEaveY, 5.45], [tx, cRidgeY, 0], 0.20, 0.22, matPrincipal);       // Arbalétrier SE
   addTimberBeam([tx, cMidY, -2.75], [tx, cMidY, 2.75], 0.18, 0.20, matPanne);          // Faux-entrait
-  addTimberBeam([tx, 1.35, 0], [tx, cMidY, -1.85], 0.15, 0.15, matContrefiche);        // Contrefiches basses
-  addTimberBeam([tx, 1.35, 0], [tx, cMidY, 1.85], 0.15, 0.15, matContrefiche);
-  addTimberBeam([tx, cMidY, 0], [tx, 3.55, -1.15], 0.14, 0.14, matContrefiche);        // Contrefiches hautes (strictly under slope!)
+  // Contre-jambes starting from mid-lower arbalétriers (y=1.35, z=±4.08) up to underside of faux-entrait (y=2.45, z=±2.15)
+  addTimberBeam([tx, 1.35, -4.08], [tx, cMidY - 0.05, -2.15], 0.16, 0.18, matContrefiche);
+  addTimberBeam([tx, 1.35, 4.08], [tx, cMidY - 0.05, 2.15], 0.16, 0.18, matContrefiche);
+  // Upper king-post ONLY above the faux-entrait + upper diagonal struts
+  addTimberBeam([tx, cMidY, 0], [tx, cRidgeY, 0], 0.22, 0.22, matPoincon);
+  addTimberBeam([tx, cMidY, 0], [tx, 3.55, -1.15], 0.14, 0.14, matContrefiche);
   addTimberBeam([tx, cMidY, 0], [tx, 3.55, 1.15], 0.14, 0.14, matContrefiche);
 }
 // BOTH HIPPED ENDS ("CROUPES" at SW/West X=-5.15..-6.95 & NE/East X=+5.15..+6.95) modeled directly from photos 090 & 091:
@@ -4655,6 +4658,11 @@ for (const endSign of [-1, 1]) {
   const xWall = endSign * 6.95;
   addTimberBeam([xTip, cEaveY, -5.45], [xTip, cEaveY, 5.45], 0.22, 0.24, matOldOak);   // Entrait bas
   addTimberBeam([xTip, cMidY, -2.85], [xTip, cMidY, 2.85], 0.22, 0.24, matPanne);      // Faux-entrait retroussé
+  // Contre-jambes starting from mid-lower arbalétriers & arêtiers (y=1.35) up to support the faux-entrait (photo 090!)
+  addTimberBeam([xTip, 1.35, -4.08], [xTip, cMidY - 0.06, -2.15], 0.16, 0.18, matContrefiche);
+  addTimberBeam([xTip, 1.35, 4.08], [xTip, cMidY - 0.06, 2.15], 0.16, 0.18, matContrefiche);
+  addTimberBeam([xTip + endSign * 1.35, 1.35, -4.08], [xTip, cMidY - 0.06, -2.35], 0.15, 0.17, matContrefiche);
+  addTimberBeam([xTip + endSign * 1.35, 1.35, 4.08], [xTip, cMidY - 0.06, 2.35], 0.15, 0.17, matContrefiche);
   addTimberBeam([xTip, cMidY, -2.85], [xWall, cEaveY, -5.45], 0.20, 0.22, matPrincipal);
   addTimberBeam([xTip, cMidY, 2.85], [xWall, cEaveY, 5.45], 0.20, 0.22, matPrincipal);
   addTimberBeam([xWall, cEaveY, -5.45], [xTip, cRidgeY, 0], 0.20, 0.22, matPrincipal); // Arêtiers de croupe
@@ -4665,9 +4673,12 @@ for (const endSign of [-1, 1]) {
     addTimberBeam([xTip + endSign * 0.45, cMidY - 0.08, zTop], [xWall, cEaveY, zBot], 0.13, 0.15, matChevron); // Empannons de croupe
   }
   addTimberBeam([xTip, cMidY, 0], [xTip, cRidgeY, 0], 0.24, 0.24, matPoincon);         // Poinçon supérieur
-  // All 4 upper croupe struts mathematically bounded strictly below the SE/NW & hipped roof planes!
+  // 6 upper croupe struts fanning out around each end king-post (strictly inside roof planes):
+  //   2 toward SE/NW principal rafters + 2 diagonal toward corner hip rafters (arêtiers) + 1 toward ridge + 1 toward croupe center
   addTimberBeam([xTip, cMidY + 0.18, 0], [xTip, 3.42, -1.35], 0.15, 0.15, matContrefiche);
   addTimberBeam([xTip, cMidY + 0.18, 0], [xTip, 3.42, 1.35], 0.15, 0.15, matContrefiche);
+  addTimberBeam([xTip, cMidY + 0.18, 0], [xTip + endSign * 0.46, 3.38, -1.10], 0.14, 0.14, matContrefiche);
+  addTimberBeam([xTip, cMidY + 0.18, 0], [xTip + endSign * 0.46, 3.38, 1.10], 0.14, 0.14, matContrefiche);
   addTimberBeam([xTip, cMidY + 0.18, 0], [xTip - endSign * 1.15, 4.50, 0], 0.15, 0.15, matContrefiche);
   addTimberBeam([xTip, cMidY + 0.18, 0], [xTip + endSign * 0.48, 3.35, 0], 0.14, 0.14, matContrefiche);
   if (endSign < 0) {

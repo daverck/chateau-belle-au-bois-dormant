@@ -4810,32 +4810,40 @@ addTowerCharpente(9.36, 3.18, 2.42, 2.38, true);
   addFloorSlab(axMin, axMax, azBack, azFront, aFloorY, 0.18, matStoneTrim);
   addWallSeg(axMin, azBack, axMin, azFront, 0.36, matWallCut, aEaveY - aFloorY, aFloorY);
   addWallSeg(axMax, azBack, axMax, azFront, 0.36, matWallCut, aEaveY - aFloorY, aFloorY);
-  // Wall plates (sablières) + ridge beam (faîtière) + purlins (pannes)
+  // Wall plates (sablières) + ridge beam (faîtière) + purlins (pannes) running SE <-> NW
   addTimberBeam([axMin + 0.15, aEaveY, azBack], [axMin + 0.15, aEaveY, azFront], 0.20, 0.20, matOldOak);
   addTimberBeam([axMax - 0.15, aEaveY, azBack], [axMax - 0.15, aEaveY, azFront], 0.20, 0.20, matOldOak);
-  addTimberBeam([0, aRidgeY, azBack], [0, aRidgeY, azFront], 0.22, 0.26, matOldOak);
-  // SW intact purlin
-  addTimberBeam([-3.35, 0.68, azBack], [-3.35, 0.68, azFront], 0.18, 0.22, matOldOak);
-  // NE damaged/sagging purlin supported by the 3 concrete pillars!
-  addTimberBeam([3.15, 0.72, azBack], [3.15, 0.52, -11.4], 0.20, 0.24, matWeatheredOak);
-  addTimberBeam([3.15, 0.52, -11.4], [3.15, 0.70, azFront], 0.20, 0.24, matWeatheredOak);
-  // 4 Annex cross trusses + rafters
-  for (const tz of [-6.4, -9.8, -13.2, -16.8]) {
-    const sag = (tz > -14 && tz < -8) ? -0.14 : 0;
-    const matR = sag < 0 ? matWeatheredOak : matOldOak;
-    addTimberBeam([axMin + 0.15, aEaveY, tz], [0, aRidgeY + sag * 0.4, tz], 0.18, 0.20, matOldOak);
-    addTimberBeam([axMax - 0.15, aEaveY, tz], [0, aRidgeY + sag * 0.4, tz], 0.18, 0.20, matR);
-    addTimberBeam([axMin + 0.15, aEaveY, tz], [axMax - 0.15, aEaveY, tz], 0.20, 0.22, matR);
-    addTimberBeam([0, aEaveY, tz], [0, aRidgeY + sag * 0.4, tz], 0.18, 0.18, matR);
+  addTimberBeam([0, aRidgeY, azBack], [0, aRidgeY, azFront], 0.22, 0.26, matPanne);
+  for (const px of [-4.5, -2.2, 2.2, 4.5]) {
+    const py = aRidgeY - (Math.abs(px) / 6.85) * (aRidgeY - aEaveY);
+    addTimberBeam([px, py, azBack], [px, py, azFront], 0.18, 0.20, matPanne);
+  }
+  // 4 Annex cross trusses (poutres / entraits with SW <-> NE axis, X in [-6.85 .. +6.85]):
+  //   - 1st SW-NE beam closest to château (SE): Z = -7.2 (supported by 1 concrete pillar!)
+  //   - 2nd SW-NE beam: Z = -10.4 (supported by 2 concrete pillars!)
+  //   - 3rd & 4th SW-NE beams further NW: Z = -13.6 & Z = -16.8
+  for (const [idx, tz] of [[-7.2, true], [-10.4, true], [-13.6, false], [-16.8, false]].entries()) {
+    const [zPos, isDamaged] = tz;
+    const sag = isDamaged ? -0.10 : 0;
+    const matBeam = isDamaged ? matWeatheredOak : matOldOak;
+    const matRaf = isDamaged ? matWeatheredOak : matPrincipal;
+    addTimberBeam([axMin + 0.15, aEaveY + sag, zPos], [axMax - 0.15, aEaveY + sag, zPos], 0.24, 0.26, matBeam); // Entrait SO<->NE
+    addTimberBeam([axMin + 0.15, aEaveY, zPos], [0, aRidgeY + sag, zPos], 0.18, 0.20, matRaf);
+    addTimberBeam([axMax - 0.15, aEaveY, zPos], [0, aRidgeY + sag, zPos], 0.18, 0.20, matRaf);
+    addTimberBeam([0, aEaveY + sag, zPos], [0, aRidgeY + sag, zPos], 0.18, 0.18, matPoincon);
   }
   for (let rz = azBack + 0.8; rz < azFront - 0.5; rz += 1.45) {
-    addTimberBeam([axMin + 0.15, aEaveY, rz], [0, aRidgeY, rz], 0.08, 0.10, matOldOak);
-    addTimberBeam([axMax - 0.15, aEaveY, rz], [0, aRidgeY, rz], 0.08, 0.10, (rz > -14 && rz < -8) ? matWeatheredOak : matOldOak);
+    const isDmgZone = rz > -12.0 && rz < -6.2;
+    addTimberBeam([axMin + 0.15, aEaveY, rz], [0, aRidgeY, rz], 0.08, 0.10, isDmgZone ? matWeatheredOak : matChevron);
+    addTimberBeam([axMax - 0.15, aEaveY, rz], [0, aRidgeY, rz], 0.08, 0.10, isDmgZone ? matWeatheredOak : matChevron);
   }
-  // 3 REINFORCED CONCRETE-BLOCK PILLARS ("3 piliers en béton armé") shoring up the sagging NE roof beams!
+  // 3 REINFORCED CONCRETE-BLOCK PILLARS ("3 piliers en béton armé") under the first 2 SW<->NE cross-beams:
+  //   - 1 pillar under the 1st SW-NE beam (Z = -7.2, X = 0.0)
+  //   - 2 pillars under the 2nd SW-NE beam (Z = -10.4, X = -2.35 & X = +2.35)
   const matPillarBlock = new THREE.MeshStandardMaterial({ color: '#9fa3a6', roughness: 0.90 });
   const matFooting = new THREE.MeshStandardMaterial({ color: '#7e8386', roughness: 0.94 });
-  for (const [px, pz, topY] of [[3.15, -8.5, 0.61], [3.15, -11.4, 0.52], [3.15, -14.3, 0.62]]) {
+  const pillarTopY = aEaveY - 0.22; // Meets underside of the sagging SW-NE entrait (aEaveY - 0.10 - half-height 0.13)
+  for (const [px, pz, topY] of [[0.0, -7.2, pillarTopY], [-2.35, -10.4, pillarTopY], [2.35, -10.4, pillarTopY]]) {
     const h = topY - aFloorY;
     const footing = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.20, 0.76), matFooting);
     footing.position.set(px, aFloorY + 0.14, pz);
@@ -5545,7 +5553,7 @@ function animate() {
     const fx = controls.target.x - camera.position.x;
     const fz = controls.target.z - camera.position.z;
     let headingDeg = (Math.atan2(fx, -fz) * 180) / Math.PI;
-    if (currentMode === 'floor0' || currentMode === 'floor1' || currentMode === 'floor2') {
+    if (currentMode !== 'estate') {
       headingDeg -= (AXIS_ANGLE * 180) / Math.PI;
     }
     compassDialEl.setAttribute('transform', `rotate(${(-headingDeg).toFixed(1)} 50 50)`);

@@ -407,8 +407,8 @@ const POI_DATA = {
       label: isEn ? 'SE Annex Roof & 3 Concrete Pillars' : 'Charpente Annexe SE & 3 piliers béton',
       tag: isEn ? 'Emergency structural shoring · 3 reinforced pillars' : 'Étayage structurel · 3 piliers béton armé',
       desc: isEn
-        ? 'Adjoining low-pitched timber roof framing above the SE gîte (annex 0183), where 3 reinforced concrete-block pillars were erected from concrete footings to prop up the sagging purlins and save the damaged roof.'
-        : 'Charpente basse à 2 pans au-dessus du gîte sud-est (annexe 0183), où 3 piliers en parpaings / béton armé ont été montés sur fondations béton pour soutenir les poutres affaissées et sauver la toiture.',
+        ? 'Low-pitched annex roof above the SE gîte (building 0183): the ridge stops early in a Y-shaped hip (croupe) shored up by 3 reinforced concrete-block pillars — 1 large central pillar beneath the Y-junction and 2 smaller lateral pillars closer to the château wall supporting the two V-branches and cross-beam, relieving the rotten/defective original beams.'
+        : 'Charpente basse au-dessus du gîte sud-est (annexe 0183) : la faîtière s\'arrête en retrait du château en formant un Y (croupe), étayée par 3 piliers en béton armé — 1 gros pilier central sous la pointe du Y et 2 piliers latéraux plus proches du mur du château soutenant les deux branches en V et leur traverse, pour soulager les poutres d\'origine pourries/défectueuses.',
       photos: [
         { file: 'annexe-piliers-beton.jpg', caption: isEn ? 'Reinforced concrete-block pillars supporting the damaged SE annex roof trusses' : 'Piliers en béton armé soutenant la charpente sous le toit endommagé de l\'annexe SE' },
         { file: 'annexe-piliers-detail.jpg', caption: isEn ? 'Close-up of a concrete pillar shoring up the sagging annex roof beams' : 'Gros plan sur un pilier en béton étayant les poutres de l\'annexe' }
@@ -1957,7 +1957,8 @@ estateGroup.add(fountainGroup);
 //    Ridge sits cleanly below the 3 rear arched dormers of the château!
 // =========================================================================
 const annexY = getElevation(-16, -12) - 0.6;
-const annexH = 4.85;
+// Raise annex eaves cleanly up to meet the château's rear roof slope right beneath the 3 rear mansard dormers (centralH = 6.50)!
+const annexH = ((CHATEAU_Y - 0.15) + 6.25) - annexY;
 const annexPitch = 0.22; // Gentle Occitanie canal-tile pitch (~12.6°), ridge +1.62 m above eaves
 // Align the IGN annex flush against BOTH the château's NW rear wall (zero gap!) and its NE wall (coplanar, never obscuring NE windows!)
 const seDirX = Math.sin(AXIS_ANGLE);
@@ -2006,7 +2007,7 @@ function addAnnexFacadeOpenings(p0, p1, doorTs, winTs) {
     const px = x0 + dx * t + nx * 0.05;
     const pz = z0 + dz * t + nz * 0.05;
     const win = createFrenchWindow(0.94, 1.38, false);
-    win.position.set(px, annexY + 3.65, pz);
+    win.position.set(px, annexY + annexH - 1.50, pz);
     win.rotation.y = rotY;
     estateGroup.add(win);
   }
@@ -2092,7 +2093,7 @@ function addAnnexFacadeOpenings(p0, p1, doorTs, winTs) {
     const lf = new THREE.Mesh(new THREE.BoxGeometry(0.94, 2.02, 0.20), matWood);
     lf.position.set(0, 1.01, 0.02);
     d.add(fr, lf);
-    addBrownWoodWindow(0.14, annexY + 3.62, 0.92, 1.24);
+    addBrownWoodWindow(0.14, annexY + annexH - 1.55, 0.92, 1.28);
   }
 
   // 2) Gîte 2 (left of Gîte 1, centered t = 0.42): crimson-red door + 2 flanking low ground-floor windows + 2 1st-floor windows + attic vent
@@ -2113,12 +2114,12 @@ function addAnnexFacadeOpenings(p0, p1, doorTs, winTs) {
     addBrownWoodWindow(0.34, py + 1.48, 1.22, 1.02);
     addBrownWoodWindow(0.50, py + 1.48, 1.22, 1.02);
 
-    // Two tall brown-wood 1st-floor windows directly above
-    addBrownWoodWindow(0.34, annexY + 3.62, 0.94, 1.26);
-    addBrownWoodWindow(0.50, annexY + 3.62, 0.94, 1.26);
+    // Two tall brown-wood 1st-floor windows directly above (matching WhatsApp 16.25.04 b proportions under eaves)
+    addBrownWoodWindow(0.34, annexY + annexH - 1.55, 0.94, 1.32);
+    addBrownWoodWindow(0.50, annexY + annexH - 1.55, 0.94, 1.32);
 
-    // Small square attic vent centered above the red door
-    const vent = placeOnSwWall(0.42, annexY + 4.48, 0.04);
+    // Small square attic vent centered directly under the eaves above the red door
+    const vent = placeOnSwWall(0.42, annexY + annexH - 0.48, 0.04);
     vent.add(new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.38, 0.12), matDarkRecess));
   }
 
@@ -2148,7 +2149,7 @@ function addAnnexFacadeOpenings(p0, p1, doorTs, winTs) {
 
   //   - 1st-floor white-framed multi-pane window with stone surround (t = 0.68, no shutters)
   {
-    const wGrp = placeOnSwWall(0.68, annexY + 3.64, 0.05);
+    const wGrp = placeOnSwWall(0.68, annexY + annexH - 1.48, 0.05);
     const surround = new THREE.Mesh(new THREE.BoxGeometry(1.22, 1.28, 0.12), matStoneTrim);
     const glass = new THREE.Mesh(new THREE.BoxGeometry(0.96, 1.02, 0.14), matGlass);
     const mv = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.02, 0.16), matShutter);
@@ -2172,8 +2173,8 @@ function addAnnexFacadeOpenings(p0, p1, doorTs, winTs) {
   }
 
   //   - TWO small arched 1st-floor windows with brown louvered wooden shutters (t = 0.80 above garage & t = 0.90 near château)
-  addArchedShutteredWindow(0.80, annexY + 3.55);
-  addArchedShutteredWindow(0.90, annexY + 3.55);
+  addArchedShutteredWindow(0.80, annexY + annexH - 1.72);
+  addArchedShutteredWindow(0.90, annexY + annexH - 1.72);
 }
 
 // NE ("face nord-est") annex facade (continuous straight wall from SE [-2.93,-9.89] -> NW [-24.43,-24.71]):
@@ -2202,29 +2203,142 @@ const annexRoofZOff = -0.32;
 const annexRoofGroup = new THREE.Group();
 annexRoofGroup.position.set(annexCx, annexY + annexH, annexCz);
 annexRoofGroup.rotation.y = annexAngle;
-const slopeMidY = annexRidgeH - (annexEaveRun / 2) * Math.tan(annexPitch) + 0.11;
-const annexRoofSW = new THREE.Mesh(new THREE.BoxGeometry(annexSlopeLen, 0.24, annexRoofLen), matTile);
-annexRoofSW.position.set(-annexEaveRun / 2, slopeMidY, annexRoofZOff);
-annexRoofSW.rotation.z = annexPitch;
-annexRoofSW.castShadow = true;
-annexRoofSW.receiveShadow = true;
-const annexRoofNE = new THREE.Mesh(new THREE.BoxGeometry(annexSlopeLen, 0.24, annexRoofLen), matTile);
-annexRoofNE.position.set(annexEaveRun / 2, slopeMidY, annexRoofZOff);
-annexRoofNE.rotation.z = -annexPitch;
-annexRoofNE.castShadow = true;
-annexRoofNE.receiveShadow = true;
-const annexRidge = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, annexRoofLen + 0.1, 8), matTile);
+const zMin = annexRoofZOff - annexRoofLen / 2; // -13.595 (NW croupe overhang)
+const zMax = annexRoofZOff + annexRoofLen / 2; // +12.955 (SE edge flush at château NW wall)
+const zY = zMax - 5.20;                        // +7.755 (SE Y-junction where ridge stops above large central pillar!)
+const zYNW = zMin + 5.20;                      // -8.395 (Symmetrical NW Y-junction!)
+const eaveDrop = annexRidgeH - annexEaveRun * Math.tan(annexPitch); // ~-0.085 m at eaves overhang
+
+// Helper: solid thick terracotta roof face (works for 4-vertex trapezoids & 3-vertex croupe triangles)
+function makeAnnexRoofFace(pts, thick = 0.24) {
+  const vs = pts.map((p) => new THREE.Vector3(...p));
+  const e1 = new THREE.Vector3().subVectors(vs[1], vs[0]);
+  const e2 = new THREE.Vector3().subVectors(vs[vs.length - 1], vs[0]);
+  const n = new THREE.Vector3().crossVectors(e1, e2).normalize();
+  if (n.y < 0) n.negate();
+  const top = vs.map((v) => v.clone().addScaledVector(n, thick));
+  const bot = vs.map((v) => v.clone());
+  const pos = [];
+  const pushTri = (a, b, c) => pos.push(a.x, a.y, a.z, b.x, b.y, b.z, c.x, c.y, c.z);
+  for (let i = 1; i < vs.length - 1; i++) {
+    pushTri(top[0], top[i], top[i + 1]);
+    pushTri(bot[0], bot[i + 1], bot[i]);
+  }
+  for (let i = 0; i < vs.length; i++) {
+    const j = (i + 1) % vs.length;
+    pushTri(top[i], bot[i], bot[j]);
+    pushTri(top[i], bot[j], top[j]);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.computeVertexNormals();
+  const m = new THREE.Mesh(geo, matTile);
+  m.castShadow = true;
+  m.receiveShadow = true;
+  return m;
+}
+
+// 4-slope double-hipped terracotta roof:
+//   - Intact SE croupe + central SW & NE slopes down to zCollapse = -7.80
+//   - Entire NW end (z in [zMin .. zCollapse]) COLLAPSED across the full width: dark open-sky interior, snapped rafters & debris!
+const zCollapse = -7.80;
+const annexRoofSW = makeAnnexRoofFace([
+  [-annexEaveRun, eaveDrop, zCollapse],
+  [-annexEaveRun, eaveDrop, zMax],
+  [0, annexRidgeH, zY],
+  [0, annexRidgeH, zCollapse]
+]);
+const annexRoofNE = makeAnnexRoofFace([
+  [0, annexRidgeH, zCollapse],
+  [0, annexRidgeH, zY],
+  [annexEaveRun, eaveDrop, zMax],
+  [annexEaveRun, eaveDrop, zCollapse]
+]);
+const annexRoofCroupeSE = makeAnnexRoofFace([
+  [-annexEaveRun, eaveDrop, zMax],
+  [annexEaveRun, eaveDrop, zMax],
+  [0, annexRidgeH, zY]
+]);
+annexRoofGroup.add(annexRoofCroupeSE);
+
+// Full-width collapsed NW end (z in [zMin .. zCollapse]): dark open attic void + broken sagging rafters & hip beams + fallen tile rubble
+{
+  const cLen = zCollapse - (zMin + 0.38);
+  const cMidZ = (zCollapse + zMin + 0.38) / 2;
+  const matCollapseVoid = new THREE.MeshStandardMaterial({ color: '#24201c', roughness: 0.98 });
+  const matBrokenTimber = new THREE.MeshStandardMaterial({ color: '#5c4632', roughness: 0.92 });
+  const matRubbleTile = new THREE.MeshStandardMaterial({ color: '#8f472a', roughness: 0.95 });
+
+  // Dark collapsed interior void sitting cleanly ABOVE annexBody's flat top face (y = 0)
+  const voidFloor = new THREE.Mesh(new THREE.BoxGeometry(annexHalfW * 2 - 0.72, 0.08, cLen - 0.20), matCollapseVoid);
+  voidFloor.position.set(0, 0.04, cMidZ);
+  annexRoofGroup.add(voidFloor);
+
+  // Stone wall-top parapet rim framing the open collapsed NW end (SW, NE, NW walls)
+  const rimH = 0.28;
+  const rimSW = new THREE.Mesh(new THREE.BoxGeometry(0.42, rimH, cLen + 0.10), matStone);
+  rimSW.position.set(-annexHalfW + 0.21, rimH / 2, cMidZ);
+  const rimNE = new THREE.Mesh(new THREE.BoxGeometry(0.42, rimH, cLen + 0.10), matStone);
+  rimNE.position.set(annexHalfW - 0.21, rimH / 2, cMidZ);
+  const rimNW = new THREE.Mesh(new THREE.BoxGeometry(annexHalfW * 2, rimH, 0.42), matStone);
+  rimNW.position.set(0, rimH / 2, zMin + 0.56);
+  annexRoofGroup.add(rimSW, rimNE, rimNW);
+
+  // Remaining snapped ridge stub + 2 broken sagging NW hip beams (showing original symmetrical Y-hip geometry!)
+  const addBrokenBeam = (p0, p1, r = 0.09) => {
+    const v0 = new THREE.Vector3(...p0), v1 = new THREE.Vector3(...p1);
+    const d = new THREE.Vector3().subVectors(v1, v0);
+    const m = new THREE.Mesh(new THREE.BoxGeometry(r * 2, r * 2, d.length()), matBrokenTimber);
+    m.position.copy(v0).addScaledVector(d, 0.5);
+    m.lookAt(v1);
+    m.castShadow = true;
+    annexRoofGroup.add(m);
+  };
+  // Broken ridge sagging into the collapse from zCollapse toward zYNW
+  addBrokenBeam([0, annexRidgeH + 0.05, zCollapse], [0, 0.42, zYNW - 0.9], 0.10);
+  // Broken NW diagonal hip rafters (arêtiers en V effondrés) from NW wall corners sagging inward
+  addBrokenBeam([-annexHalfW + 0.25, 0.28, zMin + 0.55], [-1.1, 0.34, zYNW - 0.4], 0.09);
+  addBrokenBeam([annexHalfW - 0.25, 0.28, zMin + 0.55], [1.3, 0.38, zYNW - 0.2], 0.09);
+  // Snapped cross-rafters / purlins fallen across the full width
+  for (const [bx0, by0, bz0, bx1, by1, bz1] of [
+    [-annexHalfW + 0.3, 0.26, -9.2, -0.7, 0.44, -8.8],
+    [annexHalfW - 0.3, 0.26, -9.4, 0.9, 0.40, -8.9],
+    [-annexHalfW + 0.3, 0.24, -10.8, -1.4, 0.18, -10.5],
+    [annexHalfW - 0.3, 0.24, -11.0, 1.6, 0.20, -10.6],
+    [-3.2, 0.18, -12.0, 3.0, 0.22, -11.4]
+  ]) {
+    addBrokenBeam([bx0, by0, bz0], [bx1, by1, bz1], 0.065);
+  }
+  // Scattered fallen terracotta tile rubble inside the collapsed bay
+  for (const [rx, rz, rw, rd, rot] of [
+    [-3.6, -9.6, 2.6, 1.8, 0.18],
+    [2.8, -10.2, 2.8, 2.1, -0.22],
+    [-0.6, -11.4, 3.4, 1.6, 0.08],
+    [4.1, -12.1, 2.0, 1.4, 0.35],
+    [-4.2, -11.9, 2.2, 1.5, -0.15]
+  ]) {
+    const deb = new THREE.Mesh(new THREE.BoxGeometry(rw, 0.14, rd), matRubbleTile);
+    deb.position.set(rx, 0.14, rz);
+    deb.rotation.y = rot;
+    annexRoofGroup.add(deb);
+  }
+}
+
+// Main intact ridge tile between zCollapse & zY + 2 intact SE hip ridge tiles (arêtiers en V côté château!)
+const ridgeLen = zY - zCollapse;
+const annexRidge = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, ridgeLen + 0.10, 8), matTile);
 annexRidge.rotation.x = Math.PI / 2;
-annexRidge.position.set(0, annexRidgeH + 0.10, annexRoofZOff);
-const gableZ = -13.10;
-const gableGeo = new THREE.BufferGeometry();
-gableGeo.setAttribute('position', new THREE.Float32BufferAttribute([
-  -annexHalfW, 0, gableZ,  annexHalfW, 0, gableZ,  0, annexRidgeH, gableZ,
-  annexHalfW, 0, gableZ,  -annexHalfW, 0, gableZ,  0, annexRidgeH, gableZ
-], 3));
-gableGeo.computeVertexNormals();
-const gableNW = new THREE.Mesh(gableGeo, matStone);
-// TWO exact damaged roof zones on the flatter gîtes roof (0183):
+annexRidge.position.set(0, annexRidgeH + 0.18, (zCollapse + zY) / 2);
+for (const side of [-1, 1]) {
+  const pA = new THREE.Vector3(0, annexRidgeH + 0.18, zY);
+  const pB = new THREE.Vector3(side * annexEaveRun, eaveDrop + 0.18, zMax);
+  const dir = new THREE.Vector3().subVectors(pB, pA);
+  const hipTile = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, dir.length(), 8), matTile);
+  hipTile.position.copy(pA).addScaledVector(dir, 0.5);
+  hipTile.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.clone().normalize());
+  annexRoofGroup.add(hipTile);
+}
+// Damaged roof zone on the SE-NE slope near the château (0183):
 function createRoofDamagePatch(lx, lz, isNeSlope) {
   const grp = new THREE.Group();
   const slopeAngle = isNeSlope ? -annexPitch : annexPitch;
@@ -2245,8 +2359,7 @@ function createRoofDamagePatch(lx, lz, isNeSlope) {
   }
   return grp;
 }
-const roofDmg1 = createRoofDamagePatch(3.85, 9.6, true);
-const roofDmg2 = createRoofDamagePatch(-4.4, -9.8, false);
+const roofDmg1 = createRoofDamagePatch(4.2, 7.2, true);
 // Stone/brick chimney stack visible on photo 2 above the zinc downspout (between Gîte 2 and Gîte 1, t ≈ 0.56)
 const annexChimney = new THREE.Group();
 annexChimney.position.set(-2.35, annexRidgeH - 2.35 * Math.tan(annexPitch) + 0.55, 1.65);
@@ -2256,7 +2369,7 @@ const chimCap = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.13, 0.72), matStone
 chimCap.position.y = 0.66;
 chimCap.castShadow = true;
 annexChimney.add(chimBody, chimCap);
-annexRoofGroup.add(annexRoofSW, annexRoofNE, annexRidge, gableNW, roofDmg1, roofDmg2, annexChimney);
+annexRoofGroup.add(annexRoofSW, annexRoofNE, annexRidge, roofDmg1, annexChimney);
 estateGroup.add(annexRoofGroup);
 
 // =========================================================================
@@ -5114,12 +5227,23 @@ addTowerCharpente(-9.35, 3.18, 2.38, 2.38, false);
 addTowerCharpente(9.36, 3.18, 2.42, 2.38, true);
 
 // 3) ADJOINING SE ANNEX / GÎTE ROOF FRAMING (Z in [-17.64 .. -5.64], X in [-6.85 .. +6.85]) + 3 REINFORCED CONCRETE PILLARS!
+//    Exact Y-shaped ridge + V-hip geometry from structural sketches:
+//    - Ridge (faîtière) runs from NW (Z = -17.64) and stops early at Z = -10.8 above the LARGE central pillar.
+//    - Two diagonal V-hip branches fan out toward the château junction wall (Z = -5.64, X = ±5.50),
+//      supported mid-way (Z = -8.22, X = ±2.75) by 2 smaller lateral pillars linked by a horizontal cross-beam.
+//    - Rotten/defective original beams (SW longitudinal beam, SW tie-beam to central pillar, upper NE V-branch) highlighted in red-brown!
 {
   const axMin = -6.85, axMax = 6.85;
   const azFront = -5.64, azBack = -17.64;
-  const aFloorY = -1.95; // Lower annex attic floor beneath the château's 2nd-floor eaves
+  const zY = -10.80;      // Y-junction where ridge stops (above large central pillar)
+  const zLat = -8.22;     // Mid-point of V-branches (above the 2 lateral pillars, closer to château wall)
+  const xLat = 2.75;      // Lateral pillar offset (SW = -2.75, NE = +2.75)
+  const xCorner = 5.50;   // V-branch landing near château wall corners
+  const aFloorY = -1.95;  // Lower annex attic floor beneath the château's 2nd-floor eaves
   const aEaveY = -0.10;
   const aRidgeY = 1.45;
+  const aMidY = (aRidgeY + aEaveY) / 2; // 0.675 m height at lateral pillars
+  const matDamagedBeam = new THREE.MeshStandardMaterial({ color: '#b84032', roughness: 0.88 });
   const matAnnexGhost = new THREE.MeshStandardMaterial({
     color: '#b85c38',
     transparent: true,
@@ -5132,49 +5256,76 @@ addTowerCharpente(9.36, 3.18, 2.42, 2.38, true);
   addFloorSlab(axMin, axMax, azBack, azFront, aFloorY, 0.18, matStoneTrim);
   addWallSeg(axMin, azBack, axMin, azFront, 0.36, matWallCut, aEaveY - aFloorY, aFloorY);
   addWallSeg(axMax, azBack, axMax, azFront, 0.36, matWallCut, aEaveY - aFloorY, aFloorY);
-  // Wall plates (sablières) + ridge beam (faîtière) + purlins (pannes) running SE <-> NW
+
+  // Wall plates (sablières) along SW & NE walls
   addTimberBeam([axMin + 0.15, aEaveY, azBack], [axMin + 0.15, aEaveY, azFront], 0.20, 0.20, matOldOak);
   addTimberBeam([axMax - 0.15, aEaveY, azBack], [axMax - 0.15, aEaveY, azFront], 0.20, 0.20, matOldOak);
-  addTimberBeam([0, aRidgeY, azBack], [0, aRidgeY, azFront], 0.22, 0.26, matPanne);
-  for (const px of [-4.5, -2.2, 2.2, 4.5]) {
+
+  // Y-SHAPED RIDGE (faîtière stopping early at Z = zY = -10.80 above the large central pillar!)
+  addTimberBeam([0, aRidgeY, azBack], [0, aRidgeY, zY], 0.24, 0.28, matPanne);
+
+  // TWO DIAGONAL V-BRANCHES (arêtiers en V) from Y-junction [0, aRidgeY, zY] to château wall corners [±xCorner, aEaveY, azFront]
+  //   - SW branch (left on sketch): sound oak
+  addTimberBeam([0, aRidgeY, zY], [-xCorner, aEaveY, azFront], 0.22, 0.24, matPrincipal);
+  //   - NE branch (right on sketch): sound from Y-junction to NE pillar, DEFECTIVE (dashed on sketch) from NE pillar to NE corner!
+  addTimberBeam([0, aRidgeY, zY], [xLat, aMidY, zLat], 0.22, 0.24, matPrincipal);
+  addTimberBeam([xLat, aMidY, zLat], [xCorner, aEaveY, azFront], 0.22, 0.24, matDamagedBeam);
+
+  // Horizontal cross-beam (traverse) connecting the two lateral pillars (Z = zLat, X in [-xLat .. +xLat])
+  addTimberBeam([-xLat, aMidY - 0.10, zLat], [xLat, aMidY - 0.10, zLat], 0.22, 0.24, matOldOak);
+
+  // DEFECTIVE / ROTTEN BEAMS marked in dashed lines on father's sketches:
+  //   1) SW longitudinal beam ("pourrie / défectueuse") from château wall corner (-5.50, -5.64) through SW bedroom to Z = -14.5
+  const swPurlinY = aRidgeY - (xCorner / 6.85) * (aRidgeY - aEaveY);
+  addTimberBeam([-xCorner, swPurlinY, azFront], [-xCorner, swPurlinY, -14.6], 0.20, 0.22, matDamagedBeam);
+  //   2) SW transverse beam ("défectueuse") from SW wall to large central pillar at Z = zY
+  addTimberBeam([axMin + 0.15, aEaveY, zY], [0, aEaveY, zY], 0.22, 0.24, matDamagedBeam);
+
+  // Sound purlins (pannes) further NW behind the Y-junction
+  for (const px of [-3.4, 3.4]) {
     const py = aRidgeY - (Math.abs(px) / 6.85) * (aRidgeY - aEaveY);
-    addTimberBeam([px, py, azBack], [px, py, azFront], 0.18, 0.20, matPanne);
+    addTimberBeam([px, py, azBack], [px, py, zY], 0.18, 0.20, matPanne);
   }
-  // 4 Annex cross trusses (poutres / entraits with SW <-> NE axis, X in [-6.85 .. +6.85]):
-  //   - 1st SW-NE beam closest to château (SE): Z = -7.2 (supported by 1 concrete pillar!)
-  //   - 2nd SW-NE beam: Z = -10.4 (supported by 2 concrete pillars!)
-  //   - 3rd & 4th SW-NE beams further NW: Z = -13.6 & Z = -16.8
-  for (const [idx, tz] of [[-7.2, true], [-10.4, true], [-13.6, false], [-16.8, false]].entries()) {
-    const [zPos, isDamaged] = tz;
-    const sag = isDamaged ? -0.10 : 0;
-    const matBeam = isDamaged ? matWeatheredOak : matOldOak;
-    const matRaf = isDamaged ? matWeatheredOak : matPrincipal;
-    addTimberBeam([axMin + 0.15, aEaveY + sag, zPos], [axMax - 0.15, aEaveY + sag, zPos], 0.24, 0.26, matBeam); // Entrait SO<->NE
-    addTimberBeam([axMin + 0.15, aEaveY, zPos], [0, aRidgeY + sag, zPos], 0.18, 0.20, matRaf);
-    addTimberBeam([axMax - 0.15, aEaveY, zPos], [0, aRidgeY + sag, zPos], 0.18, 0.20, matRaf);
-    addTimberBeam([0, aEaveY + sag, zPos], [0, aRidgeY + sag, zPos], 0.18, 0.18, matPoincon);
+  // Load-bearing transverse wall / trusses further NW (Z = -13.8 & Z = -16.8)
+  for (const zPos of [-13.8, -16.8]) {
+    addTimberBeam([axMin + 0.15, aEaveY, zPos], [axMax - 0.15, aEaveY, zPos], 0.24, 0.26, matOldOak);
+    addTimberBeam([axMin + 0.15, aEaveY, zPos], [0, aRidgeY, zPos], 0.18, 0.20, matPrincipal);
+    addTimberBeam([axMax - 0.15, aEaveY, zPos], [0, aRidgeY, zPos], 0.18, 0.20, matPrincipal);
+    addTimberBeam([0, aEaveY, zPos], [0, aRidgeY, zPos], 0.18, 0.18, matPoincon);
   }
-  for (let rz = azBack + 0.8; rz < azFront - 0.5; rz += 1.45) {
-    const isDmgZone = rz > -12.0 && rz < -6.2;
-    addTimberBeam([axMin + 0.15, aEaveY, rz], [0, aRidgeY, rz], 0.08, 0.10, isDmgZone ? matWeatheredOak : matChevron);
-    addTimberBeam([axMax - 0.15, aEaveY, rz], [0, aRidgeY, rz], 0.08, 0.10, isDmgZone ? matWeatheredOak : matChevron);
+  // Common rafters NW of Y-junction + jack rafters (empannons) meeting the V-branches on SE croupe side
+  for (let rz = azBack + 0.8; rz <= zY + 0.05; rz += 1.45) {
+    addTimberBeam([axMin + 0.15, aEaveY, rz], [0, aRidgeY, rz], 0.08, 0.10, matChevron);
+    addTimberBeam([axMax - 0.15, aEaveY, rz], [0, aRidgeY, rz], 0.08, 0.10, matChevron);
   }
-  // 3 REINFORCED CONCRETE-BLOCK PILLARS ("3 piliers en béton armé") under the first 2 SW<->NE cross-beams:
-  //   - 1 pillar under the 1st SW-NE beam (Z = -7.2, X = 0.0)
-  //   - 2 pillars under the 2nd SW-NE beam (Z = -10.4, X = -2.35 & X = +2.35)
+  for (const frac of [0.28, 0.56, 0.82]) {
+    const rz = zY + frac * (azFront - zY);
+    const rx = frac * xCorner;
+    const ry = aRidgeY + frac * (aEaveY - aRidgeY);
+    addTimberBeam([axMin + 0.15, aEaveY, rz], [-rx, ry, rz], 0.08, 0.10, matChevron);
+    addTimberBeam([axMax - 0.15, aEaveY, rz], [rx, ry, rz], 0.08, 0.10, matChevron);
+  }
+
+  // 3 REINFORCED CONCRETE-BLOCK PILLARS ("3 piliers en béton armé") in exact triangle / V layout:
+  //   - 1 LARGE central pillar (0.68 m) further NW at the Y-junction (X = 0, Z = -10.80)
+  //   - 2 smaller lateral pillars (0.42 m) closer to the château wall under the V-branches (X = ±2.75, Z = -8.22)
   const matPillarBlock = new THREE.MeshStandardMaterial({ color: '#9fa3a6', roughness: 0.90 });
   const matFooting = new THREE.MeshStandardMaterial({ color: '#7e8386', roughness: 0.94 });
-  const pillarTopY = aEaveY - 0.22; // Meets underside of the sagging SW-NE entrait (aEaveY - 0.10 - half-height 0.13)
-  for (const [px, pz, topY] of [[0.0, -7.2, pillarTopY], [-2.35, -10.4, pillarTopY], [2.35, -10.4, pillarTopY]]) {
+  const pillarSpecs = [
+    [0.0,   zY,   aRidgeY - 0.14, 0.68, 1.02], // Large central pillar under Y-junction
+    [-xLat, zLat, aMidY - 0.18,   0.42, 0.72], // SW lateral pillar closer to château wall
+    [xLat,  zLat, aMidY - 0.18,   0.42, 0.72]  // NE lateral pillar closer to château wall
+  ];
+  for (const [px, pz, topY, pW, fW] of pillarSpecs) {
     const h = topY - aFloorY;
-    const footing = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.20, 0.76), matFooting);
-    footing.position.set(px, aFloorY + 0.14, pz);
-    const pillar = new THREE.Mesh(new THREE.BoxGeometry(0.42, h, 0.42), matPillarBlock);
+    const footing = new THREE.Mesh(new THREE.BoxGeometry(fW, 0.22, fW), matFooting);
+    footing.position.set(px, aFloorY + 0.15, pz);
+    const pillar = new THREE.Mesh(new THREE.BoxGeometry(pW, h, pW), matPillarBlock);
     pillar.position.set(px, aFloorY + h / 2, pz);
     pillar.castShadow = true;
     pillar.receiveShadow = true;
-    // Timber shim cap directly beneath the sagging purlin
-    const shim = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.09, 0.48), matNewWood);
+    // Timber shim cap directly beneath the supported junction/beam
+    const shim = new THREE.Mesh(new THREE.BoxGeometry(pW + 0.08, 0.10, pW + 0.08), matNewWood);
     shim.position.set(px, topY - 0.04, pz);
     floor3Group.add(footing, pillar, shim);
   }
